@@ -1,0 +1,96 @@
+[ios] 原始尺寸 (2532, 1170)，当前帧 1558x720
+[ios] 画面配置 landscape-wide
+[ios] AgentServer 连接成功
+[ios] 自定义动作: ['BatchSwipe', 'OffsetClick_y', 'ResetPlantCount', 'JobSetRestartTick', 'CleanupMaafwBakLogs', 'SaveScreenshot', 'CreateYardResetHits', 'OffsetClick_x', 'CreateYardInputLevelID', 'ResetCounts', 'ResetOffset', 'run_and_back', 'ResetAllOffsets', 'ClickAndCount', 'TakeCountScreenshot', 'JobSetLoad', 'PasteClipboard', 'SelectPlants', 'CreateYardOCRLevelID', 'JobSetStage', 'returnOCR', 'OpenJobEditor', 'ShareClickLevelPublish', 'JobSetAutoCount', 'DayLatchReset', 'JobSetPlan', 'JobSetFight']
+[ios] 自定义识别: ['my_reco_222', 'returnOCRReco', 'ExpressionRecognition', 'DayLatchCheck', 'PlantMatch', 'get_ui']
+[ios] 执行 刷胜场/金币(beta)，入口 埃及8_寻找关卡特征
+[ios] 画面映射 dialog
+[ios] 节点 埃及8_寻找关卡特征
+[ios] 节点 埃及8_次数入口
+[ios] 节点 埃及8_进入关卡
+[ios] post_click (776, 487)
+[ios] 节点 埃及8_开始战斗
+[ios] post_click (793, 710)
+[ios] 节点 埃及8_点击继续
+[ios] post_click (779, 493)
+[ios] 画面映射 selection
+[ios] 节点 埃及8_清空植物栏
+[ios] post_click (142, 667)
+[ios] 节点 埃及8_清空植物栏
+[ios] post_click (159, 665)
+[ios] 节点 埃及8_清空植物栏
+[ios] post_click (168, 675)
+[ios] 节点 埃及8_仙人掌
+[ios] post_click (779, 511)
+[ios] 节点 埃及8_滑回最顶上
+[ios] post_swipe (569, 427, 470, 652, 100)
+[ios] post_swipe (549, 407, 515, 625, 100)
+[ios] post_swipe (549, 419, 561, 624, 100)
+[ios] post_swipe (556, 409, 516, 631, 100)
+[ios] post_swipe (525, 418, 568, 632, 100)
+[ios] post_swipe (475, 425, 468, 611, 100)
+[ios] post_swipe (500, 414, 496, 642, 100)
+[ios] post_swipe (532, 424, 524, 642, 100)
+[ios] post_swipe (531, 406, 469, 629, 100)
+[ios] post_swipe (501, 430, 538, 641, 100)
+[ios] 节点 埃及8_检索阵容完整性
+[ios] 节点 埃及8_选择多余植物进行占位
+[ios] post_click (283, 437)
+[ios] 节点 埃及8_选择多余植物进行占位
+[ios] post_click (402, 437)
+[ios] 节点 埃及8_选择多余植物进行占位
+[ios] post_click (521, 437)
+[ios] 节点 埃及8_选择多余植物进行占位
+[ios] post_click (640, 437)
+[ios] 节点 埃及8_选择多余植物进行占位
+[ios] post_click (759, 437)
+[ios] 节点 埃及8_选择多余植物进行占位
+[ios] post_click (283, 537)
+[ios] 节点 埃及8_选择多余植物进行占位
+[ios] post_click (402, 537)
+[ios] 节点 埃及8_选择多余植物进行占位
+[ios] post_click (521, 537)
+[ios] 节点 埃及8_选择多余植物进行占位
+[ios] post_click (640, 537)
+[ios] 节点 埃及8_选择多余植物进行占位
+[ios] post_click (759, 537)
+[ios] 节点 埃及8_选择多余植物进行占位
+[ios] post_click (878, 537)
+[ios] 节点 埃及8_选择多余植物进行占位
+[ios] post_click (283, 637)
+[ios] 节点 埃及8_选择多余植物进行占位
+[ios] post_click (402, 637)
+[ios] 节点 埃及8_选择多余植物进行占位
+[ios] post_click (521, 637)
+[ios] 节点 埃及8_选择多余植物进行占位
+[ios] post_click (640, 637)
+[ios] 节点 埃及8_选择多余植物进行占位
+[ios] post_click (759, 637)
+[ios] 节点 埃及8_开始战斗(选卡)
+[ios] post_click (1476, 664)
+[ios] 画面映射 battle
+[ios] 节点 埃及8_进入到局内
+[ios] 节点 埃及8_局内_种植仙人掌
+[ios] post_swipe (147, 120, 644, 152, 100)
+[ios] post_swipe (147, 120, 644, 260, 100)
+[ios] post_swipe (147, 120, 644, 368, 100)
+[ios] post_swipe (147, 120, 644, 476, 100)
+[ios] post_swipe (147, 120, 644, 584, 100)
+[ios] post_swipe (147, 120, 735, 152, 100)
+[ios] post_swipe (147, 120, 735, 260, 100)
+[ios] post_swipe (147, 120, 735, 368, 100)
+[ios] post_swipe (147, 120, 735, 476, 100)
+[ios] post_swipe (147, 120, 735, 584, 100)
+[ios] post_swipe (147, 120, 826, 368, 100)
+[ios] 节点 埃及8_开始战斗(局内)
+[ios] post_click (1353, 126)
+[ios] 节点 埃及8_加速
+[ios] post_click (1445, 37)
+[ios] 节点 埃及8_下一波
+[ios] post_click (1524, 199)
+[ios] 画面映射 dialog
+[ios] 节点 埃及8_胜利
+[ios] post_click (754, 637)
+[ios] 节点 埃及8_寻找关卡特征
+[ios] 节点 刷取次数完成
+[ios] 结果 埃及8_寻找关卡特征 已结束

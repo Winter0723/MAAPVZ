@@ -1,0 +1,120 @@
+{
+  "植物探险_双倍碎片": {
+    "enabled": false
+  },
+  "开始游戏_使用云端进度": {
+    "enabled": false
+  },
+  "开始游戏_使用本地进度": {
+    "enabled": false
+  },
+  "开始游戏_存档覆盖": {
+    "enabled": false
+  },
+  "开始游戏_最新进度": {
+    "enabled": false
+  },
+  "通用动作_使用钻石": {
+    "enabled": false
+  },
+  "植物探险_用钻_立即完成": {
+    "enabled": false
+  },
+  "庆典礼包_购买免费礼包": {
+    "enabled": false
+  },
+  "庆典礼包_确认购买/领取礼包": {
+    "enabled": false
+  },
+  "点击日常_增加挑战次数_点击日常": {
+    "enabled": false
+  },
+  "点击日常_增加挑战次数_增加巨人危机次数": {
+    "enabled": false
+  },
+  "点击日常_增加挑战次数_增加邪恶入侵次数": {
+    "enabled": false
+  },
+  "点击登录_寻找悬浮球": {
+    "enabled": false
+  },
+  "点击登录_jumpback_绑定设备": {
+    "enabled": false
+  },
+  "创意庭院_分享_前置检查": {
+    "enabled": false
+  },
+  "植物探险_加号1": {
+    "enabled": false
+  },
+  "植物探险_用钻_加次数1": {
+    "enabled": false
+  },
+  "植物探险_用卡_加次数1": {
+    "enabled": false
+  },
+  "植物探险_加号2": {
+    "enabled": false
+  },
+  "植物探险_用钻_加次数2": {
+    "enabled": false
+  },
+  "植物探险_用卡_加次数2": {
+    "enabled": false
+  },
+  "植物探险_加号3": {
+    "enabled": false
+  },
+  "植物探险_用钻_加次数3": {
+    "enabled": false
+  },
+  "植物探险_用卡_加次数3": {
+    "enabled": false
+  },
+  "启动游戏_选择渠道服": {
+    "action": "StartApp",
+    "package": "com.popcap.ios.chs.PVZ2",
+    "next": [
+      "定位_在主界面",
+      "点击登录_开始游戏"
+    ]
+  },
+  "关闭游戏_选择渠道服": {
+    "action": "StopApp",
+    "package": "com.popcap.ios.chs.PVZ2",
+    "next": []
+  },
+  "点击登录_开始游戏": {
+    "roi": [
+      548,
+      550,
+      177,
+      60
+    ],
+    "post_wait_freezes": 2000,
+    "next": [
+      "示范_前置检查"
+    ]
+  },
+  "点击登录_jumpback_关闭广告": {
+    "enabled": false
+  },
+  "创意庭院_点击输入_粘贴": {
+    "enabled": false
+  },
+  "创意庭院_InputID": {
+    "enabled": false
+  },
+  "定位_全局_确定": {
+    "enabled": false
+  },
+  "植物探险_用卡_立即完成": {
+    "enabled": false
+  },
+  "巨人危机_增加次数_ref": {
+    "enabled": false
+  },
+  "邪恶入侵_增加次数_ref": {
+    "enabled": false
+  }
+}
