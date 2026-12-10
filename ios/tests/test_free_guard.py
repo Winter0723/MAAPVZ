@@ -12,7 +12,9 @@ from maa.tasker import Tasker
 
 IOS = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(IOS))
-from runner import CONFIG, Catalog, Session, VirtualController
+from controller import IOSPlatformController
+from ios.geometry import Size
+from runner import CONFIG, Catalog, Session
 
 
 class FreeChestTest(unittest.TestCase):
@@ -21,27 +23,27 @@ class FreeChestTest(unittest.TestCase):
         catalog = Catalog(IOS.parent / "assets/interface.json", CONFIG)
         native = Mock(connected=True, uuid="saved-frame")
         native.post_screencap.return_value.wait.return_value.succeeded = True
-        with tempfile.TemporaryDirectory() as tmp:
+        with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as tmp:
             folder = Path(tmp)
             Tasker.set_log_dir(folder)
             Tasker.set_stdout_level(LoggingLevelEnum.Off)
             session = Session(folder)
-            c = VirtualController(native, profile, IOS / profile["geometry"], CONFIG["game_bundle_id"])
+            c = IOSPlatformController(native, CONFIG["game_bundle_id"])
             session.controller = c
             try:
                 self.assertTrue(c.set_screenshot_use_raw_size(True))
                 session.wait(c.post_connection())
-                session.load(profile, logical=True, roots=catalog.resources)
+                session.load(Size(1558, 720), logical=True, roots=catalog.resources)
                 for kind, filename, click in (
                     ("普通", "common", "潘妮秘宝_普通宝物_检查有无免费开启"),
                     ("稀有", "rare", "潘妮秘宝_稀有宝物_检查有无免费开启"),
                     ("装扮", "costume", "潘妮秘宝_装扮宝物_领取"),
                 ):
                     with self.subTest(kind=kind):
-                        # Place the captured panel back at its original 1558x720 coordinates.
-                        frame = Image.new("RGB", tuple(profile["frame"]), (16, 16, 16))
+                        # Place the captured panel back at its FrameSpace 1558x720 coordinates.
+                        frame = Image.new("RGB", (1558, 720), (16, 16, 16))
                         with Image.open(IOS / "evidence" / f"penny-{filename}.png") as panel:
-                            frame.paste(panel, (456, 29))
+                            frame.paste(panel, (595, 29))
                         pixels = np.ascontiguousarray(np.asarray(frame)[:, :, ::-1])
                         native.post_screencap.return_value.wait.return_value.get.return_value = pixels
                         logical_frame = session.capture()

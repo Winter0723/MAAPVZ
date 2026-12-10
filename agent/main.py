@@ -5,6 +5,10 @@ from pathlib import Path
 current_file_path = Path(__file__).resolve()
 current_script_dir = current_file_path.parent
 project_root_dir = current_script_dir
+_raw_ios_cfg = os.environ.get("MAAPVZ_IOS_RUNTIME_CONFIG", "").strip()
+_ios_runtime_cfg = str(Path(_raw_ios_cfg).resolve()) if _raw_ios_cfg else ""
+if _ios_runtime_cfg:
+    os.environ["MAAPVZ_IOS_RUNTIME_CONFIG"] = _ios_runtime_cfg
 if Path.cwd() != project_root_dir:
     os.chdir(project_root_dir)
     print(f"[启动] 工作目录已切换至: {Path.cwd()}")
@@ -44,7 +48,10 @@ import jobset.runtime  # noqa: F401
 import get_ui # noqa: F401
 
 
-BatchSwipe.load_coords('./assets/resource/coords.json')
+if _ios_runtime_cfg:
+    BatchSwipe.configure_runtime_coords(_ios_runtime_cfg)
+else:
+    BatchSwipe.load_coords('./assets/resource/coords.json')
 
 
 

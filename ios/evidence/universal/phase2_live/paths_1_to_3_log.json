@@ -1,0 +1,54 @@
+[
+  {
+    "path": "1_native_IOSController",
+    "action": "swipe slot2->9_1",
+    "args": [
+      148,
+      189,
+      1326,
+      154,
+      80
+    ],
+    "ms": 204.99,
+    "ok": true
+  },
+  {
+    "path": "2_3_IOSPlatformController+LayoutProvider",
+    "action": "post_swipe",
+    "args": [
+      148,
+      402,
+      1326,
+      586,
+      80
+    ],
+    "device_ms": 140.44,
+    "gap_ms": null,
+    "ok": true
+  },
+  {
+    "path": "2_3_IOSPlatformController+LayoutProvider",
+    "action": "post_swipe",
+    "args": [
+      1504,
+      675,
+      1326,
+      154,
+      80
+    ],
+    "device_ms": 138.71,
+    "gap_ms": 0.04,
+    "ok": true
+  },
+  {
+    "path": "2_3_IOSPlatformController+LayoutProvider",
+    "action": "post_click",
+    "args": [
+      1449,
+      39
+    ],
+    "device_ms": 59.65,
+    "gap_ms": 0.03,
+    "ok": true
+  }
+]

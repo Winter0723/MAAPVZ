@@ -1,0 +1,12 @@
+{
+  "platform": "ios",
+  "layout_safe": false,
+  "reason": "unsafe_scene:unknown",
+  "frame_size": [
+    1558,
+    720
+  ],
+  "coords": {},
+  "rois": {},
+  "guard_roi_map": {}
+}

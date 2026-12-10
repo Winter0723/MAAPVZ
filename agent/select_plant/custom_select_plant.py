@@ -112,6 +112,19 @@ def json_loads(s):
     return json.loads(s)
 
 
+def _load_ios_runtime_cfg():
+    """When MAAPVZ_IOS_RUNTIME_CONFIG is set, load FrameSpace runtime config; else {}."""
+    cfg_path = os.environ.get("MAAPVZ_IOS_RUNTIME_CONFIG")
+    if not cfg_path or not os.path.isfile(cfg_path):
+        return {}
+    try:
+        with open(cfg_path, "r", encoding="utf-8") as f:
+            data = json_loads(f.read())
+        return data if isinstance(data, dict) else {}
+    except Exception:
+        return {}
+
+
 def _norm_list(v):
     """把 字符串/列表 规整成 list[str]。"""
     if v is None:
@@ -440,6 +453,19 @@ class SelectPlants(CustomAction):
 
         返回 [[x,y] x8] 或 None。
         """
+        ios_cfg = _load_ios_runtime_cfg() if not coords_file else {}
+        ios_coords = ios_cfg.get("coords") if isinstance(ios_cfg, dict) else None
+        if isinstance(ios_coords, dict) and ios_coords:
+            out = []
+            for key in SelectPlants.COORDS_SLOT_KEY:
+                v = ios_coords.get(key)
+                if isinstance(v, (list, tuple)) and len(v) >= 2:
+                    out.append([int(v[0]), int(v[1])])
+                else:
+                    out = []
+                    break
+            if len(out) == 8:
+                return out
         path = coords_file or SelectPlants.COORDS_FILE_DEFAULT
         try:
             import os
@@ -501,7 +527,12 @@ class SelectPlants(CustomAction):
                 #   相对推算，打包后路径也能对上；pipeline 里不要写绝对路径）。
                 tdir = PL.ENDLESS_TEMPLATE_DIR if endless_mode else PL.DEFAULT_TEMPLATE_DIR
             table = param.get("对照表")
-            verify_roi = param.get("核对roi") or self.DEFAULT_VERIFY_ROI
+            ios_cfg = _load_ios_runtime_cfg() if not endless_mode else {}
+            ios_rois = ios_cfg.get("rois") if isinstance(ios_cfg, dict) else {}
+            ios_pts = (ios_cfg.get("points") or ios_cfg.get("coords")) if isinstance(ios_cfg, dict) else {}
+            verify_roi = param.get("核对roi") or (
+                ios_rois.get("select_verify_roi") if isinstance(ios_rois, dict) and ios_rois.get("select_verify_roi") else self.DEFAULT_VERIFY_ROI
+            )
             slot_rois = param.get("槽位roi") or self.DEFAULT_SLOT_ROI
             # 槽位坐标：优先用「坐标表」参数指定路径读 coords.json，其次用 槽位坐标 手填，
             # 都没有则用默认坐标表（agent/assets/resource/coords.json），失败回退 ROI 中心。
@@ -513,7 +544,9 @@ class SelectPlants(CustomAction):
             fill_xy = param.get("占位坐标") or slot_xy
             check_slots_first = self._to_bool(param.get(
                 "选卡界面槽位检查", False))
-            search_roi = param.get("搜索roi") or self.DEFAULT_SEARCH_ROI
+            search_roi = param.get("搜索roi") or (
+                ios_rois.get("select_search_roi") if isinstance(ios_rois, dict) and ios_rois.get("select_search_roi") else self.DEFAULT_SEARCH_ROI
+            )
             # ★ 匹配阈值缺省按模式分流：
             #   局内 8 槽 = 0.90（2026-10-07 改：0.70 太松，0.781 就把
             #   原始坚果墙认成电能豌豆）；
@@ -522,8 +555,14 @@ class SelectPlants(CustomAction):
                 "匹配阈值",
                 self.ENDLESS_THRESHOLD if endless_mode else 0.90))
             swipe = dict(self.DEFAULT_SWIPE)
+            if isinstance(ios_pts, dict) and ios_pts.get("select_swipe_begin") and ios_pts.get("select_swipe_end"):
+                swipe["begin"] = list(ios_pts["select_swipe_begin"])
+                swipe["end"] = list(ios_pts["select_swipe_end"])
             swipe.update(param.get("滑动") or {})
             backtop = dict(self.DEFAULT_BACKTOP)
+            if isinstance(ios_pts, dict) and ios_pts.get("select_backtop_begin") and ios_pts.get("select_backtop_end"):
+                backtop["begin"] = list(ios_pts["select_backtop_begin"])
+                backtop["end"] = list(ios_pts["select_backtop_end"])
             backtop.update(param.get("回顶") or {})
             post_swipe_wait = int(param.get("滑动后等待", 300))
             post_click_wait = int(param.get("点击后等待", 900))
@@ -1343,10 +1382,24 @@ class SelectPlants(CustomAction):
             print(f"[SelectPlants] 编队选择: 目标编队 {target} 非法（要 1-6）",
                   file=sys.stderr, flush=True)
             return False
-        col_roi = param.get("编队列roi") or self.SQUAD_COL_ROI
+        ios_cfg = _load_ios_runtime_cfg()
+        ios_rois = ios_cfg.get("rois") if isinstance(ios_cfg, dict) else {}
+        ios_pts = (ios_cfg.get("points") or ios_cfg.get("coords")) if isinstance(ios_cfg, dict) else {}
+        default_col_roi = (
+            ios_rois.get("squad_col_roi")
+            if isinstance(ios_rois, dict) and ios_rois.get("squad_col_roi")
+            else self.SQUAD_COL_ROI
+        )
+        col_roi = param.get("编队列roi") or default_col_roi
         swipe = dict(self.SQUAD_SWIPE)
+        if isinstance(ios_pts, dict) and ios_pts.get("squad_swipe_begin") and ios_pts.get("squad_swipe_end"):
+            swipe["begin"] = list(ios_pts["squad_swipe_begin"])
+            swipe["end"] = list(ios_pts["squad_swipe_end"])
         swipe.update(param.get("滑动") or {})
         back = dict(self.SQUAD_BACKTOP)
+        if isinstance(ios_pts, dict) and ios_pts.get("squad_swipe_begin") and ios_pts.get("squad_swipe_end"):
+            back["begin"] = list(ios_pts["squad_swipe_end"])
+            back["end"] = list(ios_pts["squad_swipe_begin"])
         back.update(param.get("回弹") or {})
         end_hold = int(param.get("滑动按住", self.SQUAD_END_HOLD))
         verify_wait = int(param.get("核对等待", self.SQUAD_VERIFY_WAIT))

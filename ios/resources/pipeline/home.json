@@ -1,0 +1,98 @@
+{
+  "定位_特殊界面_开始游戏界面": {
+    "_ios_strategy": "center",
+    "roi": [
+      687,
+      550,
+      177,
+      60
+    ]
+  },
+  "定位_主界面_ui_商店": {
+    "_ios_strategy": "right",
+    "roi": [
+      790,
+      610,
+      560,
+      108
+    ]
+  },
+  "定位_主界面_ui_日常": {
+    "_ios_strategy": "right",
+    "roi": [
+      790,
+      610,
+      560,
+      108
+    ]
+  },
+  "定位_主界面_ui_竞技": {
+    "_ios_strategy": "right",
+    "roi": [
+      790,
+      610,
+      560,
+      108
+    ]
+  },
+  "定位_主界面_ui_植物": {
+    "_ios_strategy": "right",
+    "roi": [
+      790,
+      610,
+      560,
+      108
+    ]
+  },
+  "定位_主界面_ui_关闭按钮": {
+    "template": [
+      "back_to_home/global/叉叉.png",
+      "ios/close_red_x.png",
+      "ios/close_x.png"
+    ],
+    "threshold": [
+      0.85,
+      0.85,
+      0.85
+    ]
+  },
+  "定位_全局_服务器通讯中": {
+    "_ios_strategy": "center",
+    "roi": [
+      560,
+      230,
+      440,
+      130
+    ]
+  },
+  "导航_点击竞技": {
+    "_ios_strategy": "right",
+    "roi": [
+      1030,
+      620,
+      140,
+      100
+    ]
+  },
+  "返回主界面_关闭按钮": {
+    "template": [
+      "back_to_home/global/叉叉.png",
+      "ios/close_red_x.png",
+      "ios/close_x.png"
+    ],
+    "threshold": [
+      0.8,
+      0.85,
+      0.85
+    ]
+  },
+  "定位_特殊界面_局内_退出关卡": {
+    "_ios_strategy": "center",
+    "roi": [
+      450,
+      522,
+      195,
+      56
+    ]
+  }
+}

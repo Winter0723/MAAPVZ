@@ -2,6 +2,7 @@
 import json
 import shutil
 import subprocess
+import time
 
 from maa.controller import IOSController
 from maa.define import MaaIOSConnectionMethodEnum
@@ -52,3 +53,29 @@ def connect(udid, settings, raw, wait):
         raise RuntimeError("截图尺寸设置失败")
     wait(controller.post_connection())
     return controller
+
+
+def device_info(udid):
+    """Diagnostic-only device metadata query; never used as primary layout rule."""
+    reply = json.loads(xdb("-d", "--json", "devices", "-l"))
+    for item in reply.get("result", {}).get("devices", []):
+        if item.get("udid") == udid:
+            return {
+                "udid": udid,
+                "name": item.get("name", ""),
+                "connection": item.get("connection", ""),
+                "state": item.get("state", ""),
+                "candidates": item.get("candidates", []),
+            }
+    return {"udid": udid, "name": "", "connection": "unknown", "state": "not_found", "candidates": []}
+
+
+def capture_once(controller, wait):
+    """Capture a single frame and return (frame_bgr_ndarray, elapsed_ms)."""
+    t0 = time.perf_counter()
+    job = wait(controller.post_screencap())
+    frame = job.get()
+    elapsed_ms = (time.perf_counter() - t0) * 1000.0
+    if frame is None or not getattr(frame, "size", 0):
+        raise RuntimeError("截图为空")
+    return frame, elapsed_ms

@@ -14,6 +14,12 @@
   "开始游戏_最新进度": {
     "enabled": false
   },
+  "开始游戏_最新进度_云端": {
+    "enabled": false
+  },
+  "开始游戏_最新进度_本地": {
+    "enabled": false
+  },
   "通用动作_使用钻石": {
     "enabled": false
   },
@@ -85,14 +91,19 @@
     "next": []
   },
   "点击登录_开始游戏": {
+    "_ios_strategy": "center",
     "roi": [
-      548,
+      687,
       550,
       177,
       60
     ],
+    "post_delay": 1500,
     "post_wait_freezes": 2000,
     "next": [
+      "[JumpBack]定位_全局_菊花",
+      "[JumpBack]定位_全局_服务器通讯中",
+      "点击登录_开始游戏",
       "示范_前置检查"
     ]
   },

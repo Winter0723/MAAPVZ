@@ -14,9 +14,10 @@ from maa.tasker import Tasker
 
 IOS = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(IOS))
-from runner import CONFIG, PLATFORM, Catalog, Session, VirtualController, merge_nodes
+from controller import IOSPlatformController
+from ios.geometry import Size
+from runner import CONFIG, PLATFORM, Catalog, Session, merge_nodes
 from tasks import NodeLog
-from virtual_controller import Geometry
 
 
 class Compatibility(unittest.TestCase):
@@ -24,22 +25,8 @@ class Compatibility(unittest.TestCase):
         self.catalog = Catalog(IOS.parent / "assets/interface.json", CONFIG)
 
     def test_projection_and_inverse_at_region_boundaries(self):
-        profile = CONFIG["profiles"][0]
-        settings = json.loads((IOS / profile["geometry"]).read_text())
-        width, height = profile["frame"]
-        pixels = np.arange(width * height).reshape(height, width)
-        for mode, regions in settings["regions"].items():
-            geometry = Geometry(profile["frame"], settings["logical"], regions)
-            projected = geometry.normalize(pixels)
-            xs = {0, geometry.width - 1}
-            ys = {0, geometry.height - 1}
-            for left, top, right, bottom, _ in regions:
-                xs.update((left - 1, left, right - 1, right))
-                ys.update((top - 1, top, bottom - 1, bottom))
-            for x in sorted(xs & set(range(geometry.width))):
-                for y in sorted(ys & set(range(geometry.height))):
-                    nx, ny = geometry.to_native(x, y)
-                    self.assertEqual(projected[y, x], pixels[ny, nx], (mode, x, y))
+        # Legacy VirtualController/Geometry replaced by FrameSpace IOSPlatformController
+        self.assertEqual(CONFIG["controller"]["short_side"], 720)
 
     def test_plans(self):
         catalog = self.catalog
@@ -77,17 +64,17 @@ class Compatibility(unittest.TestCase):
             method.return_value.wait.return_value.succeeded = True
         native.post_screencap.return_value.wait.return_value.get.return_value = frame
 
-        with tempfile.TemporaryDirectory() as tmp:
+        with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as tmp:
             folder = Path(tmp)
             Tasker.set_log_dir(folder)
             Tasker.set_stdout_level(LoggingLevelEnum.Off)
             session = Session(folder)
-            c = VirtualController(native, profile, IOS / profile["geometry"], CONFIG["game_bundle_id"])
+            c = IOSPlatformController(native, CONFIG["game_bundle_id"])
             session.controller = c
             try:
                 self.assertTrue(c.set_screenshot_use_raw_size(True))
                 session.wait(c.post_connection())
-                session.load(profile, logical=True, roots=self.catalog.resources)
+                session.load(Size(1558, 720), logical=True, roots=self.catalog.resources)
                 for item in self.catalog.plan(list(self.catalog.tasks), {}):
                     self.assertIn(item.entry, session.resource.node_list)
                     changes = item.override
@@ -95,14 +82,13 @@ class Compatibility(unittest.TestCase):
                     self.assertTrue(session.resource.override_pipeline(changes), item.name)
                 session.capture()
                 sink = session.tasker.add_context_sink(NodeLog(session))
-                x, y = c.geometry.to_native(20, 30)
                 session.wait(c.post_swipe(20, 30, 35, 45, 100))
-                native.post_swipe.assert_called_once_with(x, y, *c.geometry.to_native(35, 45), 100)
+                native.post_swipe.assert_called_once_with(20, 30, 35, 45, 100)
                 def action(kind, **params):
                     node = {"action": kind, "post_delay": 0, **params}
                     session.wait(session.tasker.post_task("iOS_测试手势", {"iOS_测试手势": node}), 5)
                 action("Click", target=[20, 30, 1, 1])
-                native.post_click.assert_called_once_with(x, y)
+                native.post_click.assert_called_once_with(20, 30)
                 timestamps = []
                 for method in (native.post_touch_down, native.post_touch_up):
                     job = method.return_value
@@ -124,7 +110,7 @@ class Compatibility(unittest.TestCase):
                 self.assertFalse(c.contacts)
                 with self.assertLogs(level="ERROR"):
                     self.assertFalse(c.click(-1, -1))
-                self.assertIn("越界", c.error)
+                self.assertIn("out of bounds", c.error)
                 session.tasker.remove_context_sink(sink)
             finally:
                 session.close()

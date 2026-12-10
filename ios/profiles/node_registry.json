@@ -1,0 +1,91 @@
+{
+  "version": 1,
+  "description": "Unified iOS node adaptation registry recording verification status and evidence.",
+  "nodes": {
+    "无尽挑战_收尾重开": {
+      "status": "verified-offline",
+      "evidence": "ios/runs/20261210-201048-745550/33-无尽挑战_收尾重开.png",
+      "reason": "MaaFramework 离线回放命中暂停按钮 (1494,16,46,44)"
+    },
+    "通用_重开_暂停": {
+      "status": "verified-offline",
+      "evidence": "ios/runs/20261210-201048-745550/33-无尽挑战_收尾重开.png",
+      "reason": "MaaFramework 离线回放命中暂停按钮 (1494,16,46,44)"
+    },
+    "通用_重开": {
+      "status": "verified-offline",
+      "evidence": "ios/runs/20261210-201048-745550/35-通用_重开.png",
+      "reason": "MaaFramework 离线回放命中暂停弹窗「重新开始」(723,544,110,32)"
+    },
+    "iOS_通用_重开_二次确认": {
+      "status": "verified-offline",
+      "evidence": "ios/runs/20261210-201048-745550/error.png",
+      "reason": "MaaFramework 离线回放命中二次确认弹窗「重新开始」(867,483,109,33)，且在暂停弹窗无误匹配"
+    },
+    "无尽挑战_战前动作_关刷新下一波": {
+      "status": "verified-offline",
+      "evidence": "ios/runs/20261210-201048-745550/35-通用_重开.png",
+      "reason": "依据暂停弹窗真实截图校准多选框 ROI [934,458,60,42]"
+    },
+    "无尽挑战_战前动作_开刷新下一波": {
+      "status": "verified-offline",
+      "evidence": "ios/runs/20261210-201048-745550/35-通用_重开.png",
+      "reason": "依据暂停弹窗真实截图校准多选框 ROI [934,458,60,42]"
+    },
+    "无尽挑战_战前动作_关场外加速": {
+      "status": "verified-offline",
+      "evidence": "ios/runs/20261210-201048-745550/35-通用_重开.png",
+      "reason": "依据暂停弹窗真实截图校准多选框 ROI [934,414,60,42]"
+    },
+    "无尽挑战_战前动作_开场外加速": {
+      "status": "verified-offline",
+      "evidence": "ios/runs/20261210-201048-745550/35-通用_重开.png",
+      "reason": "依据暂停弹窗真实截图校准多选框 ROI [934,414,60,42]"
+    },
+    "无尽挑战_战前动作_继续": {
+      "status": "verified-offline",
+      "evidence": "ios/runs/20261210-201048-745550/35-通用_重开.png",
+      "reason": "依据暂停弹窗真实截图校准「继续」按钮 ROI [885,522,200,56]"
+    },
+    "无尽挑战_局内识别boss关": {
+      "status": "verified-live",
+      "evidence": "ios/evidence/universal/phase3/ranked_lv85_boss_start.png",
+      "reason": "第 85 关正赛实机识别通过"
+    },
+    "无尽挑战_收尾": {
+      "status": "verified-live",
+      "evidence": "ios/evidence/universal/phase3/ranked_lv86_last_wave.png",
+      "reason": "第 86 关正赛实机最后一波自然触发通过"
+    },
+    "无尽局内_继续挑战": {
+      "status": "verified-live",
+      "evidence": "ios/evidence/universal/phase3/ranked_lv86_clear.png",
+      "reason": "第 85/86 关正赛过关结算实机点击通过"
+    },
+    "无尽挑战_自动计数": {
+      "status": "verified-live",
+      "evidence": "ios/runs/20261210-192743-788290/agent.log",
+      "reason": "正赛实机识别「第85天」校准为 85 通过"
+    },
+    "无尽_选择编队": {
+      "status": "verified-live",
+      "evidence": "ios/runs/20261210-192743-788290/18-无尽_选择编队.png",
+      "reason": "正赛实机切换编队 2 / 编队 1 通过"
+    },
+    "无尽挑战_核对神器": {
+      "status": "verified-live",
+      "evidence": "ios/runs/20261210-192743-788290/22-无尽挑战_核对神器.png",
+      "reason": "正赛实机核对并装备葫芦神器通过"
+    },
+    "无尽挑战_失败": {
+      "status": "verified-offline",
+      "evidence": "ios/evidence/universal/phase3/stageD_defeat_lv5.png",
+      "reason": "失败界面真实截图离线校验通过"
+    },
+    "定位_特殊界面_局内_退出关卡": {
+      "status": "verified-offline",
+      "evidence": "ios/runs/20261210-201048-745550/35-通用_重开.png",
+      "reason": "通过 Layout Inspector 节点级校准保存"
+    }
+  }
+}

@@ -150,6 +150,11 @@ guard:节点A|节点B@@roi:盒1|盒2 —— 区域守卫声明：click/swipe/mul
     """
 
     COORDS = {}
+    _RUNTIME_COORDS_PATH = None
+    _RUNTIME_COORDS_MTIME = None
+    _RUNTIME_LAYOUT_SAFE = True
+    _RUNTIME_SCENE = None
+    _GUARD_ROI_OVERRIDE = {}
     # 每个动作之间的默认间隔（秒）。可由 custom_action_param 前缀 "@0.3;" 覆盖，未设置时用此值。
     INTERVAL = 0.1
     # 断点续做进度：**只在当前这次任务运行内有效，而且只在内存里**（不生成任何文件）
@@ -192,6 +197,63 @@ guard:节点A|节点B@@roi:盒1|盒2 —— 区域守卫声明：click/swipe/mul
                     cls.COORDS[key] = (int(val['x']), int(val['y']))
             else:
                 print(f"[BatchSwipe] 忽略无效坐标项: {key}: {val}")
+
+    @classmethod
+    def configure_runtime_coords(cls, filepath: str):
+        """配置动态运行时坐标文件（iOS 平台专用；Android 保持 None）。"""
+        cls._RUNTIME_COORDS_PATH = filepath
+        cls._RUNTIME_COORDS_MTIME = None
+        cls._reload_runtime_coords_if_changed()
+
+    @classmethod
+    def _reload_runtime_coords_if_changed(cls):
+        """若配置了运行时坐标文件且文件已更新，则在内存中热替换 COORDS 与守卫 ROI 映射。"""
+        path = cls._RUNTIME_COORDS_PATH
+        if not path:
+            return
+        try:
+            mtime = os.stat(path).st_mtime_ns
+        except OSError:
+            return
+        if mtime == cls._RUNTIME_COORDS_MTIME:
+            return
+        try:
+            with open(path, 'r', encoding='utf-8') as f:
+                payload = json.load(f)
+        except Exception as e:
+            print(f"[BatchSwipe] 运行时坐标读取失败: {path} → {e}")
+            return
+        raw_coords = payload.get('coords') if isinstance(payload, dict) and isinstance(payload.get('coords'), dict) else payload
+        if not isinstance(raw_coords, dict):
+            return
+        new_coords = {}
+        for key, val in raw_coords.items():
+            if isinstance(val, (list, tuple)) and len(val) >= 2:
+                if len(val) >= 4:
+                    new_coords[key] = (int(val[0]), int(val[1]), int(val[2]), int(val[3]))
+                else:
+                    new_coords[key] = (int(val[0]), int(val[1]))
+            elif isinstance(val, dict) and 'x' in val and 'y' in val:
+                if 'w' in val and 'h' in val:
+                    new_coords[key] = (int(val['x']), int(val['y']), int(val['w']), int(val['h']))
+                else:
+                    new_coords[key] = (int(val['x']), int(val['y']))
+        cls.COORDS = new_coords
+        guard_map = {}
+        raw_gmap = payload.get('guard_roi_map') if isinstance(payload, dict) else None
+        if isinstance(raw_gmap, dict):
+            for k, v in raw_gmap.items():
+                if isinstance(v, (list, tuple)) and len(v) >= 4:
+                    parts = [p.strip() for p in str(k).split(',')]
+                    if len(parts) == 4:
+                        try:
+                            guard_map[tuple(int(p) for p in parts)] = tuple(int(x) for x in v[:4])
+                        except ValueError:
+                            pass
+        cls._GUARD_ROI_OVERRIDE = guard_map
+        cls._RUNTIME_LAYOUT_SAFE = bool(payload.get('layout_safe', True)) if isinstance(payload, dict) else True
+        cls._RUNTIME_SCENE = payload.get('scene') if isinstance(payload, dict) else None
+        cls._RUNTIME_COORDS_MTIME = mtime
 
     @staticmethod
     def _strip_quotes(s):
@@ -258,6 +320,10 @@ guard:节点A|节点B@@roi:盒1|盒2 —— 区域守卫声明：click/swipe/mul
             # 从 COORDS 查找（可能是点或方框）
             if key in self.COORDS:
                 return self.COORDS[key]
+            if self._RUNTIME_COORDS_PATH:
+                self._reload_runtime_coords_if_changed()
+                if key in self.COORDS:
+                    return self.COORDS[key]
             # 尝试解析 JSON 数组字符串
             if key.startswith('['):
                 arr = json.loads(key)
@@ -1020,7 +1086,8 @@ guard:节点A|节点B@@roi:盒1|盒2 —— 区域守卫声明：click/swipe/mul
         m = self.GUARD_MARGIN
         for g in guards:
             for box in g.get('boxes') or []:
-                bx, by, bw, bh = box
+                eff_box = self._GUARD_ROI_OVERRIDE.get(tuple(box), box) if self._GUARD_ROI_OVERRIDE else box
+                bx, by, bw, bh = eff_box
                 for (x, y) in pts:
                     if bx - m <= x <= bx + bw + m and by - m <= y <= by + bh + m:
                         return g
@@ -1271,6 +1338,8 @@ guard:节点A|节点B@@roi:盒1|盒2 —— 区域守卫声明：click/swipe/mul
         except Exception as e:
             print(f"[BatchSwipe] ⚠️ 识别截图失败: {e}")
             return False
+        if self._RUNTIME_COORDS_PATH:
+            self._reload_runtime_coords_if_changed()
         global_rois = global_rois or []
         for trig in triggers:
             if trig.get('kind') == 'ocr':
@@ -1574,6 +1643,10 @@ guard:节点A|节点B@@roi:盒1|盒2 —— 区域守卫声明：click/swipe/mul
         return True
 
     def run(self, context: Context, argv: CustomAction.RunArg) -> bool:
+        self._reload_runtime_coords_if_changed()
+        if self._RUNTIME_COORDS_PATH and not self._RUNTIME_LAYOUT_SAFE:
+            print("[BatchSwipe] ❌ 当前场景/布局未通过安全确认 (layout_safe=false)，已阻止盲目固定坐标动作")
+            return False
         param_str = argv.custom_action_param
         if not param_str:
             print("[BatchSwipe] 参数为空")
@@ -1737,6 +1810,11 @@ guard:节点A|节点B@@roi:盒1|盒2 —— 区域守卫声明：click/swipe/mul
         if attach_actions:
             missing += self._missing_coords(attach_actions)
         if missing:
+            if self._RUNTIME_COORDS_PATH and self._RUNTIME_LAYOUT_SAFE and self._RUNTIME_SCENE in (
+                'settlement', 'home', 'selection', 'supply', 'restart', 'map', 'squad_selection'
+            ):
+                print(f"[BatchSwipe] 场景已切换至 {self._RUNTIME_SCENE}，安全结束当前动作链交由 Pipeline 后续节点处理")
+                return True
             print(f"[BatchSwipe] ❌ 坐标键未定义，本次批量不执行：总计 {len(missing)} 个缺失 → {', '.join(missing)}")
             print("[BatchSwipe] 请确认：已加载坐标表（load_coords）；参数里的键名与坐标表中的键名完全一致。")
             return False
@@ -1834,6 +1912,14 @@ guard:节点A|节点B@@roi:盒1|盒2 —— 区域守卫声明：click/swipe/mul
                     return False
             return True
 
+        def _non_battle_scene_exited():
+            if not self._RUNTIME_COORDS_PATH:
+                return False
+            self._reload_runtime_coords_if_changed()
+            return self._RUNTIME_LAYOUT_SAFE and self._RUNTIME_SCENE in (
+                'settlement', 'home', 'selection', 'supply', 'restart', 'map', 'squad_selection'
+            )
+
         # 若配置了识别触发，执行前先识别一次（屏幕当前已命中则直接停止，不做任何动作）
         # ★ 「开头不识别」声明时跳过这轮（单次链：能量豆命中即出手，开局不可能有结算）
         if watch_triggers and not skip_first_watch and self._watch_check(context, controller, watch_triggers, watch_rois):
@@ -1872,6 +1958,9 @@ guard:节点A|节点B@@roi:盒1|盒2 —— 区域守卫声明：click/swipe/mul
                     print(f"[BatchSwipe] 🛡 定点守卫命中（第 {idx + 1}/{total} 个位置），"
                           f"停止剩余动作，跟随当前节点 next 列表执行")
                     return True
+                if _non_battle_scene_exited():
+                    print(f"[BatchSwipe] 场景已切换至 {self._RUNTIME_SCENE}，安全结束当前动作链交由 Pipeline 后续节点处理")
+                    return True
                 continue
 
             pos = f"执行到第 {idx+1}/{len(actions)} 个动作"
@@ -1891,6 +1980,9 @@ guard:节点A|节点B@@roi:盒1|盒2 —— 区域守卫声明：click/swipe/mul
                         print(f"[BatchSwipe] 🛡 守卫命中：动作「{self._pos_name(act, idx)}」触点进守卫区，"
                               f"识别到（{names}），停止剩余动作，跟随当前节点 next 列表执行")
                         return True
+                if _non_battle_scene_exited():
+                    print(f"[BatchSwipe] 场景已切换至 {self._RUNTIME_SCENE}，安全结束当前动作链交由 Pipeline 后续节点处理")
+                    return True
             if resume:
                 # 先把进度挪到「正在做的这个动作」：万一这次被判死/崩溃（来不及写完成），
                 # 下次也是从这个动作重做，而不是悄悄跳过它
@@ -1915,14 +2007,23 @@ guard:节点A|节点B@@roi:盒1|盒2 —— 区域守卫声明：click/swipe/mul
                     # ② 退化：主块动作照常，附属动作紧跟其后串行执行（不丢动作）
                     if not _submit_or_run(act, pos=pos):
                         _drain()
+                        if _non_battle_scene_exited():
+                            print(f"[BatchSwipe] 场景已切换至 {self._RUNTIME_SCENE}，安全结束当前动作链交由 Pipeline 后续节点处理")
+                            return True
                         return False
                     if not _submit_or_run(partner, pos=f"附属动作(第 {attach_used + 1} 个)"):
                         _drain()
+                        if _non_battle_scene_exited():
+                            print(f"[BatchSwipe] 场景已切换至 {self._RUNTIME_SCENE}，安全结束当前动作链交由 Pipeline 后续节点处理")
+                            return True
                         return False
                     attach_used += 1
             else:
                 if not _submit_or_run(act, pos=pos):
                     _drain()
+                    if _non_battle_scene_exited():
+                        print(f"[BatchSwipe] 场景已切换至 {self._RUNTIME_SCENE}，安全结束当前动作链交由 Pipeline 后续节点处理")
+                        return True
                     return False
 
             executed = idx + 1
@@ -1960,6 +2061,9 @@ guard:节点A|节点B@@roi:盒1|盒2 —— 区域守卫声明：click/swipe/mul
                     print(f"[BatchSwipe] 🔍 {reason}后识别到命中内容（断点停在 {self._pos_name(act, idx)}），"
                           f"停止剩余动作，跟随当前节点 next 列表执行")
                     return True
+                if _non_battle_scene_exited():
+                    print(f"[BatchSwipe] 场景已切换至 {self._RUNTIME_SCENE}，安全结束当前动作链交由 Pipeline 后续节点处理")
+                    return True
             # 固定动作：每 fixed_every 个普通动作后额外执行一次（不占 N 的计数；识别命中会先中断，不补执行 fixed）
             #           或 block 模式：每个顺序块结束后额外执行一次（_block_end 在解析时打好）
             if fixed_act:
@@ -1990,9 +2094,15 @@ guard:节点A|节点B@@roi:盒1|盒2 —— 区域守卫声明：click/swipe/mul
                             print(f"[BatchSwipe] 🔍 固定动作前识别到命中内容（断点停在 {self._pos_name(act, idx)}），"
                                   f"跳过本次固定动作并停止剩余动作，跟随当前节点 next 列表执行")
                             return True
+                        if _non_battle_scene_exited():
+                            print(f"[BatchSwipe] 场景已切换至 {self._RUNTIME_SCENE}，安全结束当前动作链交由 Pipeline 后续节点处理")
+                            return True
                     print(f"[BatchSwipe] 🔁 执行第 {executed}/{total} 个动作后，执行固定动作（{why}）")
                     if not _submit_or_run(fixed_act['action'], pos="固定动作"):
                         _drain()
+                        if _non_battle_scene_exited():
+                            print(f"[BatchSwipe] 场景已切换至 {self._RUNTIME_SCENE}，安全结束当前动作链交由 Pipeline 后续节点处理")
+                            return True
                         return False
             # 间隔：异步组内的动作用组内间隔（默认 0），其余用全局 interval；
             # ★ 「」无间隔组：组内相邻动作之间不插间隔（mid_group），块末之后恢复正常
