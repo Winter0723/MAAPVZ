@@ -158,7 +158,24 @@ class Catalog:
             if jobset is not None and title == endless:
                 if supplied.setdefault("作业集模式", "使用本地作业集") != "使用本地作业集":
                     raise ValueError("--jobset 仅用于本地作业集")
+            resume_training = (
+                title == endless
+                and supplied.get("作业集模式") == "使用本地作业集"
+                and supplied.get("无尽模式_重构") == "训练模式"
+                and supplied.get("何处开启") == "关内"
+            )
+
+            if resume_training:
+                supplied.pop("何处开启")
+
             self.compile(spec.get("option", []), supplied, override)
+
+            if resume_training:
+                override.setdefault(
+                    "无尽挑战_加载作业集代码", {}
+                )["next"] = [
+                    "无尽挑战_识别开始战斗"
+                ]
             if jobset is not None and title == endless:
                 node = override.setdefault("无尽挑战_加载作业集代码", {})
                 params = node.setdefault("custom_action_param", {"重置": True})

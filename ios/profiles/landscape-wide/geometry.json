@@ -185,7 +185,8 @@
         151,
         278
       ]
-    ]
+    ],
+    "artifact": []
   },
   "anchors": "anchors.npz",
   "anchor_regions": {
@@ -285,6 +286,15 @@
       96,
       119,
       37
+    ]
+  },
+  "artifact_anchor": {
+    "file": "artifact_anchor.png",
+    "rect": [
+      665,
+      102,
+      228,
+      51
     ]
   }
 }

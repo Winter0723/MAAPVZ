@@ -146,8 +146,44 @@ class VirtualController(CustomController, ControllerEventSink):
 
     @input_callback
     def click(self, x, y):
+        from time import monotonic, sleep
+
         with self.lock:
-            return bool(self.geometry and self._send(self.native.post_click, *self.geometry.to_native(x, y)))
+            point = (x, y)
+            now = monotonic()
+            pending = getattr(self, "_gourd_pending", None)
+            self._gourd_pending = None
+
+            gourd_targets = {
+                (664, 573): (942, 573),
+                (748, 577): (1026, 577),
+                (830, 577): (1108, 577),
+            }
+
+            if (
+                pending is not None
+                and now - pending < 3
+                and point in gourd_targets
+            ):
+                sleep(max(0, 0.25 - (now - pending)))
+                target = gourd_targets[point]
+                logging.info("Gourd mapping: %s -> %s", point, target)
+                return self._send(self.native.post_click, *target)
+
+            ok = bool(self.geometry and self._send(
+                self.native.post_click,
+                *self.geometry.to_native(x, y)
+            ))
+
+            if (
+                ok
+                and point == (749, 703)
+                and self.geometry is self.layouts.get("battle")
+                and self.geometry.frame == (1558, 720)
+            ):
+                self._gourd_pending = monotonic()
+
+            return ok
 
     @input_callback
     def swipe(self, x1, y1, x2, y2, duration):
