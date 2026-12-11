@@ -61,6 +61,12 @@ class SceneResolver:
         self._last_diag_ts: float = 0.0
         self._last_diag_reason: Optional[str] = None
 
+    def reset_hold(self) -> None:
+        """Clear transient base-scene hold & layout cache across black/loading transitions."""
+        self._last_known_base = None
+        self._last_known_ts = 0.0
+        self.provider.invalidate()
+
     def save_diagnostic(self, frame: np.ndarray, reason: str) -> Optional[Path]:
         if self.diagnostic_dir is None:
             return None
@@ -167,6 +173,13 @@ class SceneResolver:
 
         if not is_safe:
             self.provider.invalidate()
+            sample = frame[::4, ::4]
+            is_white_loading = int(sample.min()) > 235 or (
+                float(np.mean(sample > 240)) > 0.85 and float(np.std(sample)) < 35.0
+            )
+            if is_white_loading:
+                logging.debug("[SceneResolver] 检测到白底加载过渡画面，已暂停固定坐标")
+                return state, None
             reason = f"unknown_{fw}x{fh}"
             should_save = (
                 reason != self._last_diag_reason

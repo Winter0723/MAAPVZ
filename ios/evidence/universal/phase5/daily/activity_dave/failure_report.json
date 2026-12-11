@@ -1,0 +1,188 @@
+{
+  "entry": "活动合集",
+  "reason": "任务未到达预期结束节点",
+  "active_node": "导航_戴夫杯",
+  "last_failed_reco": "点击戴夫杯",
+  "last_next_list": [],
+  "candidate_rois_frame": {
+    "点击戴夫杯": [
+      58,
+      164,
+      94,
+      57
+    ]
+  },
+  "recent_nodes": [
+    "活动合集",
+    "戴夫杯_前置检查",
+    "导航_戴夫杯",
+    "导航_点击日常"
+  ],
+  "trace": [
+    {
+      "ts": 1796945452.395,
+      "event": "next_list.fail",
+      "name": "导航_戴夫杯",
+      "next": []
+    },
+    {
+      "ts": 1796945453.433,
+      "event": "reco.fail",
+      "name": "点击戴夫杯"
+    },
+    {
+      "ts": 1796945453.433,
+      "event": "next_list.fail",
+      "name": "导航_戴夫杯",
+      "next": []
+    },
+    {
+      "ts": 1796945454.676,
+      "event": "reco.fail",
+      "name": "点击戴夫杯"
+    },
+    {
+      "ts": 1796945454.676,
+      "event": "next_list.fail",
+      "name": "导航_戴夫杯",
+      "next": []
+    },
+    {
+      "ts": 1796945455.46,
+      "event": "reco.fail",
+      "name": "点击戴夫杯"
+    },
+    {
+      "ts": 1796945455.46,
+      "event": "next_list.fail",
+      "name": "导航_戴夫杯",
+      "next": []
+    },
+    {
+      "ts": 1796945456.593,
+      "event": "reco.fail",
+      "name": "点击戴夫杯"
+    },
+    {
+      "ts": 1796945456.593,
+      "event": "next_list.fail",
+      "name": "导航_戴夫杯",
+      "next": []
+    },
+    {
+      "ts": 1796945457.488,
+      "event": "reco.fail",
+      "name": "点击戴夫杯"
+    },
+    {
+      "ts": 1796945457.488,
+      "event": "next_list.fail",
+      "name": "导航_戴夫杯",
+      "next": []
+    },
+    {
+      "ts": 1796945458.533,
+      "event": "reco.fail",
+      "name": "点击戴夫杯"
+    },
+    {
+      "ts": 1796945458.533,
+      "event": "next_list.fail",
+      "name": "导航_戴夫杯",
+      "next": []
+    },
+    {
+      "ts": 1796945459.483,
+      "event": "reco.fail",
+      "name": "点击戴夫杯"
+    },
+    {
+      "ts": 1796945459.483,
+      "event": "next_list.fail",
+      "name": "导航_戴夫杯",
+      "next": []
+    },
+    {
+      "ts": 1796945460.445,
+      "event": "reco.fail",
+      "name": "点击戴夫杯"
+    },
+    {
+      "ts": 1796945460.445,
+      "event": "next_list.fail",
+      "name": "导航_戴夫杯",
+      "next": []
+    },
+    {
+      "ts": 1796945461.543,
+      "event": "reco.fail",
+      "name": "点击戴夫杯"
+    },
+    {
+      "ts": 1796945461.543,
+      "event": "next_list.fail",
+      "name": "导航_戴夫杯",
+      "next": []
+    },
+    {
+      "ts": 1796945462.473,
+      "event": "reco.fail",
+      "name": "点击戴夫杯"
+    },
+    {
+      "ts": 1796945462.474,
+      "event": "next_list.fail",
+      "name": "导航_戴夫杯",
+      "next": []
+    },
+    {
+      "ts": 1796945463.478,
+      "event": "reco.fail",
+      "name": "点击戴夫杯"
+    },
+    {
+      "ts": 1796945463.478,
+      "event": "next_list.fail",
+      "name": "导航_戴夫杯",
+      "next": []
+    },
+    {
+      "ts": 1796945464.703,
+      "event": "reco.fail",
+      "name": "点击戴夫杯"
+    },
+    {
+      "ts": 1796945464.703,
+      "event": "next_list.fail",
+      "name": "导航_戴夫杯",
+      "next": []
+    },
+    {
+      "ts": 1796945465.457,
+      "event": "reco.fail",
+      "name": "点击戴夫杯"
+    },
+    {
+      "ts": 1796945465.457,
+      "event": "next_list.fail",
+      "name": "导航_戴夫杯",
+      "next": []
+    },
+    {
+      "ts": 1796945466.482,
+      "event": "reco.fail",
+      "name": "点击戴夫杯"
+    },
+    {
+      "ts": 1796945466.482,
+      "event": "next_list.fail",
+      "name": "导航_戴夫杯",
+      "next": []
+    },
+    {
+      "ts": 1796945466.482,
+      "event": "pipeline.fail",
+      "name": "导航_戴夫杯"
+    }
+  ]
+}

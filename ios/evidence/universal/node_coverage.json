@@ -1,36 +1,36 @@
 {
   "summary": {
-    "total_nodes": 1443,
+    "total_nodes": 1451,
     "unaudited_count": 0,
     "by_status": {
-      "adapted": 274,
-      "pending-calibration": 728,
-      "reused": 381,
+      "adapted": 576,
+      "pending-calibration": 449,
+      "reused": 366,
       "unsupported": 43,
       "verified-live": 6,
       "verified-offline": 11
     },
     "by_category": {
-      "A:reused": 381,
-      "B:geometry": 104,
-      "C:ios_resource": 13,
+      "A:reused": 366,
+      "B:geometry": 392,
+      "C:ios_resource": 27,
       "D:agent_platform": 143,
       "E:platform_specific": 74,
-      "F:pending_calibration": 728
+      "F:pending_calibration": 449
     },
-    "endless_total": 171,
+    "endless_total": 179,
     "endless_by_status": {
-      "adapted": 87,
-      "pending-calibration": 12,
-      "reused": 47,
+      "adapted": 103,
+      "pending-calibration": 9,
+      "reused": 42,
       "unsupported": 8,
       "verified-live": 6,
       "verified-offline": 11
     },
     "general_total": 113,
     "general_by_status": {
-      "adapted": 11,
-      "pending-calibration": 26,
+      "adapted": 13,
+      "pending-calibration": 24,
       "reused": 73,
       "unsupported": 1,
       "verified-offline": 2
@@ -41,10 +41,9 @@
         "pending-calibration": 1
       },
       "免广告卡": {
-        "total": 90,
-        "adapted": 22,
-        "reused": 36,
-        "pending-calibration": 24,
+        "total": 98,
+        "adapted": 60,
+        "reused": 30,
         "verified-offline": 1,
         "unsupported": 7
       },
@@ -54,18 +53,18 @@
         "reused": 3
       },
       "创意庭院": {
-        "total": 141,
-        "adapted": 23,
-        "reused": 43,
-        "pending-calibration": 66,
+        "total": 149,
+        "adapted": 43,
+        "reused": 38,
+        "pending-calibration": 59,
         "unsupported": 8,
         "verified-offline": 1
       },
       "刷胜场/金币(beta)": {
-        "total": 122,
-        "reused": 39,
-        "pending-calibration": 54,
-        "adapted": 21,
+        "total": 130,
+        "adapted": 57,
+        "reused": 32,
+        "pending-calibration": 33,
         "verified-offline": 1,
         "unsupported": 7
       },
@@ -75,10 +74,9 @@
         "pending-calibration": 38
       },
       "好友点赞": {
-        "total": 51,
-        "reused": 19,
-        "adapted": 21,
-        "pending-calibration": 3,
+        "total": 59,
+        "adapted": 37,
+        "reused": 14,
         "verified-offline": 1,
         "unsupported": 7
       },
@@ -87,37 +85,36 @@
         "reused": 1
       },
       "幸运宝藏(beta)": {
-        "total": 59,
-        "reused": 21,
-        "adapted": 19,
-        "pending-calibration": 11,
+        "total": 67,
+        "adapted": 42,
+        "reused": 16,
         "verified-offline": 1,
+        "pending-calibration": 1,
         "unsupported": 7
       },
       "开始登录": {
-        "total": 74,
+        "total": 82,
+        "adapted": 35,
         "unsupported": 24,
-        "reused": 26,
-        "adapted": 19,
-        "pending-calibration": 4,
-        "verified-offline": 1
+        "reused": 21,
+        "verified-offline": 1,
+        "pending-calibration": 1
       },
       "旅行原木(beta)": {
-        "total": 54,
-        "reused": 22,
-        "adapted": 20,
-        "pending-calibration": 4,
+        "total": 62,
+        "adapted": 37,
+        "reused": 17,
         "verified-offline": 1,
         "unsupported": 7
       },
       "无尽挑战(beta)": {
-        "total": 117,
+        "total": 125,
+        "adapted": 72,
         "verified-offline": 4,
-        "reused": 41,
-        "adapted": 56,
-        "pending-calibration": 5,
+        "reused": 36,
         "unsupported": 8,
-        "verified-live": 3
+        "verified-live": 3,
+        "pending-calibration": 2
       },
       "无尽挑战(beta)[Agent动态]": {
         "total": 54,
@@ -132,51 +129,48 @@
         "unsupported": 1
       },
       "时空秘境(beta)": {
-        "total": 206,
+        "total": 214,
+        "adapted": 102,
         "verified-offline": 4,
-        "reused": 56,
-        "pending-calibration": 50,
-        "adapted": 86,
+        "reused": 51,
+        "pending-calibration": 47,
         "unsupported": 7,
         "verified-live": 3
       },
       "植物探险(beta)": {
-        "total": 171,
-        "reused": 42,
-        "adapted": 97,
-        "pending-calibration": 24,
+        "total": 179,
+        "adapted": 134,
+        "reused": 37,
         "verified-offline": 1,
         "unsupported": 7
       },
       "活动合集": {
-        "total": 66,
-        "reused": 25,
-        "adapted": 23,
-        "pending-calibration": 10,
+        "total": 74,
+        "adapted": 45,
+        "reused": 20,
         "verified-offline": 1,
+        "pending-calibration": 1,
         "unsupported": 7
       },
       "潘妮秘宝(beta)": {
-        "total": 65,
-        "reused": 19,
-        "adapted": 35,
-        "pending-calibration": 3,
+        "total": 73,
+        "adapted": 51,
+        "reused": 14,
         "verified-offline": 1,
         "unsupported": 7
       },
       "碎片挑战(beta)": {
-        "total": 342,
-        "reused": 109,
-        "adapted": 25,
-        "pending-calibration": 199,
+        "total": 350,
+        "adapted": 240,
+        "reused": 98,
         "verified-offline": 1,
+        "pending-calibration": 3,
         "unsupported": 8
       },
       "签到": {
-        "total": 49,
-        "reused": 20,
-        "adapted": 18,
-        "pending-calibration": 3,
+        "total": 57,
+        "adapted": 34,
+        "reused": 15,
         "verified-offline": 1,
         "unsupported": 7
       }
@@ -391,6 +385,290 @@
       "reason": "依赖 Windows/Android 专属能力 (CleanupMaafwBakLogs)"
     },
     {
+      "name": "iOS_定位_底部抽屉_日常",
+      "source_file": "ios/resources/pipeline/home.json",
+      "tasks": [
+        "免广告卡",
+        "创意庭院",
+        "刷胜场/金币(beta)",
+        "好友点赞",
+        "幸运宝藏(beta)",
+        "开始登录",
+        "旅行原木(beta)",
+        "无尽挑战(beta)",
+        "时空秘境(beta)",
+        "植物探险(beta)",
+        "活动合集",
+        "潘妮秘宝(beta)",
+        "碎片挑战(beta)",
+        "签到"
+      ],
+      "reachable": true,
+      "recognition": "OCR",
+      "action": "Click",
+      "custom_action": "",
+      "custom_recognition": "",
+      "geom_fields": [
+        "roi",
+        "target"
+      ],
+      "offset_fields": [],
+      "option_re_enabled": false,
+      "category": "C:ios_resource",
+      "status": "adapted",
+      "ios_override": "ios/resources/pipeline/home.json",
+      "evidence": "",
+      "reason": "已在 iOS Pipeline 覆盖配置中完成适配"
+    },
+    {
+      "name": "iOS_定位_底部抽屉_植物",
+      "source_file": "ios/resources/pipeline/home.json",
+      "tasks": [
+        "免广告卡",
+        "创意庭院",
+        "刷胜场/金币(beta)",
+        "好友点赞",
+        "幸运宝藏(beta)",
+        "开始登录",
+        "旅行原木(beta)",
+        "无尽挑战(beta)",
+        "时空秘境(beta)",
+        "植物探险(beta)",
+        "活动合集",
+        "潘妮秘宝(beta)",
+        "碎片挑战(beta)",
+        "签到"
+      ],
+      "reachable": true,
+      "recognition": "OCR",
+      "action": "Click",
+      "custom_action": "",
+      "custom_recognition": "",
+      "geom_fields": [
+        "roi",
+        "target"
+      ],
+      "offset_fields": [],
+      "option_re_enabled": false,
+      "category": "C:ios_resource",
+      "status": "adapted",
+      "ios_override": "ios/resources/pipeline/home.json",
+      "evidence": "",
+      "reason": "已在 iOS Pipeline 覆盖配置中完成适配"
+    },
+    {
+      "name": "iOS_定位_底部抽屉_竞技",
+      "source_file": "ios/resources/pipeline/home.json",
+      "tasks": [
+        "免广告卡",
+        "创意庭院",
+        "刷胜场/金币(beta)",
+        "好友点赞",
+        "幸运宝藏(beta)",
+        "开始登录",
+        "旅行原木(beta)",
+        "无尽挑战(beta)",
+        "时空秘境(beta)",
+        "植物探险(beta)",
+        "活动合集",
+        "潘妮秘宝(beta)",
+        "碎片挑战(beta)",
+        "签到"
+      ],
+      "reachable": true,
+      "recognition": "OCR",
+      "action": "Click",
+      "custom_action": "",
+      "custom_recognition": "",
+      "geom_fields": [
+        "roi",
+        "target"
+      ],
+      "offset_fields": [],
+      "option_re_enabled": false,
+      "category": "C:ios_resource",
+      "status": "adapted",
+      "ios_override": "ios/resources/pipeline/home.json",
+      "evidence": "",
+      "reason": "已在 iOS Pipeline 覆盖配置中完成适配"
+    },
+    {
+      "name": "iOS_定位_戴夫杯结算返回",
+      "source_file": "ios/resources/pipeline/home.json",
+      "tasks": [
+        "免广告卡",
+        "创意庭院",
+        "刷胜场/金币(beta)",
+        "好友点赞",
+        "幸运宝藏(beta)",
+        "开始登录",
+        "旅行原木(beta)",
+        "无尽挑战(beta)",
+        "时空秘境(beta)",
+        "植物探险(beta)",
+        "活动合集",
+        "潘妮秘宝(beta)",
+        "碎片挑战(beta)",
+        "签到"
+      ],
+      "reachable": true,
+      "recognition": "OCR",
+      "action": "Click",
+      "custom_action": "",
+      "custom_recognition": "",
+      "geom_fields": [
+        "roi"
+      ],
+      "offset_fields": [],
+      "option_re_enabled": false,
+      "category": "C:ios_resource",
+      "status": "adapted",
+      "ios_override": "ios/resources/pipeline/home.json",
+      "evidence": "",
+      "reason": "已在 iOS Pipeline 覆盖配置中完成适配"
+    },
+    {
+      "name": "iOS_定位_戴夫杯退出",
+      "source_file": "ios/resources/pipeline/home.json",
+      "tasks": [
+        "免广告卡",
+        "创意庭院",
+        "刷胜场/金币(beta)",
+        "好友点赞",
+        "幸运宝藏(beta)",
+        "开始登录",
+        "旅行原木(beta)",
+        "无尽挑战(beta)",
+        "时空秘境(beta)",
+        "植物探险(beta)",
+        "活动合集",
+        "潘妮秘宝(beta)",
+        "碎片挑战(beta)",
+        "签到"
+      ],
+      "reachable": true,
+      "recognition": "OCR",
+      "action": "Click",
+      "custom_action": "",
+      "custom_recognition": "",
+      "geom_fields": [
+        "roi",
+        "target"
+      ],
+      "offset_fields": [],
+      "option_re_enabled": false,
+      "category": "C:ios_resource",
+      "status": "adapted",
+      "ios_override": "ios/resources/pipeline/home.json",
+      "evidence": "",
+      "reason": "已在 iOS Pipeline 覆盖配置中完成适配"
+    },
+    {
+      "name": "iOS_定位_无尽训练终止确定",
+      "source_file": "ios/resources/pipeline/home.json",
+      "tasks": [
+        "免广告卡",
+        "创意庭院",
+        "刷胜场/金币(beta)",
+        "好友点赞",
+        "幸运宝藏(beta)",
+        "开始登录",
+        "旅行原木(beta)",
+        "无尽挑战(beta)",
+        "时空秘境(beta)",
+        "植物探险(beta)",
+        "活动合集",
+        "潘妮秘宝(beta)",
+        "碎片挑战(beta)",
+        "签到"
+      ],
+      "reachable": true,
+      "recognition": "OCR",
+      "action": "Click",
+      "custom_action": "",
+      "custom_recognition": "",
+      "geom_fields": [
+        "roi"
+      ],
+      "offset_fields": [],
+      "option_re_enabled": false,
+      "category": "C:ios_resource",
+      "status": "adapted",
+      "ios_override": "ios/resources/pipeline/home.json",
+      "evidence": "",
+      "reason": "已在 iOS Pipeline 覆盖配置中完成适配"
+    },
+    {
+      "name": "iOS_定位_无尽训练返回",
+      "source_file": "ios/resources/pipeline/home.json",
+      "tasks": [
+        "免广告卡",
+        "创意庭院",
+        "刷胜场/金币(beta)",
+        "好友点赞",
+        "幸运宝藏(beta)",
+        "开始登录",
+        "旅行原木(beta)",
+        "无尽挑战(beta)",
+        "时空秘境(beta)",
+        "植物探险(beta)",
+        "活动合集",
+        "潘妮秘宝(beta)",
+        "碎片挑战(beta)",
+        "签到"
+      ],
+      "reachable": true,
+      "recognition": "OCR",
+      "action": "Click",
+      "custom_action": "",
+      "custom_recognition": "",
+      "geom_fields": [
+        "roi"
+      ],
+      "offset_fields": [],
+      "option_re_enabled": false,
+      "category": "C:ios_resource",
+      "status": "adapted",
+      "ios_override": "ios/resources/pipeline/home.json",
+      "evidence": "",
+      "reason": "已在 iOS Pipeline 覆盖配置中完成适配"
+    },
+    {
+      "name": "iOS_定位_点击继续游戏",
+      "source_file": "ios/resources/pipeline/home.json",
+      "tasks": [
+        "免广告卡",
+        "创意庭院",
+        "刷胜场/金币(beta)",
+        "好友点赞",
+        "幸运宝藏(beta)",
+        "开始登录",
+        "旅行原木(beta)",
+        "无尽挑战(beta)",
+        "时空秘境(beta)",
+        "植物探险(beta)",
+        "活动合集",
+        "潘妮秘宝(beta)",
+        "碎片挑战(beta)",
+        "签到"
+      ],
+      "reachable": true,
+      "recognition": "OCR",
+      "action": "Click",
+      "custom_action": "",
+      "custom_recognition": "",
+      "geom_fields": [
+        "roi"
+      ],
+      "offset_fields": [],
+      "option_re_enabled": false,
+      "category": "C:ios_resource",
+      "status": "adapted",
+      "ios_override": "ios/resources/pipeline/home.json",
+      "evidence": "",
+      "reason": "已在 iOS Pipeline 覆盖配置中完成适配"
+    },
+    {
       "name": "iOS_无尽失败_OCR",
       "source_file": "ios/resources/pipeline/endless.json",
       "tasks": [],
@@ -495,12 +773,12 @@
     },
     {
       "name": "iOS_领取钻石_模板",
-      "source_file": "ios/resources/pipeline/daily.json",
+      "source_file": "ios/resources/pipeline/video_card.json",
       "tasks": [
         "免广告卡"
       ],
       "reachable": true,
-      "recognition": "TemplateMatch",
+      "recognition": "OCR",
       "action": "DoNothing",
       "custom_action": "",
       "custom_recognition": "",
@@ -511,13 +789,13 @@
       "option_re_enabled": false,
       "category": "C:ios_resource",
       "status": "adapted",
-      "ios_override": "ios/resources/pipeline/daily.json",
+      "ios_override": "ios/resources/pipeline/video_card.json",
       "evidence": "",
       "reason": "已在 iOS Pipeline 覆盖配置中完成适配"
     },
     {
       "name": "iOS_领取钻石_颜色",
-      "source_file": "ios/resources/pipeline/daily.json",
+      "source_file": "ios/resources/pipeline/video_card.json",
       "tasks": [
         "免广告卡"
       ],
@@ -533,7 +811,7 @@
       "option_re_enabled": false,
       "category": "C:ios_resource",
       "status": "adapted",
-      "ios_override": "ios/resources/pipeline/daily.json",
+      "ios_override": "ios/resources/pipeline/video_card.json",
       "evidence": "",
       "reason": "已在 iOS Pipeline 覆盖配置中完成适配"
     },
@@ -765,11 +1043,11 @@
       "geom_fields": [],
       "offset_fields": [],
       "option_re_enabled": false,
-      "category": "A:reused",
-      "status": "reused",
-      "ios_override": "",
+      "category": "B:geometry",
+      "status": "adapted",
+      "ios_override": "ios/resources/pipeline/video_card.json",
       "evidence": "",
-      "reason": "无固定坐标或平台差异，直接复用原版节点"
+      "reason": "已在 iOS Pipeline 覆盖配置中完成适配"
     },
     {
       "name": "免广告卡_免费每日50钻",
@@ -927,11 +1205,11 @@
       ],
       "offset_fields": [],
       "option_re_enabled": false,
-      "category": "F:pending_calibration",
-      "status": "pending-calibration",
-      "ios_override": "",
+      "category": "B:geometry",
+      "status": "adapted",
+      "ios_override": "ios/resources/pipeline/video_card.json",
       "evidence": "",
-      "reason": "含 Android 固定几何字段 ['roi']，尚缺真实 iOS 截图校准"
+      "reason": "已在 iOS Pipeline 覆盖配置中完成适配"
     },
     {
       "name": "免广告卡_超z钥匙_点击继续",
@@ -967,11 +1245,11 @@
       ],
       "offset_fields": [],
       "option_re_enabled": false,
-      "category": "F:pending_calibration",
-      "status": "pending-calibration",
-      "ios_override": "",
+      "category": "B:geometry",
+      "status": "adapted",
+      "ios_override": "ios/resources/pipeline/video_card.json",
       "evidence": "",
-      "reason": "含 Android 固定几何字段 ['roi']，尚缺真实 iOS 截图校准"
+      "reason": "已在 iOS Pipeline 覆盖配置中完成适配"
     },
     {
       "name": "免广告卡_超z钥匙_点击超z",
@@ -989,11 +1267,11 @@
       ],
       "offset_fields": [],
       "option_re_enabled": false,
-      "category": "F:pending_calibration",
-      "status": "pending-calibration",
-      "ios_override": "",
+      "category": "B:geometry",
+      "status": "adapted",
+      "ios_override": "ios/resources/pipeline/video_card.json",
       "evidence": "",
-      "reason": "含 Android 固定几何字段 ['roi']，尚缺真实 iOS 截图校准"
+      "reason": "已在 iOS Pipeline 覆盖配置中完成适配"
     },
     {
       "name": "免广告卡_超z钥匙_点击钥匙的加号",
@@ -1011,11 +1289,11 @@
       ],
       "offset_fields": [],
       "option_re_enabled": false,
-      "category": "F:pending_calibration",
-      "status": "pending-calibration",
-      "ios_override": "",
+      "category": "B:geometry",
+      "status": "adapted",
+      "ios_override": "ios/resources/pipeline/video_card.json",
       "evidence": "",
-      "reason": "含 Android 固定几何字段 ['roi']，尚缺真实 iOS 截图校准"
+      "reason": "已在 iOS Pipeline 覆盖配置中完成适配"
     },
     {
       "name": "免广告卡_超z钥匙_观看广告",
@@ -1033,11 +1311,11 @@
       ],
       "offset_fields": [],
       "option_re_enabled": false,
-      "category": "F:pending_calibration",
-      "status": "pending-calibration",
-      "ios_override": "",
+      "category": "B:geometry",
+      "status": "adapted",
+      "ios_override": "ios/resources/pipeline/video_card.json",
       "evidence": "",
-      "reason": "含 Android 固定几何字段 ['roi']，尚缺真实 iOS 截图校准"
+      "reason": "已在 iOS Pipeline 覆盖配置中完成适配"
     },
     {
       "name": "免广告卡_超z钥匙_观看广告_服务器通讯中",
@@ -1055,11 +1333,11 @@
       ],
       "offset_fields": [],
       "option_re_enabled": false,
-      "category": "F:pending_calibration",
-      "status": "pending-calibration",
-      "ios_override": "",
+      "category": "B:geometry",
+      "status": "adapted",
+      "ios_override": "ios/resources/pipeline/video_card.json",
       "evidence": "",
-      "reason": "含 Android 固定几何字段 ['roi']，尚缺真实 iOS 截图校准"
+      "reason": "已在 iOS Pipeline 覆盖配置中完成适配"
     },
     {
       "name": "免广告卡_超z钥匙_观看广告_确定",
@@ -1077,11 +1355,11 @@
       ],
       "offset_fields": [],
       "option_re_enabled": false,
-      "category": "F:pending_calibration",
-      "status": "pending-calibration",
-      "ios_override": "",
+      "category": "B:geometry",
+      "status": "adapted",
+      "ios_override": "ios/resources/pipeline/video_card.json",
       "evidence": "",
-      "reason": "含 Android 固定几何字段 ['roi']，尚缺真实 iOS 截图校准"
+      "reason": "已在 iOS Pipeline 覆盖配置中完成适配"
     },
     {
       "name": "免广告卡_超z钥匙_返回",
@@ -1099,11 +1377,11 @@
       ],
       "offset_fields": [],
       "option_re_enabled": false,
-      "category": "F:pending_calibration",
-      "status": "pending-calibration",
-      "ios_override": "",
+      "category": "C:ios_resource",
+      "status": "adapted",
+      "ios_override": "ios/resources/pipeline/video_card.json",
       "evidence": "",
-      "reason": "含 Android 固定几何字段 ['roi']，尚缺真实 iOS 截图校准"
+      "reason": "已在 iOS Pipeline 覆盖配置中完成适配"
     },
     {
       "name": "免广告卡_超z钥匙_返回1",
@@ -1121,11 +1399,11 @@
       ],
       "offset_fields": [],
       "option_re_enabled": false,
-      "category": "F:pending_calibration",
-      "status": "pending-calibration",
-      "ios_override": "",
+      "category": "B:geometry",
+      "status": "adapted",
+      "ios_override": "ios/resources/pipeline/video_card.json",
       "evidence": "",
-      "reason": "含 Android 固定几何字段 ['roi']，尚缺真实 iOS 截图校准"
+      "reason": "已在 iOS Pipeline 覆盖配置中完成适配"
     },
     {
       "name": "关闭pvz_360",
@@ -1641,11 +1919,11 @@
       ],
       "offset_fields": [],
       "option_re_enabled": false,
-      "category": "F:pending_calibration",
-      "status": "pending-calibration",
-      "ios_override": "",
+      "category": "B:geometry",
+      "status": "adapted",
+      "ios_override": "ios/resources/pipeline/activities.json",
       "evidence": "",
-      "reason": "含 Android 固定几何字段 ['roi']，尚缺真实 iOS 截图校准"
+      "reason": "已在 iOS Pipeline 覆盖配置中完成适配"
     },
     {
       "name": "创意庭院_使用收藏的关卡_点击游玩",
@@ -1663,11 +1941,11 @@
       ],
       "offset_fields": [],
       "option_re_enabled": false,
-      "category": "F:pending_calibration",
-      "status": "pending-calibration",
-      "ios_override": "",
+      "category": "B:geometry",
+      "status": "adapted",
+      "ios_override": "ios/resources/pipeline/activities.json",
       "evidence": "",
-      "reason": "含 Android 固定几何字段 ['roi']，尚缺真实 iOS 截图校准"
+      "reason": "已在 iOS Pipeline 覆盖配置中完成适配"
     },
     {
       "name": "创意庭院_使用收藏的关卡_第一个收藏关",
@@ -1685,11 +1963,11 @@
       ],
       "offset_fields": [],
       "option_re_enabled": false,
-      "category": "F:pending_calibration",
-      "status": "pending-calibration",
-      "ios_override": "",
+      "category": "B:geometry",
+      "status": "adapted",
+      "ios_override": "ios/resources/pipeline/activities.json",
       "evidence": "",
-      "reason": "含 Android 固定几何字段 ['target']，尚缺真实 iOS 截图校准"
+      "reason": "已在 iOS Pipeline 覆盖配置中完成适配"
     },
     {
       "name": "创意庭院_分享_关闭QQ",
@@ -3368,11 +3646,11 @@
       ],
       "offset_fields": [],
       "option_re_enabled": false,
-      "category": "F:pending_calibration",
-      "status": "pending-calibration",
-      "ios_override": "",
+      "category": "B:geometry",
+      "status": "adapted",
+      "ios_override": "ios/resources/pipeline/activities.json",
       "evidence": "",
-      "reason": "含 Android 固定几何字段 ['roi']，尚缺真实 iOS 截图校准"
+      "reason": "已在 iOS Pipeline 覆盖配置中完成适配"
     },
     {
       "name": "创意庭院_选择砸罐子",
@@ -7606,11 +7884,11 @@
       ],
       "offset_fields": [],
       "option_re_enabled": false,
-      "category": "F:pending_calibration",
-      "status": "pending-calibration",
-      "ios_override": "",
+      "category": "B:geometry",
+      "status": "adapted",
+      "ios_override": "ios/resources/pipeline/egypt8.json",
       "evidence": "",
-      "reason": "含 Android 固定几何字段 ['roi']，尚缺真实 iOS 截图校准"
+      "reason": "已在 iOS Pipeline 覆盖配置中完成适配"
     },
     {
       "name": "埃及8_仙人掌",
@@ -7630,11 +7908,11 @@
         "target_offset"
       ],
       "option_re_enabled": false,
-      "category": "F:pending_calibration",
-      "status": "pending-calibration",
-      "ios_override": "",
+      "category": "B:geometry",
+      "status": "adapted",
+      "ios_override": "ios/resources/pipeline/egypt8.json",
       "evidence": "",
-      "reason": "含 Android 固定几何字段 ['roi']，尚缺真实 iOS 截图校准"
+      "reason": "已在 iOS Pipeline 覆盖配置中完成适配"
     },
     {
       "name": "埃及8_加速",
@@ -7653,11 +7931,11 @@
       ],
       "offset_fields": [],
       "option_re_enabled": false,
-      "category": "F:pending_calibration",
-      "status": "pending-calibration",
-      "ios_override": "",
+      "category": "B:geometry",
+      "status": "adapted",
+      "ios_override": "ios/resources/pipeline/egypt8.json",
       "evidence": "",
-      "reason": "含 Android 固定几何字段 ['roi', 'target']，尚缺真实 iOS 截图校准"
+      "reason": "已在 iOS Pipeline 覆盖配置中完成适配"
     },
     {
       "name": "埃及8_定位",
@@ -7737,11 +8015,11 @@
         "target_offset"
       ],
       "option_re_enabled": false,
-      "category": "F:pending_calibration",
-      "status": "pending-calibration",
-      "ios_override": "",
+      "category": "B:geometry",
+      "status": "adapted",
+      "ios_override": "ios/resources/pipeline/egypt8.json",
       "evidence": "",
-      "reason": "含 Android 固定几何字段 ['roi']，尚缺真实 iOS 截图校准"
+      "reason": "已在 iOS Pipeline 覆盖配置中完成适配"
     },
     {
       "name": "埃及8_开始战斗(局内)",
@@ -7759,11 +8037,11 @@
       ],
       "offset_fields": [],
       "option_re_enabled": false,
-      "category": "F:pending_calibration",
-      "status": "pending-calibration",
-      "ios_override": "",
+      "category": "B:geometry",
+      "status": "adapted",
+      "ios_override": "ios/resources/pipeline/egypt8.json",
       "evidence": "",
-      "reason": "含 Android 固定几何字段 ['roi']，尚缺真实 iOS 截图校准"
+      "reason": "已在 iOS Pipeline 覆盖配置中完成适配"
     },
     {
       "name": "埃及8_开始战斗(选卡)",
@@ -7781,11 +8059,11 @@
       ],
       "offset_fields": [],
       "option_re_enabled": false,
-      "category": "F:pending_calibration",
-      "status": "pending-calibration",
-      "ios_override": "",
+      "category": "B:geometry",
+      "status": "adapted",
+      "ios_override": "ios/resources/pipeline/egypt8.json",
       "evidence": "",
-      "reason": "含 Android 固定几何字段 ['roi']，尚缺真实 iOS 截图校准"
+      "reason": "已在 iOS Pipeline 覆盖配置中完成适配"
     },
     {
       "name": "埃及8_检索阵容完整性",
@@ -7803,11 +8081,11 @@
       ],
       "offset_fields": [],
       "option_re_enabled": false,
-      "category": "F:pending_calibration",
-      "status": "pending-calibration",
-      "ios_override": "",
+      "category": "B:geometry",
+      "status": "adapted",
+      "ios_override": "ios/resources/pipeline/egypt8.json",
       "evidence": "",
-      "reason": "含 Android 固定几何字段 ['roi']，尚缺真实 iOS 截图校准"
+      "reason": "已在 iOS Pipeline 覆盖配置中完成适配"
     },
     {
       "name": "埃及8_次数入口",
@@ -7845,11 +8123,11 @@
       ],
       "offset_fields": [],
       "option_re_enabled": false,
-      "category": "F:pending_calibration",
-      "status": "pending-calibration",
-      "ios_override": "",
+      "category": "B:geometry",
+      "status": "adapted",
+      "ios_override": "ios/resources/pipeline/egypt8.json",
       "evidence": "",
-      "reason": "含 Android 固定几何字段 ['roi']，尚缺真实 iOS 截图校准"
+      "reason": "已在 iOS Pipeline 覆盖配置中完成适配"
     },
     {
       "name": "埃及8_滑动",
@@ -7869,11 +8147,11 @@
       ],
       "offset_fields": [],
       "option_re_enabled": false,
-      "category": "F:pending_calibration",
-      "status": "pending-calibration",
-      "ios_override": "",
+      "category": "B:geometry",
+      "status": "adapted",
+      "ios_override": "ios/resources/pipeline/egypt8.json",
       "evidence": "",
-      "reason": "含 Android 固定几何字段 ['roi', 'begin', 'end']，尚缺真实 iOS 截图校准"
+      "reason": "已在 iOS Pipeline 覆盖配置中完成适配"
     },
     {
       "name": "埃及8_滑回最顶上",
@@ -7893,11 +8171,11 @@
       ],
       "offset_fields": [],
       "option_re_enabled": false,
-      "category": "F:pending_calibration",
-      "status": "pending-calibration",
-      "ios_override": "",
+      "category": "B:geometry",
+      "status": "adapted",
+      "ios_override": "ios/resources/pipeline/egypt8.json",
       "evidence": "",
-      "reason": "含 Android 固定几何字段 ['roi', 'begin', 'end']，尚缺真实 iOS 截图校准"
+      "reason": "已在 iOS Pipeline 覆盖配置中完成适配"
     },
     {
       "name": "埃及8_点击继续",
@@ -7915,11 +8193,11 @@
       ],
       "offset_fields": [],
       "option_re_enabled": false,
-      "category": "F:pending_calibration",
-      "status": "pending-calibration",
-      "ios_override": "",
+      "category": "B:geometry",
+      "status": "adapted",
+      "ios_override": "ios/resources/pipeline/egypt8.json",
       "evidence": "",
-      "reason": "含 Android 固定几何字段 ['roi']，尚缺真实 iOS 截图校准"
+      "reason": "已在 iOS Pipeline 覆盖配置中完成适配"
     },
     {
       "name": "埃及8_胜利",
@@ -7937,11 +8215,11 @@
       ],
       "offset_fields": [],
       "option_re_enabled": false,
-      "category": "F:pending_calibration",
-      "status": "pending-calibration",
-      "ios_override": "",
+      "category": "B:geometry",
+      "status": "adapted",
+      "ios_override": "ios/resources/pipeline/egypt8.json",
       "evidence": "",
-      "reason": "含 Android 固定几何字段 ['roi']，尚缺真实 iOS 截图校准"
+      "reason": "已在 iOS Pipeline 覆盖配置中完成适配"
     },
     {
       "name": "埃及8_进入关卡",
@@ -7957,11 +8235,11 @@
       "geom_fields": [],
       "offset_fields": [],
       "option_re_enabled": false,
-      "category": "A:reused",
-      "status": "reused",
-      "ios_override": "",
+      "category": "B:geometry",
+      "status": "adapted",
+      "ios_override": "ios/resources/pipeline/egypt8.json",
       "evidence": "",
-      "reason": "无固定坐标或平台差异，直接复用原版节点"
+      "reason": "已在 iOS Pipeline 覆盖配置中完成适配"
     },
     {
       "name": "埃及8_进入到局内",
@@ -7979,11 +8257,11 @@
       ],
       "offset_fields": [],
       "option_re_enabled": false,
-      "category": "F:pending_calibration",
-      "status": "pending-calibration",
-      "ios_override": "",
+      "category": "B:geometry",
+      "status": "adapted",
+      "ios_override": "ios/resources/pipeline/egypt8.json",
       "evidence": "",
-      "reason": "含 Android 固定几何字段 ['roi']，尚缺真实 iOS 截图校准"
+      "reason": "已在 iOS Pipeline 覆盖配置中完成适配"
     },
     {
       "name": "埃及8_选择多余植物进行占位",
@@ -8012,11 +8290,11 @@
       "geom_fields": [],
       "offset_fields": [],
       "option_re_enabled": false,
-      "category": "A:reused",
-      "status": "reused",
-      "ios_override": "",
+      "category": "B:geometry",
+      "status": "adapted",
+      "ios_override": "ios/resources/pipeline/egypt8.json",
       "evidence": "",
-      "reason": "无固定坐标或平台差异，直接复用原版节点"
+      "reason": "已在 iOS Pipeline 覆盖配置中完成适配"
     },
     {
       "name": "埃及8_选择简单",
@@ -8034,11 +8312,11 @@
       ],
       "offset_fields": [],
       "option_re_enabled": false,
-      "category": "F:pending_calibration",
-      "status": "pending-calibration",
-      "ios_override": "",
+      "category": "B:geometry",
+      "status": "adapted",
+      "ios_override": "ios/resources/pipeline/egypt8.json",
       "evidence": "",
-      "reason": "含 Android 固定几何字段 ['roi']，尚缺真实 iOS 截图校准"
+      "reason": "已在 iOS Pipeline 覆盖配置中完成适配"
     },
     {
       "name": "埃及_找第8关",
@@ -8057,11 +8335,11 @@
       ],
       "offset_fields": [],
       "option_re_enabled": false,
-      "category": "F:pending_calibration",
-      "status": "pending-calibration",
-      "ios_override": "",
+      "category": "B:geometry",
+      "status": "adapted",
+      "ios_override": "ios/resources/pipeline/egypt8.json",
       "evidence": "",
-      "reason": "含 Android 固定几何字段 ['begin', 'end']，尚缺真实 iOS 截图校准"
+      "reason": "已在 iOS Pipeline 覆盖配置中完成适配"
     },
     {
       "name": "太好了，我居然在主界面耶！( •̀ ω •́ )y",
@@ -8214,11 +8492,11 @@
       "geom_fields": [],
       "offset_fields": [],
       "option_re_enabled": false,
-      "category": "A:reused",
-      "status": "reused",
-      "ios_override": "",
+      "category": "B:geometry",
+      "status": "adapted",
+      "ios_override": "ios/resources/pipeline/home.json",
       "evidence": "",
-      "reason": "无固定坐标或平台差异，直接复用原版节点"
+      "reason": "已在 iOS Pipeline 覆盖配置中完成适配"
     },
     {
       "name": "定位_主界面_ui_关闭按钮",
@@ -8280,11 +8558,11 @@
       "geom_fields": [],
       "offset_fields": [],
       "option_re_enabled": false,
-      "category": "A:reused",
-      "status": "reused",
-      "ios_override": "",
+      "category": "C:ios_resource",
+      "status": "adapted",
+      "ios_override": "ios/resources/pipeline/home.json",
       "evidence": "",
-      "reason": "无固定坐标或平台差异，直接复用原版节点"
+      "reason": "已在 iOS Pipeline 覆盖配置中完成适配"
     },
     {
       "name": "定位_主界面_ui_商店",
@@ -8539,11 +8817,11 @@
       "geom_fields": [],
       "offset_fields": [],
       "option_re_enabled": false,
-      "category": "A:reused",
-      "status": "reused",
-      "ios_override": "",
+      "category": "B:geometry",
+      "status": "adapted",
+      "ios_override": "ios/resources/pipeline/home.json",
       "evidence": "",
-      "reason": "无固定坐标或平台差异，直接复用原版节点"
+      "reason": "已在 iOS Pipeline 覆盖配置中完成适配"
     },
     {
       "name": "定位_全局_服务器通讯中",
@@ -8774,11 +9052,11 @@
       ],
       "offset_fields": [],
       "option_re_enabled": false,
-      "category": "F:pending_calibration",
-      "status": "pending-calibration",
-      "ios_override": "",
+      "category": "B:geometry",
+      "status": "adapted",
+      "ios_override": "ios/resources/pipeline/home.json",
       "evidence": "",
-      "reason": "含 Android 固定几何字段 ['roi']，尚缺真实 iOS 截图校准"
+      "reason": "已在 iOS Pipeline 覆盖配置中完成适配"
     },
     {
       "name": "定位_特殊界面_回忆之旅",
@@ -8809,11 +9087,11 @@
       ],
       "offset_fields": [],
       "option_re_enabled": false,
-      "category": "F:pending_calibration",
-      "status": "pending-calibration",
-      "ios_override": "",
+      "category": "B:geometry",
+      "status": "adapted",
+      "ios_override": "ios/resources/pipeline/home.json",
       "evidence": "",
-      "reason": "含 Android 固定几何字段 ['roi']，尚缺真实 iOS 截图校准"
+      "reason": "已在 iOS Pipeline 覆盖配置中完成适配"
     },
     {
       "name": "定位_特殊界面_局内",
@@ -8842,11 +9120,11 @@
       "geom_fields": [],
       "offset_fields": [],
       "option_re_enabled": false,
-      "category": "A:reused",
-      "status": "reused",
-      "ios_override": "",
+      "category": "B:geometry",
+      "status": "adapted",
+      "ios_override": "ios/resources/pipeline/home.json",
       "evidence": "",
-      "reason": "无固定坐标或平台差异，直接复用原版节点"
+      "reason": "已在 iOS Pipeline 覆盖配置中完成适配"
     },
     {
       "name": "定位_特殊界面_局内_返回地图",
@@ -9048,11 +9326,11 @@
       ],
       "offset_fields": [],
       "option_re_enabled": false,
-      "category": "F:pending_calibration",
-      "status": "pending-calibration",
-      "ios_override": "",
+      "category": "B:geometry",
+      "status": "adapted",
+      "ios_override": "ios/resources/pipeline/home.json",
       "evidence": "",
-      "reason": "含 Android 固定几何字段 ['roi']，尚缺真实 iOS 截图校准"
+      "reason": "已在 iOS Pipeline 覆盖配置中完成适配"
     },
     {
       "name": "定位_特殊界面_正常_星系",
@@ -9485,11 +9763,11 @@
       ],
       "offset_fields": [],
       "option_re_enabled": false,
-      "category": "F:pending_calibration",
-      "status": "pending-calibration",
-      "ios_override": "",
+      "category": "B:geometry",
+      "status": "adapted",
+      "ios_override": "ios/resources/pipeline/daily.json",
       "evidence": "",
-      "reason": "含 Android 固定几何字段 ['roi']，尚缺真实 iOS 截图校准"
+      "reason": "已在 iOS Pipeline 覆盖配置中完成适配"
     },
     {
       "name": "导航_时空秘境",
@@ -9571,11 +9849,11 @@
       ],
       "offset_fields": [],
       "option_re_enabled": false,
-      "category": "F:pending_calibration",
-      "status": "pending-calibration",
-      "ios_override": "",
+      "category": "B:geometry",
+      "status": "adapted",
+      "ios_override": "ios/resources/pipeline/daily.json",
       "evidence": "",
-      "reason": "含 Android 固定几何字段 ['roi']，尚缺真实 iOS 截图校准"
+      "reason": "已在 iOS Pipeline 覆盖配置中完成适配"
     },
     {
       "name": "导航_滑动寻找星系",
@@ -9773,11 +10051,11 @@
       ],
       "offset_fields": [],
       "option_re_enabled": false,
-      "category": "F:pending_calibration",
-      "status": "pending-calibration",
-      "ios_override": "",
+      "category": "B:geometry",
+      "status": "adapted",
+      "ios_override": "ios/resources/pipeline/fragment.json",
       "evidence": "",
-      "reason": "含 Android 固定几何字段 ['target']，尚缺真实 iOS 截图校准"
+      "reason": "已在 iOS Pipeline 覆盖配置中完成适配"
     },
     {
       "name": "巨人_海盗",
@@ -9795,11 +10073,11 @@
       ],
       "offset_fields": [],
       "option_re_enabled": false,
-      "category": "F:pending_calibration",
-      "status": "pending-calibration",
-      "ios_override": "",
+      "category": "B:geometry",
+      "status": "adapted",
+      "ios_override": "ios/resources/pipeline/fragment.json",
       "evidence": "",
-      "reason": "含 Android 固定几何字段 ['target']，尚缺真实 iOS 截图校准"
+      "reason": "已在 iOS Pipeline 覆盖配置中完成适配"
     },
     {
       "name": "巨人_西部",
@@ -9817,11 +10095,11 @@
       ],
       "offset_fields": [],
       "option_re_enabled": false,
-      "category": "F:pending_calibration",
-      "status": "pending-calibration",
-      "ios_override": "",
+      "category": "B:geometry",
+      "status": "adapted",
+      "ios_override": "ios/resources/pipeline/fragment.json",
       "evidence": "",
-      "reason": "含 Android 固定几何字段 ['target']，尚缺真实 iOS 截图校准"
+      "reason": "已在 iOS Pipeline 覆盖配置中完成适配"
     },
     {
       "name": "巨人危机_传奇模式_ref",
@@ -9953,11 +10231,11 @@
       "geom_fields": [],
       "offset_fields": [],
       "option_re_enabled": false,
-      "category": "A:reused",
-      "status": "reused",
-      "ios_override": "",
+      "category": "B:geometry",
+      "status": "adapted",
+      "ios_override": "ios/resources/pipeline/fragment.json",
       "evidence": "",
-      "reason": "无固定坐标或平台差异，直接复用原版节点"
+      "reason": "已在 iOS Pipeline 覆盖配置中完成适配"
     },
     {
       "name": "巨人危机_尚未开放_ref",
@@ -10053,11 +10331,11 @@
       ],
       "offset_fields": [],
       "option_re_enabled": false,
-      "category": "F:pending_calibration",
-      "status": "pending-calibration",
-      "ios_override": "",
+      "category": "B:geometry",
+      "status": "adapted",
+      "ios_override": "ios/resources/pipeline/fragment.json",
       "evidence": "",
-      "reason": "含 Android 固定几何字段 ['roi']，尚缺真实 iOS 截图校准"
+      "reason": "已在 iOS Pipeline 覆盖配置中完成适配"
     },
     {
       "name": "巨人危机_界面识别_ref",
@@ -10096,11 +10374,11 @@
       ],
       "offset_fields": [],
       "option_re_enabled": false,
-      "category": "F:pending_calibration",
-      "status": "pending-calibration",
-      "ios_override": "",
+      "category": "B:geometry",
+      "status": "adapted",
+      "ios_override": "ios/resources/pipeline/fragment.json",
       "evidence": "",
-      "reason": "含 Android 固定几何字段 ['begin', 'end']，尚缺真实 iOS 截图校准"
+      "reason": "已在 iOS Pipeline 覆盖配置中完成适配"
     },
     {
       "name": "巨人危机_种植仙人掌_1_2",
@@ -10119,11 +10397,11 @@
       ],
       "offset_fields": [],
       "option_re_enabled": false,
-      "category": "F:pending_calibration",
-      "status": "pending-calibration",
-      "ios_override": "",
+      "category": "B:geometry",
+      "status": "adapted",
+      "ios_override": "ios/resources/pipeline/fragment.json",
       "evidence": "",
-      "reason": "含 Android 固定几何字段 ['begin', 'end']，尚缺真实 iOS 截图校准"
+      "reason": "已在 iOS Pipeline 覆盖配置中完成适配"
     },
     {
       "name": "巨人危机_种植仙人掌_1_3",
@@ -10142,11 +10420,11 @@
       ],
       "offset_fields": [],
       "option_re_enabled": false,
-      "category": "F:pending_calibration",
-      "status": "pending-calibration",
-      "ios_override": "",
+      "category": "B:geometry",
+      "status": "adapted",
+      "ios_override": "ios/resources/pipeline/fragment.json",
       "evidence": "",
-      "reason": "含 Android 固定几何字段 ['begin', 'end']，尚缺真实 iOS 截图校准"
+      "reason": "已在 iOS Pipeline 覆盖配置中完成适配"
     },
     {
       "name": "巨人危机_种植仙人掌_1_4",
@@ -10165,11 +10443,11 @@
       ],
       "offset_fields": [],
       "option_re_enabled": false,
-      "category": "F:pending_calibration",
-      "status": "pending-calibration",
-      "ios_override": "",
+      "category": "B:geometry",
+      "status": "adapted",
+      "ios_override": "ios/resources/pipeline/fragment.json",
       "evidence": "",
-      "reason": "含 Android 固定几何字段 ['begin', 'end']，尚缺真实 iOS 截图校准"
+      "reason": "已在 iOS Pipeline 覆盖配置中完成适配"
     },
     {
       "name": "巨人危机_种植仙人掌_1_5",
@@ -10188,11 +10466,11 @@
       ],
       "offset_fields": [],
       "option_re_enabled": false,
-      "category": "F:pending_calibration",
-      "status": "pending-calibration",
-      "ios_override": "",
+      "category": "B:geometry",
+      "status": "adapted",
+      "ios_override": "ios/resources/pipeline/fragment.json",
       "evidence": "",
-      "reason": "含 Android 固定几何字段 ['begin', 'end']，尚缺真实 iOS 截图校准"
+      "reason": "已在 iOS Pipeline 覆盖配置中完成适配"
     },
     {
       "name": "巨人危机_种植仙人掌_2_1",
@@ -10211,11 +10489,11 @@
       ],
       "offset_fields": [],
       "option_re_enabled": false,
-      "category": "F:pending_calibration",
-      "status": "pending-calibration",
-      "ios_override": "",
+      "category": "B:geometry",
+      "status": "adapted",
+      "ios_override": "ios/resources/pipeline/fragment.json",
       "evidence": "",
-      "reason": "含 Android 固定几何字段 ['begin', 'end']，尚缺真实 iOS 截图校准"
+      "reason": "已在 iOS Pipeline 覆盖配置中完成适配"
     },
     {
       "name": "巨人危机_种植仙人掌_2_2",
@@ -10234,11 +10512,11 @@
       ],
       "offset_fields": [],
       "option_re_enabled": false,
-      "category": "F:pending_calibration",
-      "status": "pending-calibration",
-      "ios_override": "",
+      "category": "B:geometry",
+      "status": "adapted",
+      "ios_override": "ios/resources/pipeline/fragment.json",
       "evidence": "",
-      "reason": "含 Android 固定几何字段 ['begin', 'end']，尚缺真实 iOS 截图校准"
+      "reason": "已在 iOS Pipeline 覆盖配置中完成适配"
     },
     {
       "name": "巨人危机_种植仙人掌_2_3",
@@ -10257,11 +10535,11 @@
       ],
       "offset_fields": [],
       "option_re_enabled": false,
-      "category": "F:pending_calibration",
-      "status": "pending-calibration",
-      "ios_override": "",
+      "category": "B:geometry",
+      "status": "adapted",
+      "ios_override": "ios/resources/pipeline/fragment.json",
       "evidence": "",
-      "reason": "含 Android 固定几何字段 ['begin', 'end']，尚缺真实 iOS 截图校准"
+      "reason": "已在 iOS Pipeline 覆盖配置中完成适配"
     },
     {
       "name": "巨人危机_种植仙人掌_2_4",
@@ -10280,11 +10558,11 @@
       ],
       "offset_fields": [],
       "option_re_enabled": false,
-      "category": "F:pending_calibration",
-      "status": "pending-calibration",
-      "ios_override": "",
+      "category": "B:geometry",
+      "status": "adapted",
+      "ios_override": "ios/resources/pipeline/fragment.json",
       "evidence": "",
-      "reason": "含 Android 固定几何字段 ['begin', 'end']，尚缺真实 iOS 截图校准"
+      "reason": "已在 iOS Pipeline 覆盖配置中完成适配"
     },
     {
       "name": "巨人危机_种植仙人掌_2_5",
@@ -10303,11 +10581,11 @@
       ],
       "offset_fields": [],
       "option_re_enabled": false,
-      "category": "F:pending_calibration",
-      "status": "pending-calibration",
-      "ios_override": "",
+      "category": "B:geometry",
+      "status": "adapted",
+      "ios_override": "ios/resources/pipeline/fragment.json",
       "evidence": "",
-      "reason": "含 Android 固定几何字段 ['begin', 'end']，尚缺真实 iOS 截图校准"
+      "reason": "已在 iOS Pipeline 覆盖配置中完成适配"
     },
     {
       "name": "巨人危机_种植仙人掌_3_1",
@@ -10326,11 +10604,11 @@
       ],
       "offset_fields": [],
       "option_re_enabled": false,
-      "category": "F:pending_calibration",
-      "status": "pending-calibration",
-      "ios_override": "",
+      "category": "B:geometry",
+      "status": "adapted",
+      "ios_override": "ios/resources/pipeline/fragment.json",
       "evidence": "",
-      "reason": "含 Android 固定几何字段 ['begin', 'end']，尚缺真实 iOS 截图校准"
+      "reason": "已在 iOS Pipeline 覆盖配置中完成适配"
     },
     {
       "name": "巨人危机_种植仙人掌_3_2",
@@ -10349,11 +10627,11 @@
       ],
       "offset_fields": [],
       "option_re_enabled": false,
-      "category": "F:pending_calibration",
-      "status": "pending-calibration",
-      "ios_override": "",
+      "category": "B:geometry",
+      "status": "adapted",
+      "ios_override": "ios/resources/pipeline/fragment.json",
       "evidence": "",
-      "reason": "含 Android 固定几何字段 ['begin', 'end']，尚缺真实 iOS 截图校准"
+      "reason": "已在 iOS Pipeline 覆盖配置中完成适配"
     },
     {
       "name": "巨人危机_种植仙人掌_3_3",
@@ -10372,11 +10650,11 @@
       ],
       "offset_fields": [],
       "option_re_enabled": false,
-      "category": "F:pending_calibration",
-      "status": "pending-calibration",
-      "ios_override": "",
+      "category": "B:geometry",
+      "status": "adapted",
+      "ios_override": "ios/resources/pipeline/fragment.json",
       "evidence": "",
-      "reason": "含 Android 固定几何字段 ['begin', 'end']，尚缺真实 iOS 截图校准"
+      "reason": "已在 iOS Pipeline 覆盖配置中完成适配"
     },
     {
       "name": "巨人危机_种植仙人掌_3_4",
@@ -10395,11 +10673,11 @@
       ],
       "offset_fields": [],
       "option_re_enabled": false,
-      "category": "F:pending_calibration",
-      "status": "pending-calibration",
-      "ios_override": "",
+      "category": "B:geometry",
+      "status": "adapted",
+      "ios_override": "ios/resources/pipeline/fragment.json",
       "evidence": "",
-      "reason": "含 Android 固定几何字段 ['begin', 'end']，尚缺真实 iOS 截图校准"
+      "reason": "已在 iOS Pipeline 覆盖配置中完成适配"
     },
     {
       "name": "巨人危机_种植仙人掌_3_5",
@@ -10418,11 +10696,11 @@
       ],
       "offset_fields": [],
       "option_re_enabled": false,
-      "category": "F:pending_calibration",
-      "status": "pending-calibration",
-      "ios_override": "",
+      "category": "B:geometry",
+      "status": "adapted",
+      "ios_override": "ios/resources/pipeline/fragment.json",
       "evidence": "",
-      "reason": "含 Android 固定几何字段 ['begin', 'end']，尚缺真实 iOS 截图校准"
+      "reason": "已在 iOS Pipeline 覆盖配置中完成适配"
     },
     {
       "name": "巨人危机_种植仙人掌_4_1",
@@ -10441,11 +10719,11 @@
       ],
       "offset_fields": [],
       "option_re_enabled": false,
-      "category": "F:pending_calibration",
-      "status": "pending-calibration",
-      "ios_override": "",
+      "category": "B:geometry",
+      "status": "adapted",
+      "ios_override": "ios/resources/pipeline/fragment.json",
       "evidence": "",
-      "reason": "含 Android 固定几何字段 ['begin', 'end']，尚缺真实 iOS 截图校准"
+      "reason": "已在 iOS Pipeline 覆盖配置中完成适配"
     },
     {
       "name": "巨人危机_种植仙人掌_4_2",
@@ -10464,11 +10742,11 @@
       ],
       "offset_fields": [],
       "option_re_enabled": false,
-      "category": "F:pending_calibration",
-      "status": "pending-calibration",
-      "ios_override": "",
+      "category": "B:geometry",
+      "status": "adapted",
+      "ios_override": "ios/resources/pipeline/fragment.json",
       "evidence": "",
-      "reason": "含 Android 固定几何字段 ['begin', 'end']，尚缺真实 iOS 截图校准"
+      "reason": "已在 iOS Pipeline 覆盖配置中完成适配"
     },
     {
       "name": "巨人危机_种植仙人掌_4_3",
@@ -10487,11 +10765,11 @@
       ],
       "offset_fields": [],
       "option_re_enabled": false,
-      "category": "F:pending_calibration",
-      "status": "pending-calibration",
-      "ios_override": "",
+      "category": "B:geometry",
+      "status": "adapted",
+      "ios_override": "ios/resources/pipeline/fragment.json",
       "evidence": "",
-      "reason": "含 Android 固定几何字段 ['begin', 'end']，尚缺真实 iOS 截图校准"
+      "reason": "已在 iOS Pipeline 覆盖配置中完成适配"
     },
     {
       "name": "巨人危机_种植仙人掌_4_4",
@@ -10510,11 +10788,11 @@
       ],
       "offset_fields": [],
       "option_re_enabled": false,
-      "category": "F:pending_calibration",
-      "status": "pending-calibration",
-      "ios_override": "",
+      "category": "B:geometry",
+      "status": "adapted",
+      "ios_override": "ios/resources/pipeline/fragment.json",
       "evidence": "",
-      "reason": "含 Android 固定几何字段 ['begin', 'end']，尚缺真实 iOS 截图校准"
+      "reason": "已在 iOS Pipeline 覆盖配置中完成适配"
     },
     {
       "name": "巨人危机_种植仙人掌_4_5",
@@ -10533,11 +10811,11 @@
       ],
       "offset_fields": [],
       "option_re_enabled": false,
-      "category": "F:pending_calibration",
-      "status": "pending-calibration",
-      "ios_override": "",
+      "category": "B:geometry",
+      "status": "adapted",
+      "ios_override": "ios/resources/pipeline/fragment.json",
       "evidence": "",
-      "reason": "含 Android 固定几何字段 ['begin', 'end']，尚缺真实 iOS 截图校准"
+      "reason": "已在 iOS Pipeline 覆盖配置中完成适配"
     },
     {
       "name": "巨人危机_种植仙人掌_5_1",
@@ -10556,11 +10834,11 @@
       ],
       "offset_fields": [],
       "option_re_enabled": false,
-      "category": "F:pending_calibration",
-      "status": "pending-calibration",
-      "ios_override": "",
+      "category": "B:geometry",
+      "status": "adapted",
+      "ios_override": "ios/resources/pipeline/fragment.json",
       "evidence": "",
-      "reason": "含 Android 固定几何字段 ['begin', 'end']，尚缺真实 iOS 截图校准"
+      "reason": "已在 iOS Pipeline 覆盖配置中完成适配"
     },
     {
       "name": "巨人危机_种植仙人掌_5_2",
@@ -10579,11 +10857,11 @@
       ],
       "offset_fields": [],
       "option_re_enabled": false,
-      "category": "F:pending_calibration",
-      "status": "pending-calibration",
-      "ios_override": "",
+      "category": "B:geometry",
+      "status": "adapted",
+      "ios_override": "ios/resources/pipeline/fragment.json",
       "evidence": "",
-      "reason": "含 Android 固定几何字段 ['begin', 'end']，尚缺真实 iOS 截图校准"
+      "reason": "已在 iOS Pipeline 覆盖配置中完成适配"
     },
     {
       "name": "巨人危机_种植仙人掌_5_3",
@@ -10602,11 +10880,11 @@
       ],
       "offset_fields": [],
       "option_re_enabled": false,
-      "category": "F:pending_calibration",
-      "status": "pending-calibration",
-      "ios_override": "",
+      "category": "B:geometry",
+      "status": "adapted",
+      "ios_override": "ios/resources/pipeline/fragment.json",
       "evidence": "",
-      "reason": "含 Android 固定几何字段 ['begin', 'end']，尚缺真实 iOS 截图校准"
+      "reason": "已在 iOS Pipeline 覆盖配置中完成适配"
     },
     {
       "name": "巨人危机_种植仙人掌_5_4",
@@ -10625,11 +10903,11 @@
       ],
       "offset_fields": [],
       "option_re_enabled": false,
-      "category": "F:pending_calibration",
-      "status": "pending-calibration",
-      "ios_override": "",
+      "category": "B:geometry",
+      "status": "adapted",
+      "ios_override": "ios/resources/pipeline/fragment.json",
       "evidence": "",
-      "reason": "含 Android 固定几何字段 ['begin', 'end']，尚缺真实 iOS 截图校准"
+      "reason": "已在 iOS Pipeline 覆盖配置中完成适配"
     },
     {
       "name": "巨人危机_种植仙人掌_5_5",
@@ -10648,11 +10926,11 @@
       ],
       "offset_fields": [],
       "option_re_enabled": false,
-      "category": "F:pending_calibration",
-      "status": "pending-calibration",
-      "ios_override": "",
+      "category": "B:geometry",
+      "status": "adapted",
+      "ios_override": "ios/resources/pipeline/fragment.json",
       "evidence": "",
-      "reason": "含 Android 固定几何字段 ['begin', 'end']，尚缺真实 iOS 截图校准"
+      "reason": "已在 iOS Pipeline 覆盖配置中完成适配"
     },
     {
       "name": "巨人危机_种植仙人掌_6_1",
@@ -10671,11 +10949,11 @@
       ],
       "offset_fields": [],
       "option_re_enabled": false,
-      "category": "F:pending_calibration",
-      "status": "pending-calibration",
-      "ios_override": "",
+      "category": "B:geometry",
+      "status": "adapted",
+      "ios_override": "ios/resources/pipeline/fragment.json",
       "evidence": "",
-      "reason": "含 Android 固定几何字段 ['begin', 'end']，尚缺真实 iOS 截图校准"
+      "reason": "已在 iOS Pipeline 覆盖配置中完成适配"
     },
     {
       "name": "巨人危机_种植仙人掌_6_2",
@@ -10694,11 +10972,11 @@
       ],
       "offset_fields": [],
       "option_re_enabled": false,
-      "category": "F:pending_calibration",
-      "status": "pending-calibration",
-      "ios_override": "",
+      "category": "B:geometry",
+      "status": "adapted",
+      "ios_override": "ios/resources/pipeline/fragment.json",
       "evidence": "",
-      "reason": "含 Android 固定几何字段 ['begin', 'end']，尚缺真实 iOS 截图校准"
+      "reason": "已在 iOS Pipeline 覆盖配置中完成适配"
     },
     {
       "name": "巨人危机_种植仙人掌_6_3",
@@ -10717,11 +10995,11 @@
       ],
       "offset_fields": [],
       "option_re_enabled": false,
-      "category": "F:pending_calibration",
-      "status": "pending-calibration",
-      "ios_override": "",
+      "category": "B:geometry",
+      "status": "adapted",
+      "ios_override": "ios/resources/pipeline/fragment.json",
       "evidence": "",
-      "reason": "含 Android 固定几何字段 ['begin', 'end']，尚缺真实 iOS 截图校准"
+      "reason": "已在 iOS Pipeline 覆盖配置中完成适配"
     },
     {
       "name": "巨人危机_种植仙人掌_6_4",
@@ -10740,11 +11018,11 @@
       ],
       "offset_fields": [],
       "option_re_enabled": false,
-      "category": "F:pending_calibration",
-      "status": "pending-calibration",
-      "ios_override": "",
+      "category": "B:geometry",
+      "status": "adapted",
+      "ios_override": "ios/resources/pipeline/fragment.json",
       "evidence": "",
-      "reason": "含 Android 固定几何字段 ['begin', 'end']，尚缺真实 iOS 截图校准"
+      "reason": "已在 iOS Pipeline 覆盖配置中完成适配"
     },
     {
       "name": "巨人危机_种植仙人掌_6_5",
@@ -10763,11 +11041,11 @@
       ],
       "offset_fields": [],
       "option_re_enabled": false,
-      "category": "F:pending_calibration",
-      "status": "pending-calibration",
-      "ios_override": "",
+      "category": "B:geometry",
+      "status": "adapted",
+      "ios_override": "ios/resources/pipeline/fragment.json",
       "evidence": "",
-      "reason": "含 Android 固定几何字段 ['begin', 'end']，尚缺真实 iOS 截图校准"
+      "reason": "已在 iOS Pipeline 覆盖配置中完成适配"
     },
     {
       "name": "巨人危机_种植仙人掌_7_4",
@@ -10786,11 +11064,11 @@
       ],
       "offset_fields": [],
       "option_re_enabled": false,
-      "category": "F:pending_calibration",
-      "status": "pending-calibration",
-      "ios_override": "",
+      "category": "B:geometry",
+      "status": "adapted",
+      "ios_override": "ios/resources/pipeline/fragment.json",
       "evidence": "",
-      "reason": "含 Android 固定几何字段 ['begin', 'end']，尚缺真实 iOS 截图校准"
+      "reason": "已在 iOS Pipeline 覆盖配置中完成适配"
     },
     {
       "name": "巨人危机_种植仙人掌_7_5",
@@ -10809,11 +11087,11 @@
       ],
       "offset_fields": [],
       "option_re_enabled": false,
-      "category": "F:pending_calibration",
-      "status": "pending-calibration",
-      "ios_override": "",
+      "category": "B:geometry",
+      "status": "adapted",
+      "ios_override": "ios/resources/pipeline/fragment.json",
       "evidence": "",
-      "reason": "含 Android 固定几何字段 ['begin', 'end']，尚缺真实 iOS 截图校准"
+      "reason": "已在 iOS Pipeline 覆盖配置中完成适配"
     },
     {
       "name": "巨人危机_种植大哥_1_1",
@@ -10832,11 +11110,11 @@
       ],
       "offset_fields": [],
       "option_re_enabled": false,
-      "category": "F:pending_calibration",
-      "status": "pending-calibration",
-      "ios_override": "",
+      "category": "B:geometry",
+      "status": "adapted",
+      "ios_override": "ios/resources/pipeline/fragment.json",
       "evidence": "",
-      "reason": "含 Android 固定几何字段 ['begin', 'end']，尚缺真实 iOS 截图校准"
+      "reason": "已在 iOS Pipeline 覆盖配置中完成适配"
     },
     {
       "name": "巨人危机_种植大哥_1_2",
@@ -10855,11 +11133,11 @@
       ],
       "offset_fields": [],
       "option_re_enabled": false,
-      "category": "F:pending_calibration",
-      "status": "pending-calibration",
-      "ios_override": "",
+      "category": "B:geometry",
+      "status": "adapted",
+      "ios_override": "ios/resources/pipeline/fragment.json",
       "evidence": "",
-      "reason": "含 Android 固定几何字段 ['begin', 'end']，尚缺真实 iOS 截图校准"
+      "reason": "已在 iOS Pipeline 覆盖配置中完成适配"
     },
     {
       "name": "巨人危机_种植大哥_1_3",
@@ -10878,11 +11156,11 @@
       ],
       "offset_fields": [],
       "option_re_enabled": false,
-      "category": "F:pending_calibration",
-      "status": "pending-calibration",
-      "ios_override": "",
+      "category": "B:geometry",
+      "status": "adapted",
+      "ios_override": "ios/resources/pipeline/fragment.json",
       "evidence": "",
-      "reason": "含 Android 固定几何字段 ['begin', 'end']，尚缺真实 iOS 截图校准"
+      "reason": "已在 iOS Pipeline 覆盖配置中完成适配"
     },
     {
       "name": "巨人危机_种植大哥_1_4",
@@ -10901,11 +11179,11 @@
       ],
       "offset_fields": [],
       "option_re_enabled": false,
-      "category": "F:pending_calibration",
-      "status": "pending-calibration",
-      "ios_override": "",
+      "category": "B:geometry",
+      "status": "adapted",
+      "ios_override": "ios/resources/pipeline/fragment.json",
       "evidence": "",
-      "reason": "含 Android 固定几何字段 ['begin', 'end']，尚缺真实 iOS 截图校准"
+      "reason": "已在 iOS Pipeline 覆盖配置中完成适配"
     },
     {
       "name": "巨人危机_种植大哥_1_5",
@@ -10924,11 +11202,11 @@
       ],
       "offset_fields": [],
       "option_re_enabled": false,
-      "category": "F:pending_calibration",
-      "status": "pending-calibration",
-      "ios_override": "",
+      "category": "B:geometry",
+      "status": "adapted",
+      "ios_override": "ios/resources/pipeline/fragment.json",
       "evidence": "",
-      "reason": "含 Android 固定几何字段 ['begin', 'end']，尚缺真实 iOS 截图校准"
+      "reason": "已在 iOS Pipeline 覆盖配置中完成适配"
     },
     {
       "name": "巨人危机_种植大哥_2_5",
@@ -10947,11 +11225,11 @@
       ],
       "offset_fields": [],
       "option_re_enabled": false,
-      "category": "F:pending_calibration",
-      "status": "pending-calibration",
-      "ios_override": "",
+      "category": "B:geometry",
+      "status": "adapted",
+      "ios_override": "ios/resources/pipeline/fragment.json",
       "evidence": "",
-      "reason": "含 Android 固定几何字段 ['begin', 'end']，尚缺真实 iOS 截图校准"
+      "reason": "已在 iOS Pipeline 覆盖配置中完成适配"
     },
     {
       "name": "巨人危机_种植机枪豌豆_1_1",
@@ -10970,11 +11248,11 @@
       ],
       "offset_fields": [],
       "option_re_enabled": false,
-      "category": "F:pending_calibration",
-      "status": "pending-calibration",
-      "ios_override": "",
+      "category": "B:geometry",
+      "status": "adapted",
+      "ios_override": "ios/resources/pipeline/fragment.json",
       "evidence": "",
-      "reason": "含 Android 固定几何字段 ['begin', 'end']，尚缺真实 iOS 截图校准"
+      "reason": "已在 iOS Pipeline 覆盖配置中完成适配"
     },
     {
       "name": "巨人危机_种植机枪豌豆_1_2",
@@ -10993,11 +11271,11 @@
       ],
       "offset_fields": [],
       "option_re_enabled": false,
-      "category": "F:pending_calibration",
-      "status": "pending-calibration",
-      "ios_override": "",
+      "category": "B:geometry",
+      "status": "adapted",
+      "ios_override": "ios/resources/pipeline/fragment.json",
       "evidence": "",
-      "reason": "含 Android 固定几何字段 ['begin', 'end']，尚缺真实 iOS 截图校准"
+      "reason": "已在 iOS Pipeline 覆盖配置中完成适配"
     },
     {
       "name": "巨人危机_种植机枪豌豆_1_3",
@@ -11016,11 +11294,11 @@
       ],
       "offset_fields": [],
       "option_re_enabled": false,
-      "category": "F:pending_calibration",
-      "status": "pending-calibration",
-      "ios_override": "",
+      "category": "B:geometry",
+      "status": "adapted",
+      "ios_override": "ios/resources/pipeline/fragment.json",
       "evidence": "",
-      "reason": "含 Android 固定几何字段 ['begin', 'end']，尚缺真实 iOS 截图校准"
+      "reason": "已在 iOS Pipeline 覆盖配置中完成适配"
     },
     {
       "name": "巨人危机_种植机枪豌豆_1_4",
@@ -11039,11 +11317,11 @@
       ],
       "offset_fields": [],
       "option_re_enabled": false,
-      "category": "F:pending_calibration",
-      "status": "pending-calibration",
-      "ios_override": "",
+      "category": "B:geometry",
+      "status": "adapted",
+      "ios_override": "ios/resources/pipeline/fragment.json",
       "evidence": "",
-      "reason": "含 Android 固定几何字段 ['begin', 'end']，尚缺真实 iOS 截图校准"
+      "reason": "已在 iOS Pipeline 覆盖配置中完成适配"
     },
     {
       "name": "巨人危机_种植机枪豌豆_1_5",
@@ -11062,11 +11340,11 @@
       ],
       "offset_fields": [],
       "option_re_enabled": false,
-      "category": "F:pending_calibration",
-      "status": "pending-calibration",
-      "ios_override": "",
+      "category": "B:geometry",
+      "status": "adapted",
+      "ios_override": "ios/resources/pipeline/fragment.json",
       "evidence": "",
-      "reason": "含 Android 固定几何字段 ['begin', 'end']，尚缺真实 iOS 截图校准"
+      "reason": "已在 iOS Pipeline 覆盖配置中完成适配"
     },
     {
       "name": "巨人危机_种植机枪豌豆_2_1",
@@ -11085,11 +11363,11 @@
       ],
       "offset_fields": [],
       "option_re_enabled": false,
-      "category": "F:pending_calibration",
-      "status": "pending-calibration",
-      "ios_override": "",
+      "category": "B:geometry",
+      "status": "adapted",
+      "ios_override": "ios/resources/pipeline/fragment.json",
       "evidence": "",
-      "reason": "含 Android 固定几何字段 ['begin', 'end']，尚缺真实 iOS 截图校准"
+      "reason": "已在 iOS Pipeline 覆盖配置中完成适配"
     },
     {
       "name": "巨人危机_种植机枪豌豆_2_2",
@@ -11108,11 +11386,11 @@
       ],
       "offset_fields": [],
       "option_re_enabled": false,
-      "category": "F:pending_calibration",
-      "status": "pending-calibration",
-      "ios_override": "",
+      "category": "B:geometry",
+      "status": "adapted",
+      "ios_override": "ios/resources/pipeline/fragment.json",
       "evidence": "",
-      "reason": "含 Android 固定几何字段 ['begin', 'end']，尚缺真实 iOS 截图校准"
+      "reason": "已在 iOS Pipeline 覆盖配置中完成适配"
     },
     {
       "name": "巨人危机_种植机枪豌豆_2_3",
@@ -11131,11 +11409,11 @@
       ],
       "offset_fields": [],
       "option_re_enabled": false,
-      "category": "F:pending_calibration",
-      "status": "pending-calibration",
-      "ios_override": "",
+      "category": "B:geometry",
+      "status": "adapted",
+      "ios_override": "ios/resources/pipeline/fragment.json",
       "evidence": "",
-      "reason": "含 Android 固定几何字段 ['begin', 'end']，尚缺真实 iOS 截图校准"
+      "reason": "已在 iOS Pipeline 覆盖配置中完成适配"
     },
     {
       "name": "巨人危机_种植机枪豌豆_2_4",
@@ -11154,11 +11432,11 @@
       ],
       "offset_fields": [],
       "option_re_enabled": false,
-      "category": "F:pending_calibration",
-      "status": "pending-calibration",
-      "ios_override": "",
+      "category": "B:geometry",
+      "status": "adapted",
+      "ios_override": "ios/resources/pipeline/fragment.json",
       "evidence": "",
-      "reason": "含 Android 固定几何字段 ['begin', 'end']，尚缺真实 iOS 截图校准"
+      "reason": "已在 iOS Pipeline 覆盖配置中完成适配"
     },
     {
       "name": "巨人危机_种植机枪豌豆_2_5",
@@ -11177,11 +11455,11 @@
       ],
       "offset_fields": [],
       "option_re_enabled": false,
-      "category": "F:pending_calibration",
-      "status": "pending-calibration",
-      "ios_override": "",
+      "category": "B:geometry",
+      "status": "adapted",
+      "ios_override": "ios/resources/pipeline/fragment.json",
       "evidence": "",
-      "reason": "含 Android 固定几何字段 ['begin', 'end']，尚缺真实 iOS 截图校准"
+      "reason": "已在 iOS Pipeline 覆盖配置中完成适配"
     },
     {
       "name": "巨人危机_种植机枪豌豆_3_1",
@@ -11200,11 +11478,11 @@
       ],
       "offset_fields": [],
       "option_re_enabled": false,
-      "category": "F:pending_calibration",
-      "status": "pending-calibration",
-      "ios_override": "",
+      "category": "B:geometry",
+      "status": "adapted",
+      "ios_override": "ios/resources/pipeline/fragment.json",
       "evidence": "",
-      "reason": "含 Android 固定几何字段 ['begin', 'end']，尚缺真实 iOS 截图校准"
+      "reason": "已在 iOS Pipeline 覆盖配置中完成适配"
     },
     {
       "name": "巨人危机_种植机枪豌豆_3_2",
@@ -11223,11 +11501,11 @@
       ],
       "offset_fields": [],
       "option_re_enabled": false,
-      "category": "F:pending_calibration",
-      "status": "pending-calibration",
-      "ios_override": "",
+      "category": "B:geometry",
+      "status": "adapted",
+      "ios_override": "ios/resources/pipeline/fragment.json",
       "evidence": "",
-      "reason": "含 Android 固定几何字段 ['begin', 'end']，尚缺真实 iOS 截图校准"
+      "reason": "已在 iOS Pipeline 覆盖配置中完成适配"
     },
     {
       "name": "巨人危机_种植机枪豌豆_3_3",
@@ -11246,11 +11524,11 @@
       ],
       "offset_fields": [],
       "option_re_enabled": false,
-      "category": "F:pending_calibration",
-      "status": "pending-calibration",
-      "ios_override": "",
+      "category": "B:geometry",
+      "status": "adapted",
+      "ios_override": "ios/resources/pipeline/fragment.json",
       "evidence": "",
-      "reason": "含 Android 固定几何字段 ['begin', 'end']，尚缺真实 iOS 截图校准"
+      "reason": "已在 iOS Pipeline 覆盖配置中完成适配"
     },
     {
       "name": "巨人危机_种植机枪豌豆_3_4",
@@ -11269,11 +11547,11 @@
       ],
       "offset_fields": [],
       "option_re_enabled": false,
-      "category": "F:pending_calibration",
-      "status": "pending-calibration",
-      "ios_override": "",
+      "category": "B:geometry",
+      "status": "adapted",
+      "ios_override": "ios/resources/pipeline/fragment.json",
       "evidence": "",
-      "reason": "含 Android 固定几何字段 ['begin', 'end']，尚缺真实 iOS 截图校准"
+      "reason": "已在 iOS Pipeline 覆盖配置中完成适配"
     },
     {
       "name": "巨人危机_种植机枪豌豆_3_5",
@@ -11292,11 +11570,11 @@
       ],
       "offset_fields": [],
       "option_re_enabled": false,
-      "category": "F:pending_calibration",
-      "status": "pending-calibration",
-      "ios_override": "",
+      "category": "B:geometry",
+      "status": "adapted",
+      "ios_override": "ios/resources/pipeline/fragment.json",
       "evidence": "",
-      "reason": "含 Android 固定几何字段 ['begin', 'end']，尚缺真实 iOS 截图校准"
+      "reason": "已在 iOS Pipeline 覆盖配置中完成适配"
     },
     {
       "name": "巨人危机_种植机枪豌豆_4_1",
@@ -11315,11 +11593,11 @@
       ],
       "offset_fields": [],
       "option_re_enabled": false,
-      "category": "F:pending_calibration",
-      "status": "pending-calibration",
-      "ios_override": "",
+      "category": "B:geometry",
+      "status": "adapted",
+      "ios_override": "ios/resources/pipeline/fragment.json",
       "evidence": "",
-      "reason": "含 Android 固定几何字段 ['begin', 'end']，尚缺真实 iOS 截图校准"
+      "reason": "已在 iOS Pipeline 覆盖配置中完成适配"
     },
     {
       "name": "巨人危机_种植机枪豌豆_4_2",
@@ -11338,11 +11616,11 @@
       ],
       "offset_fields": [],
       "option_re_enabled": false,
-      "category": "F:pending_calibration",
-      "status": "pending-calibration",
-      "ios_override": "",
+      "category": "B:geometry",
+      "status": "adapted",
+      "ios_override": "ios/resources/pipeline/fragment.json",
       "evidence": "",
-      "reason": "含 Android 固定几何字段 ['begin', 'end']，尚缺真实 iOS 截图校准"
+      "reason": "已在 iOS Pipeline 覆盖配置中完成适配"
     },
     {
       "name": "巨人危机_种植机枪豌豆_4_3",
@@ -11361,11 +11639,11 @@
       ],
       "offset_fields": [],
       "option_re_enabled": false,
-      "category": "F:pending_calibration",
-      "status": "pending-calibration",
-      "ios_override": "",
+      "category": "B:geometry",
+      "status": "adapted",
+      "ios_override": "ios/resources/pipeline/fragment.json",
       "evidence": "",
-      "reason": "含 Android 固定几何字段 ['begin', 'end']，尚缺真实 iOS 截图校准"
+      "reason": "已在 iOS Pipeline 覆盖配置中完成适配"
     },
     {
       "name": "巨人危机_种植机枪豌豆_4_4",
@@ -11384,11 +11662,11 @@
       ],
       "offset_fields": [],
       "option_re_enabled": false,
-      "category": "F:pending_calibration",
-      "status": "pending-calibration",
-      "ios_override": "",
+      "category": "B:geometry",
+      "status": "adapted",
+      "ios_override": "ios/resources/pipeline/fragment.json",
       "evidence": "",
-      "reason": "含 Android 固定几何字段 ['begin', 'end']，尚缺真实 iOS 截图校准"
+      "reason": "已在 iOS Pipeline 覆盖配置中完成适配"
     },
     {
       "name": "巨人危机_种植机枪豌豆_4_5",
@@ -11407,11 +11685,11 @@
       ],
       "offset_fields": [],
       "option_re_enabled": false,
-      "category": "F:pending_calibration",
-      "status": "pending-calibration",
-      "ios_override": "",
+      "category": "B:geometry",
+      "status": "adapted",
+      "ios_override": "ios/resources/pipeline/fragment.json",
       "evidence": "",
-      "reason": "含 Android 固定几何字段 ['begin', 'end']，尚缺真实 iOS 截图校准"
+      "reason": "已在 iOS Pipeline 覆盖配置中完成适配"
     },
     {
       "name": "巨人危机_种植猕猴桃_1_1",
@@ -11430,11 +11708,11 @@
       ],
       "offset_fields": [],
       "option_re_enabled": false,
-      "category": "F:pending_calibration",
-      "status": "pending-calibration",
-      "ios_override": "",
+      "category": "B:geometry",
+      "status": "adapted",
+      "ios_override": "ios/resources/pipeline/fragment.json",
       "evidence": "",
-      "reason": "含 Android 固定几何字段 ['begin', 'end']，尚缺真实 iOS 截图校准"
+      "reason": "已在 iOS Pipeline 覆盖配置中完成适配"
     },
     {
       "name": "巨人危机_种植猕猴桃_1_2",
@@ -11453,11 +11731,11 @@
       ],
       "offset_fields": [],
       "option_re_enabled": false,
-      "category": "F:pending_calibration",
-      "status": "pending-calibration",
-      "ios_override": "",
+      "category": "B:geometry",
+      "status": "adapted",
+      "ios_override": "ios/resources/pipeline/fragment.json",
       "evidence": "",
-      "reason": "含 Android 固定几何字段 ['begin', 'end']，尚缺真实 iOS 截图校准"
+      "reason": "已在 iOS Pipeline 覆盖配置中完成适配"
     },
     {
       "name": "巨人危机_种植猕猴桃_1_3",
@@ -11476,11 +11754,11 @@
       ],
       "offset_fields": [],
       "option_re_enabled": false,
-      "category": "F:pending_calibration",
-      "status": "pending-calibration",
-      "ios_override": "",
+      "category": "B:geometry",
+      "status": "adapted",
+      "ios_override": "ios/resources/pipeline/fragment.json",
       "evidence": "",
-      "reason": "含 Android 固定几何字段 ['begin', 'end']，尚缺真实 iOS 截图校准"
+      "reason": "已在 iOS Pipeline 覆盖配置中完成适配"
     },
     {
       "name": "巨人危机_种植猕猴桃_1_4",
@@ -11499,11 +11777,11 @@
       ],
       "offset_fields": [],
       "option_re_enabled": false,
-      "category": "F:pending_calibration",
-      "status": "pending-calibration",
-      "ios_override": "",
+      "category": "B:geometry",
+      "status": "adapted",
+      "ios_override": "ios/resources/pipeline/fragment.json",
       "evidence": "",
-      "reason": "含 Android 固定几何字段 ['begin', 'end']，尚缺真实 iOS 截图校准"
+      "reason": "已在 iOS Pipeline 覆盖配置中完成适配"
     },
     {
       "name": "巨人危机_种植猕猴桃_1_5",
@@ -11522,11 +11800,11 @@
       ],
       "offset_fields": [],
       "option_re_enabled": false,
-      "category": "F:pending_calibration",
-      "status": "pending-calibration",
-      "ios_override": "",
+      "category": "B:geometry",
+      "status": "adapted",
+      "ios_override": "ios/resources/pipeline/fragment.json",
       "evidence": "",
-      "reason": "含 Android 固定几何字段 ['begin', 'end']，尚缺真实 iOS 截图校准"
+      "reason": "已在 iOS Pipeline 覆盖配置中完成适配"
     },
     {
       "name": "巨人危机_种植猕猴桃_2_3",
@@ -11545,11 +11823,11 @@
       ],
       "offset_fields": [],
       "option_re_enabled": false,
-      "category": "F:pending_calibration",
-      "status": "pending-calibration",
-      "ios_override": "",
+      "category": "B:geometry",
+      "status": "adapted",
+      "ios_override": "ios/resources/pipeline/fragment.json",
       "evidence": "",
-      "reason": "含 Android 固定几何字段 ['begin', 'end']，尚缺真实 iOS 截图校准"
+      "reason": "已在 iOS Pipeline 覆盖配置中完成适配"
     },
     {
       "name": "巨人危机_种植猕猴桃_2_4",
@@ -11568,11 +11846,11 @@
       ],
       "offset_fields": [],
       "option_re_enabled": false,
-      "category": "F:pending_calibration",
-      "status": "pending-calibration",
-      "ios_override": "",
+      "category": "B:geometry",
+      "status": "adapted",
+      "ios_override": "ios/resources/pipeline/fragment.json",
       "evidence": "",
-      "reason": "含 Android 固定几何字段 ['begin', 'end']，尚缺真实 iOS 截图校准"
+      "reason": "已在 iOS Pipeline 覆盖配置中完成适配"
     },
     {
       "name": "巨人危机_种植猕猴桃_3_3",
@@ -11591,11 +11869,11 @@
       ],
       "offset_fields": [],
       "option_re_enabled": false,
-      "category": "F:pending_calibration",
-      "status": "pending-calibration",
-      "ios_override": "",
+      "category": "B:geometry",
+      "status": "adapted",
+      "ios_override": "ios/resources/pipeline/fragment.json",
       "evidence": "",
-      "reason": "含 Android 固定几何字段 ['begin', 'end']，尚缺真实 iOS 截图校准"
+      "reason": "已在 iOS Pipeline 覆盖配置中完成适配"
     },
     {
       "name": "巨人危机_种植猕猴桃_3_4",
@@ -11614,11 +11892,11 @@
       ],
       "offset_fields": [],
       "option_re_enabled": false,
-      "category": "F:pending_calibration",
-      "status": "pending-calibration",
-      "ios_override": "",
+      "category": "B:geometry",
+      "status": "adapted",
+      "ios_override": "ios/resources/pipeline/fragment.json",
       "evidence": "",
-      "reason": "含 Android 固定几何字段 ['begin', 'end']，尚缺真实 iOS 截图校准"
+      "reason": "已在 iOS Pipeline 覆盖配置中完成适配"
     },
     {
       "name": "巨人危机_种植猕猴桃_4_3",
@@ -11637,11 +11915,11 @@
       ],
       "offset_fields": [],
       "option_re_enabled": false,
-      "category": "F:pending_calibration",
-      "status": "pending-calibration",
-      "ios_override": "",
+      "category": "B:geometry",
+      "status": "adapted",
+      "ios_override": "ios/resources/pipeline/fragment.json",
       "evidence": "",
-      "reason": "含 Android 固定几何字段 ['begin', 'end']，尚缺真实 iOS 截图校准"
+      "reason": "已在 iOS Pipeline 覆盖配置中完成适配"
     },
     {
       "name": "巨人危机_种植猕猴桃_4_4",
@@ -11660,11 +11938,11 @@
       ],
       "offset_fields": [],
       "option_re_enabled": false,
-      "category": "F:pending_calibration",
-      "status": "pending-calibration",
-      "ios_override": "",
+      "category": "B:geometry",
+      "status": "adapted",
+      "ios_override": "ios/resources/pipeline/fragment.json",
       "evidence": "",
-      "reason": "含 Android 固定几何字段 ['begin', 'end']，尚缺真实 iOS 截图校准"
+      "reason": "已在 iOS Pipeline 覆盖配置中完成适配"
     },
     {
       "name": "巨人危机_种植猕猴桃_5_3",
@@ -11683,11 +11961,11 @@
       ],
       "offset_fields": [],
       "option_re_enabled": false,
-      "category": "F:pending_calibration",
-      "status": "pending-calibration",
-      "ios_override": "",
+      "category": "B:geometry",
+      "status": "adapted",
+      "ios_override": "ios/resources/pipeline/fragment.json",
       "evidence": "",
-      "reason": "含 Android 固定几何字段 ['begin', 'end']，尚缺真实 iOS 截图校准"
+      "reason": "已在 iOS Pipeline 覆盖配置中完成适配"
     },
     {
       "name": "巨人危机_种植猕猴桃_5_4",
@@ -11706,11 +11984,11 @@
       ],
       "offset_fields": [],
       "option_re_enabled": false,
-      "category": "F:pending_calibration",
-      "status": "pending-calibration",
-      "ios_override": "",
+      "category": "B:geometry",
+      "status": "adapted",
+      "ios_override": "ios/resources/pipeline/fragment.json",
       "evidence": "",
-      "reason": "含 Android 固定几何字段 ['begin', 'end']，尚缺真实 iOS 截图校准"
+      "reason": "已在 iOS Pipeline 覆盖配置中完成适配"
     },
     {
       "name": "巨人危机_种植电碗_1_1",
@@ -11729,11 +12007,11 @@
       ],
       "offset_fields": [],
       "option_re_enabled": false,
-      "category": "F:pending_calibration",
-      "status": "pending-calibration",
-      "ios_override": "",
+      "category": "B:geometry",
+      "status": "adapted",
+      "ios_override": "ios/resources/pipeline/fragment.json",
       "evidence": "",
-      "reason": "含 Android 固定几何字段 ['begin', 'end']，尚缺真实 iOS 截图校准"
+      "reason": "已在 iOS Pipeline 覆盖配置中完成适配"
     },
     {
       "name": "巨人危机_种植电碗_1_2",
@@ -11752,11 +12030,11 @@
       ],
       "offset_fields": [],
       "option_re_enabled": false,
-      "category": "F:pending_calibration",
-      "status": "pending-calibration",
-      "ios_override": "",
+      "category": "B:geometry",
+      "status": "adapted",
+      "ios_override": "ios/resources/pipeline/fragment.json",
       "evidence": "",
-      "reason": "含 Android 固定几何字段 ['begin', 'end']，尚缺真实 iOS 截图校准"
+      "reason": "已在 iOS Pipeline 覆盖配置中完成适配"
     },
     {
       "name": "巨人危机_种植电碗_1_3",
@@ -11775,11 +12053,11 @@
       ],
       "offset_fields": [],
       "option_re_enabled": false,
-      "category": "F:pending_calibration",
-      "status": "pending-calibration",
-      "ios_override": "",
+      "category": "B:geometry",
+      "status": "adapted",
+      "ios_override": "ios/resources/pipeline/fragment.json",
       "evidence": "",
-      "reason": "含 Android 固定几何字段 ['begin', 'end']，尚缺真实 iOS 截图校准"
+      "reason": "已在 iOS Pipeline 覆盖配置中完成适配"
     },
     {
       "name": "巨人危机_种植电碗_1_4",
@@ -11798,11 +12076,11 @@
       ],
       "offset_fields": [],
       "option_re_enabled": false,
-      "category": "F:pending_calibration",
-      "status": "pending-calibration",
-      "ios_override": "",
+      "category": "B:geometry",
+      "status": "adapted",
+      "ios_override": "ios/resources/pipeline/fragment.json",
       "evidence": "",
-      "reason": "含 Android 固定几何字段 ['begin', 'end']，尚缺真实 iOS 截图校准"
+      "reason": "已在 iOS Pipeline 覆盖配置中完成适配"
     },
     {
       "name": "巨人危机_种植电碗_1_5",
@@ -11821,11 +12099,11 @@
       ],
       "offset_fields": [],
       "option_re_enabled": false,
-      "category": "F:pending_calibration",
-      "status": "pending-calibration",
-      "ios_override": "",
+      "category": "B:geometry",
+      "status": "adapted",
+      "ios_override": "ios/resources/pipeline/fragment.json",
       "evidence": "",
-      "reason": "含 Android 固定几何字段 ['begin', 'end']，尚缺真实 iOS 截图校准"
+      "reason": "已在 iOS Pipeline 覆盖配置中完成适配"
     },
     {
       "name": "巨人危机_种植电碗_2_5",
@@ -11844,11 +12122,11 @@
       ],
       "offset_fields": [],
       "option_re_enabled": false,
-      "category": "F:pending_calibration",
-      "status": "pending-calibration",
-      "ios_override": "",
+      "category": "B:geometry",
+      "status": "adapted",
+      "ios_override": "ios/resources/pipeline/fragment.json",
       "evidence": "",
-      "reason": "含 Android 固定几何字段 ['begin', 'end']，尚缺真实 iOS 截图校准"
+      "reason": "已在 iOS Pipeline 覆盖配置中完成适配"
     },
     {
       "name": "巨人危机_识别次数0_ref",
@@ -11948,11 +12226,11 @@
       ],
       "offset_fields": [],
       "option_re_enabled": false,
-      "category": "F:pending_calibration",
-      "status": "pending-calibration",
-      "ios_override": "",
+      "category": "B:geometry",
+      "status": "adapted",
+      "ios_override": "ios/resources/pipeline/fragment.json",
       "evidence": "",
-      "reason": "含 Android 固定几何字段 ['roi']，尚缺真实 iOS 截图校准"
+      "reason": "已在 iOS Pipeline 覆盖配置中完成适配"
     },
     {
       "name": "巨人危机_配置机枪射手",
@@ -11970,11 +12248,11 @@
       ],
       "offset_fields": [],
       "option_re_enabled": false,
-      "category": "F:pending_calibration",
-      "status": "pending-calibration",
-      "ios_override": "",
+      "category": "B:geometry",
+      "status": "adapted",
+      "ios_override": "ios/resources/pipeline/fragment.json",
       "evidence": "",
-      "reason": "含 Android 固定几何字段 ['roi']，尚缺真实 iOS 截图校准"
+      "reason": "已在 iOS Pipeline 覆盖配置中完成适配"
     },
     {
       "name": "巨人危机_配置电大",
@@ -11992,11 +12270,11 @@
       ],
       "offset_fields": [],
       "option_re_enabled": false,
-      "category": "F:pending_calibration",
-      "status": "pending-calibration",
-      "ios_override": "",
+      "category": "B:geometry",
+      "status": "adapted",
+      "ios_override": "ios/resources/pipeline/fragment.json",
       "evidence": "",
-      "reason": "含 Android 固定几何字段 ['roi']，尚缺真实 iOS 截图校准"
+      "reason": "已在 iOS Pipeline 覆盖配置中完成适配"
     },
     {
       "name": "巨人危机_难度选择",
@@ -12016,9 +12294,9 @@
       "option_re_enabled": false,
       "category": "F:pending_calibration",
       "status": "pending-calibration",
-      "ios_override": "",
+      "ios_override": "ios/resources/pipeline/fragment.json",
       "evidence": "",
-      "reason": "含 Android 固定几何字段 ['roi']，尚缺真实 iOS 截图校准"
+      "reason": "部分字段未完成适配，仍沿用 Android 坐标: ['roi']"
     },
     {
       "name": "巨人危机_难度选择_ref",
@@ -12097,11 +12375,11 @@
       ],
       "offset_fields": [],
       "option_re_enabled": false,
-      "category": "F:pending_calibration",
-      "status": "pending-calibration",
-      "ios_override": "",
+      "category": "B:geometry",
+      "status": "adapted",
+      "ios_override": "ios/resources/pipeline/activities.json",
       "evidence": "",
-      "reason": "含 Android 固定几何字段 ['begin', 'end']，尚缺真实 iOS 截图校准"
+      "reason": "已在 iOS Pipeline 覆盖配置中完成适配"
     },
     {
       "name": "幸运宝藏_点击幸运宝藏",
@@ -12119,11 +12397,11 @@
       ],
       "offset_fields": [],
       "option_re_enabled": false,
-      "category": "F:pending_calibration",
-      "status": "pending-calibration",
-      "ios_override": "",
+      "category": "B:geometry",
+      "status": "adapted",
+      "ios_override": "ios/resources/pipeline/activities.json",
       "evidence": "",
-      "reason": "含 Android 固定几何字段 ['roi']，尚缺真实 iOS 截图校准"
+      "reason": "已在 iOS Pipeline 覆盖配置中完成适配"
     },
     {
       "name": "幸运宝藏_点击日常",
@@ -12163,9 +12441,9 @@
       "option_re_enabled": false,
       "category": "F:pending_calibration",
       "status": "pending-calibration",
-      "ios_override": "",
+      "ios_override": "ios/resources/pipeline/activities.json",
       "evidence": "",
-      "reason": "含 Android 固定几何字段 ['roi']，尚缺真实 iOS 截图校准"
+      "reason": "部分字段未完成适配，仍沿用 Android 坐标: ['roi']"
     },
     {
       "name": "幸运宝藏_点击返回",
@@ -12203,11 +12481,11 @@
       ],
       "offset_fields": [],
       "option_re_enabled": false,
-      "category": "F:pending_calibration",
-      "status": "pending-calibration",
-      "ios_override": "",
+      "category": "B:geometry",
+      "status": "adapted",
+      "ios_override": "ios/resources/pipeline/activities.json",
       "evidence": "",
-      "reason": "含 Android 固定几何字段 ['roi']，尚缺真实 iOS 截图校准"
+      "reason": "已在 iOS Pipeline 覆盖配置中完成适配"
     },
     {
       "name": "幸运宝藏_点击领取2",
@@ -12225,11 +12503,11 @@
       ],
       "offset_fields": [],
       "option_re_enabled": false,
-      "category": "F:pending_calibration",
-      "status": "pending-calibration",
-      "ios_override": "",
+      "category": "B:geometry",
+      "status": "adapted",
+      "ios_override": "ios/resources/pipeline/activities.json",
       "evidence": "",
-      "reason": "含 Android 固定几何字段 ['roi']，尚缺真实 iOS 截图校准"
+      "reason": "已在 iOS Pipeline 覆盖配置中完成适配"
     },
     {
       "name": "幸运宝藏_点击领取3",
@@ -12247,11 +12525,11 @@
       ],
       "offset_fields": [],
       "option_re_enabled": false,
-      "category": "F:pending_calibration",
-      "status": "pending-calibration",
-      "ios_override": "",
+      "category": "B:geometry",
+      "status": "adapted",
+      "ios_override": "ios/resources/pipeline/activities.json",
       "evidence": "",
-      "reason": "含 Android 固定几何字段 ['roi']，尚缺真实 iOS 截图校准"
+      "reason": "已在 iOS Pipeline 覆盖配置中完成适配"
     },
     {
       "name": "幸运宝藏_确定",
@@ -12269,11 +12547,11 @@
       ],
       "offset_fields": [],
       "option_re_enabled": false,
-      "category": "F:pending_calibration",
-      "status": "pending-calibration",
-      "ios_override": "",
+      "category": "B:geometry",
+      "status": "adapted",
+      "ios_override": "ios/resources/pipeline/activities.json",
       "evidence": "",
-      "reason": "含 Android 固定几何字段 ['roi']，尚缺真实 iOS 截图校准"
+      "reason": "已在 iOS Pipeline 覆盖配置中完成适配"
     },
     {
       "name": "幸运宝藏_获取并显示文字",
@@ -12309,11 +12587,11 @@
       ],
       "offset_fields": [],
       "option_re_enabled": false,
-      "category": "F:pending_calibration",
-      "status": "pending-calibration",
-      "ios_override": "",
+      "category": "B:geometry",
+      "status": "adapted",
+      "ios_override": "ios/resources/pipeline/activities.json",
       "evidence": "",
-      "reason": "含 Android 固定几何字段 ['roi']，尚缺真实 iOS 截图校准"
+      "reason": "已在 iOS Pipeline 覆盖配置中完成适配"
     },
     {
       "name": "幸运宝藏_跳过",
@@ -12331,11 +12609,11 @@
       ],
       "offset_fields": [],
       "option_re_enabled": false,
-      "category": "F:pending_calibration",
-      "status": "pending-calibration",
-      "ios_override": "",
+      "category": "B:geometry",
+      "status": "adapted",
+      "ios_override": "ios/resources/pipeline/activities.json",
       "evidence": "",
-      "reason": "含 Android 固定几何字段 ['roi']，尚缺真实 iOS 截图校准"
+      "reason": "已在 iOS Pipeline 覆盖配置中完成适配"
     },
     {
       "name": "庆典礼包_前置检查",
@@ -15925,11 +16203,11 @@
       ],
       "offset_fields": [],
       "option_re_enabled": false,
-      "category": "F:pending_calibration",
-      "status": "pending-calibration",
-      "ios_override": "",
+      "category": "B:geometry",
+      "status": "adapted",
+      "ios_override": "ios/resources/pipeline/activities.json",
       "evidence": "",
-      "reason": "含 Android 固定几何字段 ['roi']，尚缺真实 iOS 截图校准"
+      "reason": "已在 iOS Pipeline 覆盖配置中完成适配"
     },
     {
       "name": "戴夫杯_点击匹配",
@@ -15947,11 +16225,11 @@
       ],
       "offset_fields": [],
       "option_re_enabled": false,
-      "category": "F:pending_calibration",
-      "status": "pending-calibration",
-      "ios_override": "",
+      "category": "B:geometry",
+      "status": "adapted",
+      "ios_override": "ios/resources/pipeline/activities.json",
       "evidence": "",
-      "reason": "含 Android 固定几何字段 ['roi']，尚缺真实 iOS 截图校准"
+      "reason": "已在 iOS Pipeline 覆盖配置中完成适配"
     },
     {
       "name": "戴夫杯_立即前往",
@@ -15969,11 +16247,11 @@
       ],
       "offset_fields": [],
       "option_re_enabled": false,
-      "category": "F:pending_calibration",
-      "status": "pending-calibration",
-      "ios_override": "",
+      "category": "B:geometry",
+      "status": "adapted",
+      "ios_override": "ios/resources/pipeline/activities.json",
       "evidence": "",
-      "reason": "含 Android 固定几何字段 ['roi']，尚缺真实 iOS 截图校准"
+      "reason": "已在 iOS Pipeline 覆盖配置中完成适配"
     },
     {
       "name": "戴夫杯_结算",
@@ -15991,11 +16269,11 @@
       ],
       "offset_fields": [],
       "option_re_enabled": false,
-      "category": "F:pending_calibration",
-      "status": "pending-calibration",
-      "ios_override": "",
+      "category": "B:geometry",
+      "status": "adapted",
+      "ios_override": "ios/resources/pipeline/activities.json",
       "evidence": "",
-      "reason": "含 Android 固定几何字段 ['roi']，尚缺真实 iOS 截图校准"
+      "reason": "已在 iOS Pipeline 覆盖配置中完成适配"
     },
     {
       "name": "打开pvz_360",
@@ -16517,7 +16795,7 @@
       "option_re_enabled": false,
       "category": "B:geometry",
       "status": "adapted",
-      "ios_override": "ios/resources/pipeline/daily.json",
+      "ios_override": "ios/resources/pipeline/video_card.json",
       "evidence": "",
       "reason": "已在 iOS Pipeline 覆盖配置中完成适配"
     },
@@ -19473,11 +19751,11 @@
       ],
       "offset_fields": [],
       "option_re_enabled": false,
-      "category": "F:pending_calibration",
-      "status": "pending-calibration",
-      "ios_override": "",
+      "category": "B:geometry",
+      "status": "adapted",
+      "ios_override": "ios/resources/pipeline/egypt8.json",
       "evidence": "",
-      "reason": "含 Android 固定几何字段 ['roi']，尚缺真实 iOS 截图校准"
+      "reason": "已在 iOS Pipeline 覆盖配置中完成适配"
     },
     {
       "name": "星系滑动",
@@ -19496,11 +19774,11 @@
       ],
       "offset_fields": [],
       "option_re_enabled": false,
-      "category": "F:pending_calibration",
-      "status": "pending-calibration",
-      "ios_override": "",
+      "category": "B:geometry",
+      "status": "adapted",
+      "ios_override": "ios/resources/pipeline/egypt8.json",
       "evidence": "",
-      "reason": "含 Android 固定几何字段 ['begin', 'end']，尚缺真实 iOS 截图校准"
+      "reason": "已在 iOS Pipeline 覆盖配置中完成适配"
     },
     {
       "name": "暴走雪人_尚未开放",
@@ -19514,11 +19792,11 @@
       "geom_fields": [],
       "offset_fields": [],
       "option_re_enabled": false,
-      "category": "A:reused",
-      "status": "reused",
-      "ios_override": "",
+      "category": "B:geometry",
+      "status": "adapted",
+      "ios_override": "ios/resources/pipeline/fragment.json",
       "evidence": "",
-      "reason": "无固定坐标或平台差异，直接复用原版节点"
+      "reason": "已在 iOS Pipeline 覆盖配置中完成适配"
     },
     {
       "name": "暴走雪人_难度选择",
@@ -19534,11 +19812,11 @@
       ],
       "offset_fields": [],
       "option_re_enabled": false,
-      "category": "F:pending_calibration",
-      "status": "pending-calibration",
-      "ios_override": "",
+      "category": "B:geometry",
+      "status": "adapted",
+      "ios_override": "ios/resources/pipeline/fragment.json",
       "evidence": "",
-      "reason": "含 Android 固定几何字段 ['roi']，尚缺真实 iOS 截图校准"
+      "reason": "已在 iOS Pipeline 覆盖配置中完成适配"
     },
     {
       "name": "有免广告卡_前置检查",
@@ -19576,11 +19854,11 @@
       ],
       "offset_fields": [],
       "option_re_enabled": false,
-      "category": "F:pending_calibration",
-      "status": "pending-calibration",
-      "ios_override": "",
+      "category": "B:geometry",
+      "status": "adapted",
+      "ios_override": "ios/resources/pipeline/fragment.json",
       "evidence": "",
-      "reason": "含 Android 固定几何字段 ['roi']，尚缺真实 iOS 截图校准"
+      "reason": "已在 iOS Pipeline 覆盖配置中完成适配"
     },
     {
       "name": "查找功夫世界",
@@ -19620,11 +19898,11 @@
       ],
       "offset_fields": [],
       "option_re_enabled": false,
-      "category": "F:pending_calibration",
-      "status": "pending-calibration",
-      "ios_override": "",
+      "category": "B:geometry",
+      "status": "adapted",
+      "ios_override": "ios/resources/pipeline/egypt8.json",
       "evidence": "",
-      "reason": "含 Android 固定几何字段 ['roi']，尚缺真实 iOS 截图校准"
+      "reason": "已在 iOS Pipeline 覆盖配置中完成适配"
     },
     {
       "name": "查看场地",
@@ -19643,11 +19921,11 @@
       ],
       "offset_fields": [],
       "option_re_enabled": false,
-      "category": "F:pending_calibration",
-      "status": "pending-calibration",
-      "ios_override": "",
+      "category": "B:geometry",
+      "status": "adapted",
+      "ios_override": "ios/resources/pipeline/fragment.json",
       "evidence": "",
-      "reason": "含 Android 固定几何字段 ['roi', 'target']，尚缺真实 iOS 截图校准"
+      "reason": "已在 iOS Pipeline 覆盖配置中完成适配"
     },
     {
       "name": "检查序列_前置检查",
@@ -19824,11 +20102,11 @@
       ],
       "offset_fields": [],
       "option_re_enabled": false,
-      "category": "F:pending_calibration",
-      "status": "pending-calibration",
-      "ios_override": "",
+      "category": "B:geometry",
+      "status": "adapted",
+      "ios_override": "ios/resources/pipeline/fragment.json",
       "evidence": "",
-      "reason": "含 Android 固定几何字段 ['roi']，尚缺真实 iOS 截图校准"
+      "reason": "已在 iOS Pipeline 覆盖配置中完成适配"
     },
     {
       "name": "检查碎片挑战局内类型",
@@ -19889,11 +20167,11 @@
       ],
       "offset_fields": [],
       "option_re_enabled": false,
-      "category": "F:pending_calibration",
-      "status": "pending-calibration",
-      "ios_override": "",
+      "category": "B:geometry",
+      "status": "adapted",
+      "ios_override": "ios/resources/pipeline/explore.json",
       "evidence": "",
-      "reason": "含 Android 固定几何字段 ['begin', 'end']，尚缺真实 iOS 截图校准"
+      "reason": "已在 iOS Pipeline 覆盖配置中完成适配"
     },
     {
       "name": "植物探险_世界翻页_下翻",
@@ -19912,11 +20190,11 @@
       ],
       "offset_fields": [],
       "option_re_enabled": false,
-      "category": "F:pending_calibration",
-      "status": "pending-calibration",
-      "ios_override": "",
+      "category": "B:geometry",
+      "status": "adapted",
+      "ios_override": "ios/resources/pipeline/explore.json",
       "evidence": "",
-      "reason": "含 Android 固定几何字段 ['begin', 'end']，尚缺真实 iOS 截图校准"
+      "reason": "已在 iOS Pipeline 覆盖配置中完成适配"
     },
     {
       "name": "植物探险_主位植物",
@@ -20441,11 +20719,11 @@
       ],
       "offset_fields": [],
       "option_re_enabled": false,
-      "category": "F:pending_calibration",
-      "status": "pending-calibration",
-      "ios_override": "",
+      "category": "B:geometry",
+      "status": "adapted",
+      "ios_override": "ios/resources/pipeline/explore.json",
       "evidence": "",
-      "reason": "含 Android 固定几何字段 ['begin', 'end']，尚缺真实 iOS 截图校准"
+      "reason": "已在 iOS Pipeline 覆盖配置中完成适配"
     },
     {
       "name": "植物探险_探索界面_回顶",
@@ -20464,11 +20742,11 @@
       ],
       "offset_fields": [],
       "option_re_enabled": false,
-      "category": "F:pending_calibration",
-      "status": "pending-calibration",
-      "ios_override": "",
+      "category": "B:geometry",
+      "status": "adapted",
+      "ios_override": "ios/resources/pipeline/explore.json",
       "evidence": "",
-      "reason": "含 Android 固定几何字段 ['begin', 'end']，尚缺真实 iOS 截图校准"
+      "reason": "已在 iOS Pipeline 覆盖配置中完成适配"
     },
     {
       "name": "植物探险_收尾_探险完成",
@@ -20588,11 +20866,11 @@
         "target_offset"
       ],
       "option_re_enabled": false,
-      "category": "F:pending_calibration",
-      "status": "pending-calibration",
-      "ios_override": "",
+      "category": "B:geometry",
+      "status": "adapted",
+      "ios_override": "ios/resources/pipeline/explore.json",
       "evidence": "",
-      "reason": "含 Android 固定几何字段 ['roi']，尚缺真实 iOS 截图校准"
+      "reason": "已在 iOS Pipeline 覆盖配置中完成适配"
     },
     {
       "name": "植物探险_点击平安/复兴",
@@ -20612,11 +20890,11 @@
         "target_offset"
       ],
       "option_re_enabled": false,
-      "category": "F:pending_calibration",
-      "status": "pending-calibration",
-      "ios_override": "",
+      "category": "B:geometry",
+      "status": "adapted",
+      "ios_override": "ios/resources/pipeline/explore.json",
       "evidence": "",
-      "reason": "含 Android 固定几何字段 ['roi']，尚缺真实 iOS 截图校准"
+      "reason": "已在 iOS Pipeline 覆盖配置中完成适配"
     },
     {
       "name": "植物探险_点击探险完成",
@@ -20656,11 +20934,11 @@
         "target_offset"
       ],
       "option_re_enabled": false,
-      "category": "F:pending_calibration",
-      "status": "pending-calibration",
-      "ios_override": "",
+      "category": "B:geometry",
+      "status": "adapted",
+      "ios_override": "ios/resources/pipeline/explore.json",
       "evidence": "",
-      "reason": "含 Android 固定几何字段 ['roi']，尚缺真实 iOS 截图校准"
+      "reason": "已在 iOS Pipeline 覆盖配置中完成适配"
     },
     {
       "name": "植物探险_点击摩登/蒸汽",
@@ -20680,11 +20958,11 @@
         "target_offset"
       ],
       "option_re_enabled": false,
-      "category": "F:pending_calibration",
-      "status": "pending-calibration",
-      "ios_override": "",
+      "category": "B:geometry",
+      "status": "adapted",
+      "ios_override": "ios/resources/pipeline/explore.json",
       "evidence": "",
-      "reason": "含 Android 固定几何字段 ['roi']，尚缺真实 iOS 截图校准"
+      "reason": "已在 iOS Pipeline 覆盖配置中完成适配"
     },
     {
       "name": "植物探险_点击未来/黑暗",
@@ -20704,11 +20982,11 @@
         "target_offset"
       ],
       "option_re_enabled": false,
-      "category": "F:pending_calibration",
-      "status": "pending-calibration",
-      "ios_override": "",
+      "category": "B:geometry",
+      "status": "adapted",
+      "ios_override": "ios/resources/pipeline/explore.json",
       "evidence": "",
-      "reason": "含 Android 固定几何字段 ['roi']，尚缺真实 iOS 截图校准"
+      "reason": "已在 iOS Pipeline 覆盖配置中完成适配"
     },
     {
       "name": "植物探险_点击海底/月球",
@@ -20728,11 +21006,11 @@
         "target_offset"
       ],
       "option_re_enabled": false,
-      "category": "F:pending_calibration",
-      "status": "pending-calibration",
-      "ios_override": "",
+      "category": "B:geometry",
+      "status": "adapted",
+      "ios_override": "ios/resources/pipeline/explore.json",
       "evidence": "",
-      "reason": "含 Android 固定几何字段 ['roi']，尚缺真实 iOS 截图校准"
+      "reason": "已在 iOS Pipeline 覆盖配置中完成适配"
     },
     {
       "name": "植物探险_点击海滩/冰河",
@@ -20752,11 +21030,11 @@
         "target_offset"
       ],
       "option_re_enabled": false,
-      "category": "F:pending_calibration",
-      "status": "pending-calibration",
-      "ios_override": "",
+      "category": "B:geometry",
+      "status": "adapted",
+      "ios_override": "ios/resources/pipeline/explore.json",
       "evidence": "",
-      "reason": "含 Android 固定几何字段 ['roi']，尚缺真实 iOS 截图校准"
+      "reason": "已在 iOS Pipeline 覆盖配置中完成适配"
     },
     {
       "name": "植物探险_点击海盗/埃及",
@@ -20776,11 +21054,11 @@
         "target_offset"
       ],
       "option_re_enabled": false,
-      "category": "F:pending_calibration",
-      "status": "pending-calibration",
-      "ios_override": "",
+      "category": "B:geometry",
+      "status": "adapted",
+      "ios_override": "ios/resources/pipeline/explore.json",
       "evidence": "",
-      "reason": "含 Android 固定几何字段 ['roi']，尚缺真实 iOS 截图校准"
+      "reason": "已在 iOS Pipeline 覆盖配置中完成适配"
     },
     {
       "name": "植物探险_点击西部/功夫",
@@ -20800,11 +21078,11 @@
         "target_offset"
       ],
       "option_re_enabled": false,
-      "category": "F:pending_calibration",
-      "status": "pending-calibration",
-      "ios_override": "",
+      "category": "B:geometry",
+      "status": "adapted",
+      "ios_override": "ios/resources/pipeline/explore.json",
       "evidence": "",
-      "reason": "含 Android 固定几何字段 ['roi']，尚缺真实 iOS 截图校准"
+      "reason": "已在 iOS Pipeline 覆盖配置中完成适配"
     },
     {
       "name": "植物探险_用卡_加次数1",
@@ -21018,11 +21296,11 @@
       ],
       "offset_fields": [],
       "option_re_enabled": true,
-      "category": "F:pending_calibration",
-      "status": "pending-calibration",
-      "ios_override": "",
+      "category": "B:geometry",
+      "status": "adapted",
+      "ios_override": "ios/resources/pipeline/explore.json",
       "evidence": "",
-      "reason": "含 Android 固定几何字段 ['roi']，尚缺真实 iOS 截图校准"
+      "reason": "已在 iOS Pipeline 覆盖配置中完成适配"
     },
     {
       "name": "植物探险_立即完成2",
@@ -21040,11 +21318,11 @@
       ],
       "offset_fields": [],
       "option_re_enabled": true,
-      "category": "F:pending_calibration",
-      "status": "pending-calibration",
-      "ios_override": "",
+      "category": "B:geometry",
+      "status": "adapted",
+      "ios_override": "ios/resources/pipeline/explore.json",
       "evidence": "",
-      "reason": "含 Android 固定几何字段 ['roi']，尚缺真实 iOS 截图校准"
+      "reason": "已在 iOS Pipeline 覆盖配置中完成适配"
     },
     {
       "name": "植物探险_立即完成3",
@@ -21062,11 +21340,11 @@
       ],
       "offset_fields": [],
       "option_re_enabled": true,
-      "category": "F:pending_calibration",
-      "status": "pending-calibration",
-      "ios_override": "",
+      "category": "B:geometry",
+      "status": "adapted",
+      "ios_override": "ios/resources/pipeline/explore.json",
       "evidence": "",
-      "reason": "含 Android 固定几何字段 ['roi']，尚缺真实 iOS 截图校准"
+      "reason": "已在 iOS Pipeline 覆盖配置中完成适配"
     },
     {
       "name": "植物探险_自动选择",
@@ -21124,11 +21402,11 @@
       ],
       "offset_fields": [],
       "option_re_enabled": false,
-      "category": "F:pending_calibration",
-      "status": "pending-calibration",
-      "ios_override": "",
+      "category": "B:geometry",
+      "status": "adapted",
+      "ios_override": "ios/resources/pipeline/explore.json",
       "evidence": "",
-      "reason": "含 Android 固定几何字段 ['roi']，尚缺真实 iOS 截图校准"
+      "reason": "已在 iOS Pipeline 覆盖配置中完成适配"
     },
     {
       "name": "植物探险_行2_入口",
@@ -21166,11 +21444,11 @@
       ],
       "offset_fields": [],
       "option_re_enabled": false,
-      "category": "F:pending_calibration",
-      "status": "pending-calibration",
-      "ios_override": "",
+      "category": "B:geometry",
+      "status": "adapted",
+      "ios_override": "ios/resources/pipeline/explore.json",
       "evidence": "",
-      "reason": "含 Android 固定几何字段 ['roi']，尚缺真实 iOS 截图校准"
+      "reason": "已在 iOS Pipeline 覆盖配置中完成适配"
     },
     {
       "name": "植物探险_行3_入口",
@@ -21208,11 +21486,11 @@
       ],
       "offset_fields": [],
       "option_re_enabled": false,
-      "category": "F:pending_calibration",
-      "status": "pending-calibration",
-      "ios_override": "",
+      "category": "B:geometry",
+      "status": "adapted",
+      "ios_override": "ios/resources/pipeline/explore.json",
       "evidence": "",
-      "reason": "含 Android 固定几何字段 ['roi']，尚缺真实 iOS 截图校准"
+      "reason": "已在 iOS Pipeline 覆盖配置中完成适配"
     },
     {
       "name": "植物探险_补位_冬瓜守卫",
@@ -22050,11 +22328,11 @@
       ],
       "offset_fields": [],
       "option_re_enabled": false,
-      "category": "F:pending_calibration",
-      "status": "pending-calibration",
-      "ios_override": "",
+      "category": "B:geometry",
+      "status": "adapted",
+      "ios_override": "ios/resources/pipeline/explore.json",
       "evidence": "",
-      "reason": "含 Android 固定几何字段 ['roi']，尚缺真实 iOS 截图校准"
+      "reason": "已在 iOS Pipeline 覆盖配置中完成适配"
     },
     {
       "name": "植物探险_识别_下部分",
@@ -22072,11 +22350,11 @@
       ],
       "offset_fields": [],
       "option_re_enabled": false,
-      "category": "F:pending_calibration",
-      "status": "pending-calibration",
-      "ios_override": "",
+      "category": "B:geometry",
+      "status": "adapted",
+      "ios_override": "ios/resources/pipeline/explore.json",
       "evidence": "",
-      "reason": "含 Android 固定几何字段 ['roi']，尚缺真实 iOS 截图校准"
+      "reason": "已在 iOS Pipeline 覆盖配置中完成适配"
     },
     {
       "name": "植物探险_遍历_天空/失落",
@@ -22655,11 +22933,11 @@
       ],
       "offset_fields": [],
       "option_re_enabled": false,
-      "category": "F:pending_calibration",
-      "status": "pending-calibration",
-      "ios_override": "",
+      "category": "B:geometry",
+      "status": "adapted",
+      "ios_override": "ios/resources/pipeline/video_card.json",
       "evidence": "",
-      "reason": "含 Android 固定几何字段 ['roi']，尚缺真实 iOS 截图校准"
+      "reason": "已在 iOS Pipeline 覆盖配置中完成适配"
     },
     {
       "name": "潘妮秘宝_免广告卡_普通宝物_关闭",
@@ -22677,11 +22955,11 @@
       ],
       "offset_fields": [],
       "option_re_enabled": false,
-      "category": "F:pending_calibration",
-      "status": "pending-calibration",
-      "ios_override": "",
+      "category": "C:ios_resource",
+      "status": "adapted",
+      "ios_override": "ios/resources/pipeline/video_card.json",
       "evidence": "",
-      "reason": "含 Android 固定几何字段 ['roi']，尚缺真实 iOS 截图校准"
+      "reason": "已在 iOS Pipeline 覆盖配置中完成适配"
     },
     {
       "name": "潘妮秘宝_免广告卡_普通宝物_观看广告_点击开启_确定",
@@ -22699,11 +22977,11 @@
       ],
       "offset_fields": [],
       "option_re_enabled": false,
-      "category": "F:pending_calibration",
-      "status": "pending-calibration",
-      "ios_override": "",
+      "category": "B:geometry",
+      "status": "adapted",
+      "ios_override": "ios/resources/pipeline/video_card.json",
       "evidence": "",
-      "reason": "含 Android 固定几何字段 ['roi']，尚缺真实 iOS 截图校准"
+      "reason": "已在 iOS Pipeline 覆盖配置中完成适配"
     },
     {
       "name": "潘妮秘宝_免广告卡_普通宝物_领取",
@@ -22721,11 +22999,11 @@
       ],
       "offset_fields": [],
       "option_re_enabled": false,
-      "category": "F:pending_calibration",
-      "status": "pending-calibration",
-      "ios_override": "",
+      "category": "B:geometry",
+      "status": "adapted",
+      "ios_override": "ios/resources/pipeline/video_card.json",
       "evidence": "",
-      "reason": "含 Android 固定几何字段 ['roi']，尚缺真实 iOS 截图校准"
+      "reason": "已在 iOS Pipeline 覆盖配置中完成适配"
     },
     {
       "name": "潘妮秘宝_免广告卡_点击商店",
@@ -22743,11 +23021,11 @@
       ],
       "offset_fields": [],
       "option_re_enabled": false,
-      "category": "F:pending_calibration",
-      "status": "pending-calibration",
-      "ios_override": "",
+      "category": "B:geometry",
+      "status": "adapted",
+      "ios_override": "ios/resources/pipeline/video_card.json",
       "evidence": "",
-      "reason": "含 Android 固定几何字段 ['roi']，尚缺真实 iOS 截图校准"
+      "reason": "已在 iOS Pipeline 覆盖配置中完成适配"
     },
     {
       "name": "潘妮秘宝_免广告卡_点击秘宝",
@@ -22765,11 +23043,11 @@
       ],
       "offset_fields": [],
       "option_re_enabled": false,
-      "category": "F:pending_calibration",
-      "status": "pending-calibration",
-      "ios_override": "",
+      "category": "B:geometry",
+      "status": "adapted",
+      "ios_override": "ios/resources/pipeline/video_card.json",
       "evidence": "",
-      "reason": "含 Android 固定几何字段 ['roi']，尚缺真实 iOS 截图校准"
+      "reason": "已在 iOS Pipeline 覆盖配置中完成适配"
     },
     {
       "name": "潘妮秘宝_免广告卡_装扮宝物",
@@ -22787,11 +23065,11 @@
       ],
       "offset_fields": [],
       "option_re_enabled": false,
-      "category": "F:pending_calibration",
-      "status": "pending-calibration",
-      "ios_override": "",
+      "category": "B:geometry",
+      "status": "adapted",
+      "ios_override": "ios/resources/pipeline/video_card.json",
       "evidence": "",
-      "reason": "含 Android 固定几何字段 ['roi']，尚缺真实 iOS 截图校准"
+      "reason": "已在 iOS Pipeline 覆盖配置中完成适配"
     },
     {
       "name": "潘妮秘宝_免广告卡_装扮宝物_滑动",
@@ -22810,11 +23088,11 @@
       ],
       "offset_fields": [],
       "option_re_enabled": false,
-      "category": "F:pending_calibration",
-      "status": "pending-calibration",
-      "ios_override": "",
+      "category": "B:geometry",
+      "status": "adapted",
+      "ios_override": "ios/resources/pipeline/video_card.json",
       "evidence": "",
-      "reason": "含 Android 固定几何字段 ['begin', 'end']，尚缺真实 iOS 截图校准"
+      "reason": "已在 iOS Pipeline 覆盖配置中完成适配"
     },
     {
       "name": "潘妮秘宝_普通宝物",
@@ -23281,11 +23559,11 @@
       ],
       "offset_fields": [],
       "option_re_enabled": false,
-      "category": "F:pending_calibration",
-      "status": "pending-calibration",
-      "ios_override": "",
+      "category": "B:geometry",
+      "status": "adapted",
+      "ios_override": "ios/resources/pipeline/activities.json",
       "evidence": "",
-      "reason": "含 Android 固定几何字段 ['roi']，尚缺真实 iOS 截图校准"
+      "reason": "已在 iOS Pipeline 覆盖配置中完成适配"
     },
     {
       "name": "点击日常_增加挑战次数_关闭",
@@ -23323,11 +23601,11 @@
       ],
       "offset_fields": [],
       "option_re_enabled": false,
-      "category": "F:pending_calibration",
-      "status": "pending-calibration",
-      "ios_override": "",
+      "category": "B:geometry",
+      "status": "adapted",
+      "ios_override": "ios/resources/pipeline/fragment.json",
       "evidence": "",
-      "reason": "含 Android 固定几何字段 ['roi']，尚缺真实 iOS 截图校准"
+      "reason": "已在 iOS Pipeline 覆盖配置中完成适配"
     },
     {
       "name": "点击日常_增加挑战次数_增加巨人危机次数",
@@ -23429,11 +23707,11 @@
       ],
       "offset_fields": [],
       "option_re_enabled": false,
-      "category": "F:pending_calibration",
-      "status": "pending-calibration",
-      "ios_override": "",
+      "category": "B:geometry",
+      "status": "adapted",
+      "ios_override": "ios/resources/pipeline/fragment.json",
       "evidence": "",
-      "reason": "含 Android 固定几何字段 ['roi']，尚缺真实 iOS 截图校准"
+      "reason": "已在 iOS Pipeline 覆盖配置中完成适配"
     },
     {
       "name": "点击日常_碎片挑战",
@@ -23628,11 +23906,11 @@
       "geom_fields": [],
       "offset_fields": [],
       "option_re_enabled": false,
-      "category": "A:reused",
-      "status": "reused",
-      "ios_override": "",
+      "category": "B:geometry",
+      "status": "adapted",
+      "ios_override": "ios/resources/pipeline/fragment.json",
       "evidence": "",
-      "reason": "无固定坐标或平台差异，直接复用原版节点"
+      "reason": "已在 iOS Pipeline 覆盖配置中完成适配"
     },
     {
       "name": "点击碎片挑战_邪恶入侵",
@@ -23648,11 +23926,11 @@
       "geom_fields": [],
       "offset_fields": [],
       "option_re_enabled": false,
-      "category": "A:reused",
-      "status": "reused",
-      "ios_override": "",
+      "category": "B:geometry",
+      "status": "adapted",
+      "ios_override": "ios/resources/pipeline/fragment.json",
       "evidence": "",
-      "reason": "无固定坐标或平台差异，直接复用原版节点"
+      "reason": "已在 iOS Pipeline 覆盖配置中完成适配"
     },
     {
       "name": "点击竞技",
@@ -23843,11 +24121,11 @@
       ],
       "offset_fields": [],
       "option_re_enabled": false,
-      "category": "F:pending_calibration",
-      "status": "pending-calibration",
-      "ios_override": "",
+      "category": "B:geometry",
+      "status": "adapted",
+      "ios_override": "ios/resources/pipeline/fragment.json",
       "evidence": "",
-      "reason": "含 Android 固定几何字段 ['roi']，尚缺真实 iOS 截图校准"
+      "reason": "已在 iOS Pipeline 覆盖配置中完成适配"
     },
     {
       "name": "碎片挑战_二倍速",
@@ -23885,11 +24163,11 @@
       ],
       "offset_fields": [],
       "option_re_enabled": false,
-      "category": "F:pending_calibration",
-      "status": "pending-calibration",
-      "ios_override": "",
+      "category": "B:geometry",
+      "status": "adapted",
+      "ios_override": "ios/resources/pipeline/fragment.json",
       "evidence": "",
-      "reason": "含 Android 固定几何字段 ['roi']，尚缺真实 iOS 截图校准"
+      "reason": "已在 iOS Pipeline 覆盖配置中完成适配"
     },
     {
       "name": "碎片挑战_传奇模式",
@@ -23907,11 +24185,11 @@
       ],
       "offset_fields": [],
       "option_re_enabled": false,
-      "category": "F:pending_calibration",
-      "status": "pending-calibration",
-      "ios_override": "",
+      "category": "B:geometry",
+      "status": "adapted",
+      "ios_override": "ios/resources/pipeline/fragment.json",
       "evidence": "",
-      "reason": "含 Android 固定几何字段 ['roi']，尚缺真实 iOS 截图校准"
+      "reason": "已在 iOS Pipeline 覆盖配置中完成适配"
     },
     {
       "name": "碎片挑战_关闭",
@@ -23929,11 +24207,11 @@
       ],
       "offset_fields": [],
       "option_re_enabled": false,
-      "category": "F:pending_calibration",
-      "status": "pending-calibration",
-      "ios_override": "",
+      "category": "C:ios_resource",
+      "status": "adapted",
+      "ios_override": "ios/resources/pipeline/fragment.json",
       "evidence": "",
-      "reason": "含 Android 固定几何字段 ['roi']，尚缺真实 iOS 截图校准"
+      "reason": "已在 iOS Pipeline 覆盖配置中完成适配"
     },
     {
       "name": "碎片挑战_前置检查",
@@ -23989,11 +24267,11 @@
       ],
       "offset_fields": [],
       "option_re_enabled": false,
-      "category": "F:pending_calibration",
-      "status": "pending-calibration",
-      "ios_override": "",
+      "category": "B:geometry",
+      "status": "adapted",
+      "ios_override": "ios/resources/pipeline/fragment.json",
       "evidence": "",
-      "reason": "含 Android 固定几何字段 ['roi']，尚缺真实 iOS 截图校准"
+      "reason": "已在 iOS Pipeline 覆盖配置中完成适配"
     },
     {
       "name": "碎片挑战_失败",
@@ -24011,11 +24289,11 @@
       ],
       "offset_fields": [],
       "option_re_enabled": false,
-      "category": "F:pending_calibration",
-      "status": "pending-calibration",
-      "ios_override": "",
+      "category": "B:geometry",
+      "status": "adapted",
+      "ios_override": "ios/resources/pipeline/fragment.json",
       "evidence": "",
-      "reason": "含 Android 固定几何字段 ['roi']，尚缺真实 iOS 截图校准"
+      "reason": "已在 iOS Pipeline 覆盖配置中完成适配"
     },
     {
       "name": "碎片挑战_完成对局__确定",
@@ -24033,11 +24311,11 @@
       ],
       "offset_fields": [],
       "option_re_enabled": false,
-      "category": "F:pending_calibration",
-      "status": "pending-calibration",
-      "ios_override": "",
+      "category": "B:geometry",
+      "status": "adapted",
+      "ios_override": "ios/resources/pipeline/fragment.json",
       "evidence": "",
-      "reason": "含 Android 固定几何字段 ['roi']，尚缺真实 iOS 截图校准"
+      "reason": "已在 iOS Pipeline 覆盖配置中完成适配"
     },
     {
       "name": "碎片挑战_完成对局_确定_免广告卡",
@@ -24055,11 +24333,11 @@
       ],
       "offset_fields": [],
       "option_re_enabled": false,
-      "category": "F:pending_calibration",
-      "status": "pending-calibration",
-      "ios_override": "",
+      "category": "B:geometry",
+      "status": "adapted",
+      "ios_override": "ios/resources/pipeline/fragment.json",
       "evidence": "",
-      "reason": "含 Android 固定几何字段 ['roi']，尚缺真实 iOS 截图校准"
+      "reason": "已在 iOS Pipeline 覆盖配置中完成适配"
     },
     {
       "name": "碎片挑战_巨人危机_选择多余植物进行占位",
@@ -24088,11 +24366,11 @@
       "geom_fields": [],
       "offset_fields": [],
       "option_re_enabled": false,
-      "category": "A:reused",
-      "status": "reused",
-      "ios_override": "",
+      "category": "B:geometry",
+      "status": "adapted",
+      "ios_override": "ios/resources/pipeline/fragment.json",
       "evidence": "",
-      "reason": "无固定坐标或平台差异，直接复用原版节点"
+      "reason": "已在 iOS Pipeline 覆盖配置中完成适配"
     },
     {
       "name": "碎片挑战_已完成",
@@ -24130,11 +24408,11 @@
       ],
       "offset_fields": [],
       "option_re_enabled": false,
-      "category": "F:pending_calibration",
-      "status": "pending-calibration",
-      "ios_override": "",
+      "category": "C:ios_resource",
+      "status": "adapted",
+      "ios_override": "ios/resources/pipeline/fragment.json",
       "evidence": "",
-      "reason": "含 Android 固定几何字段 ['roi']，尚缺真实 iOS 截图校准"
+      "reason": "已在 iOS Pipeline 覆盖配置中完成适配"
     },
     {
       "name": "碎片挑战_无法增加次数_ref",
@@ -24172,11 +24450,11 @@
       ],
       "offset_fields": [],
       "option_re_enabled": false,
-      "category": "F:pending_calibration",
-      "status": "pending-calibration",
-      "ios_override": "",
+      "category": "B:geometry",
+      "status": "adapted",
+      "ios_override": "ios/resources/pipeline/fragment.json",
       "evidence": "",
-      "reason": "含 Android 固定几何字段 ['roi']，尚缺真实 iOS 截图校准"
+      "reason": "已在 iOS Pipeline 覆盖配置中完成适配"
     },
     {
       "name": "碎片挑战_机枪_开始战斗",
@@ -24194,11 +24472,11 @@
       ],
       "offset_fields": [],
       "option_re_enabled": false,
-      "category": "F:pending_calibration",
-      "status": "pending-calibration",
-      "ios_override": "",
+      "category": "B:geometry",
+      "status": "adapted",
+      "ios_override": "ios/resources/pipeline/fragment.json",
       "evidence": "",
-      "reason": "含 Android 固定几何字段 ['roi']，尚缺真实 iOS 截图校准"
+      "reason": "已在 iOS Pipeline 覆盖配置中完成适配"
     },
     {
       "name": "碎片挑战_检索三重射手",
@@ -24216,11 +24494,11 @@
       ],
       "offset_fields": [],
       "option_re_enabled": true,
-      "category": "F:pending_calibration",
-      "status": "pending-calibration",
-      "ios_override": "",
+      "category": "B:geometry",
+      "status": "adapted",
+      "ios_override": "ios/resources/pipeline/fragment.json",
       "evidence": "",
-      "reason": "含 Android 固定几何字段 ['roi']，尚缺真实 iOS 截图校准"
+      "reason": "已在 iOS Pipeline 覆盖配置中完成适配"
     },
     {
       "name": "碎片挑战_检索三重射手_ref",
@@ -24258,11 +24536,11 @@
       ],
       "offset_fields": [],
       "option_re_enabled": true,
-      "category": "F:pending_calibration",
-      "status": "pending-calibration",
-      "ios_override": "",
+      "category": "B:geometry",
+      "status": "adapted",
+      "ios_override": "ios/resources/pipeline/fragment.json",
       "evidence": "",
-      "reason": "含 Android 固定几何字段 ['roi']，尚缺真实 iOS 截图校准"
+      "reason": "已在 iOS Pipeline 覆盖配置中完成适配"
     },
     {
       "name": "碎片挑战_检索冰冻生菜_ref",
@@ -24300,11 +24578,11 @@
       ],
       "offset_fields": [],
       "option_re_enabled": true,
-      "category": "F:pending_calibration",
-      "status": "pending-calibration",
-      "ios_override": "",
+      "category": "B:geometry",
+      "status": "adapted",
+      "ios_override": "ios/resources/pipeline/fragment.json",
       "evidence": "",
-      "reason": "含 Android 固定几何字段 ['roi']，尚缺真实 iOS 截图校准"
+      "reason": "已在 iOS Pipeline 覆盖配置中完成适配"
     },
     {
       "name": "碎片挑战_检索南瓜巫师_ref",
@@ -24342,11 +24620,11 @@
       ],
       "offset_fields": [],
       "option_re_enabled": true,
-      "category": "F:pending_calibration",
-      "status": "pending-calibration",
-      "ios_override": "",
+      "category": "B:geometry",
+      "status": "adapted",
+      "ios_override": "ios/resources/pipeline/fragment.json",
       "evidence": "",
-      "reason": "含 Android 固定几何字段 ['roi']，尚缺真实 iOS 截图校准"
+      "reason": "已在 iOS Pipeline 覆盖配置中完成适配"
     },
     {
       "name": "碎片挑战_检索卷心菜投手_ref",
@@ -24384,11 +24662,11 @@
       ],
       "offset_fields": [],
       "option_re_enabled": true,
-      "category": "F:pending_calibration",
-      "status": "pending-calibration",
-      "ios_override": "",
+      "category": "B:geometry",
+      "status": "adapted",
+      "ios_override": "ios/resources/pipeline/fragment.json",
       "evidence": "",
-      "reason": "含 Android 固定几何字段 ['roi']，尚缺真实 iOS 截图校准"
+      "reason": "已在 iOS Pipeline 覆盖配置中完成适配"
     },
     {
       "name": "碎片挑战_检索原始向日葵_ref",
@@ -24426,11 +24704,11 @@
       ],
       "offset_fields": [],
       "option_re_enabled": true,
-      "category": "F:pending_calibration",
-      "status": "pending-calibration",
-      "ios_override": "",
+      "category": "B:geometry",
+      "status": "adapted",
+      "ios_override": "ios/resources/pipeline/fragment.json",
       "evidence": "",
-      "reason": "含 Android 固定几何字段 ['roi']，尚缺真实 iOS 截图校准"
+      "reason": "已在 iOS Pipeline 覆盖配置中完成适配"
     },
     {
       "name": "碎片挑战_检索双胞向日葵_ref",
@@ -24468,11 +24746,11 @@
       ],
       "offset_fields": [],
       "option_re_enabled": false,
-      "category": "F:pending_calibration",
-      "status": "pending-calibration",
-      "ios_override": "",
+      "category": "B:geometry",
+      "status": "adapted",
+      "ios_override": "ios/resources/pipeline/fragment.json",
       "evidence": "",
-      "reason": "含 Android 固定几何字段 ['roi']，尚缺真实 iOS 截图校准"
+      "reason": "已在 iOS Pipeline 覆盖配置中完成适配"
     },
     {
       "name": "碎片挑战_检索双胞胎向日葵_ref",
@@ -24510,11 +24788,11 @@
       ],
       "offset_fields": [],
       "option_re_enabled": true,
-      "category": "F:pending_calibration",
-      "status": "pending-calibration",
-      "ios_override": "",
+      "category": "B:geometry",
+      "status": "adapted",
+      "ios_override": "ios/resources/pipeline/fragment.json",
       "evidence": "",
-      "reason": "含 Android 固定几何字段 ['roi']，尚缺真实 iOS 截图校准"
+      "reason": "已在 iOS Pipeline 覆盖配置中完成适配"
     },
     {
       "name": "碎片挑战_检索双重射手_ref",
@@ -24552,11 +24830,11 @@
       ],
       "offset_fields": [],
       "option_re_enabled": true,
-      "category": "F:pending_calibration",
-      "status": "pending-calibration",
-      "ios_override": "",
+      "category": "B:geometry",
+      "status": "adapted",
+      "ios_override": "ios/resources/pipeline/fragment.json",
       "evidence": "",
-      "reason": "含 Android 固定几何字段 ['roi']，尚缺真实 iOS 截图校准"
+      "reason": "已在 iOS Pipeline 覆盖配置中完成适配"
     },
     {
       "name": "碎片挑战_检索吹风荚兰_ref",
@@ -24594,11 +24872,11 @@
       ],
       "offset_fields": [],
       "option_re_enabled": true,
-      "category": "F:pending_calibration",
-      "status": "pending-calibration",
-      "ios_override": "",
+      "category": "B:geometry",
+      "status": "adapted",
+      "ios_override": "ios/resources/pipeline/fragment.json",
       "evidence": "",
-      "reason": "含 Android 固定几何字段 ['roi']，尚缺真实 iOS 截图校准"
+      "reason": "已在 iOS Pipeline 覆盖配置中完成适配"
     },
     {
       "name": "碎片挑战_检索回旋镖射手_ref",
@@ -24636,11 +24914,11 @@
       ],
       "offset_fields": [],
       "option_re_enabled": true,
-      "category": "F:pending_calibration",
-      "status": "pending-calibration",
-      "ios_override": "",
+      "category": "B:geometry",
+      "status": "adapted",
+      "ios_override": "ios/resources/pipeline/fragment.json",
       "evidence": "",
-      "reason": "含 Android 固定几何字段 ['roi']，尚缺真实 iOS 截图校准"
+      "reason": "已在 iOS Pipeline 覆盖配置中完成适配"
     },
     {
       "name": "碎片挑战_检索土豆雷_ref",
@@ -24678,11 +24956,11 @@
       ],
       "offset_fields": [],
       "option_re_enabled": false,
-      "category": "F:pending_calibration",
-      "status": "pending-calibration",
-      "ios_override": "",
+      "category": "B:geometry",
+      "status": "adapted",
+      "ios_override": "ios/resources/pipeline/fragment.json",
       "evidence": "",
-      "reason": "含 Android 固定几何字段 ['roi']，尚缺真实 iOS 截图校准"
+      "reason": "已在 iOS Pipeline 覆盖配置中完成适配"
     },
     {
       "name": "碎片挑战_检索地刺_ref",
@@ -24720,11 +24998,11 @@
       ],
       "offset_fields": [],
       "option_re_enabled": true,
-      "category": "F:pending_calibration",
-      "status": "pending-calibration",
-      "ios_override": "",
+      "category": "B:geometry",
+      "status": "adapted",
+      "ios_override": "ios/resources/pipeline/fragment.json",
       "evidence": "",
-      "reason": "含 Android 固定几何字段 ['roi']，尚缺真实 iOS 截图校准"
+      "reason": "已在 iOS Pipeline 覆盖配置中完成适配"
     },
     {
       "name": "碎片挑战_检索坚果_ref",
@@ -24762,11 +25040,11 @@
       ],
       "offset_fields": [],
       "option_re_enabled": true,
-      "category": "F:pending_calibration",
-      "status": "pending-calibration",
-      "ios_override": "",
+      "category": "B:geometry",
+      "status": "adapted",
+      "ios_override": "ios/resources/pipeline/fragment.json",
       "evidence": "",
-      "reason": "含 Android 固定几何字段 ['roi']，尚缺真实 iOS 截图校准"
+      "reason": "已在 iOS Pipeline 覆盖配置中完成适配"
     },
     {
       "name": "碎片挑战_检索复活萝卜_ref",
@@ -24804,11 +25082,11 @@
       ],
       "offset_fields": [],
       "option_re_enabled": true,
-      "category": "F:pending_calibration",
-      "status": "pending-calibration",
-      "ios_override": "",
+      "category": "B:geometry",
+      "status": "adapted",
+      "ios_override": "ios/resources/pipeline/fragment.json",
       "evidence": "",
-      "reason": "含 Android 固定几何字段 ['roi']，尚缺真实 iOS 截图校准"
+      "reason": "已在 iOS Pipeline 覆盖配置中完成适配"
     },
     {
       "name": "碎片挑战_检索大丽菊_ref",
@@ -24846,11 +25124,11 @@
       ],
       "offset_fields": [],
       "option_re_enabled": true,
-      "category": "F:pending_calibration",
-      "status": "pending-calibration",
-      "ios_override": "",
+      "category": "B:geometry",
+      "status": "adapted",
+      "ios_override": "ios/resources/pipeline/fragment.json",
       "evidence": "",
-      "reason": "含 Android 固定几何字段 ['roi']，尚缺真实 iOS 截图校准"
+      "reason": "已在 iOS Pipeline 覆盖配置中完成适配"
     },
     {
       "name": "碎片挑战_检索大王花_ref",
@@ -24888,11 +25166,11 @@
       ],
       "offset_fields": [],
       "option_re_enabled": true,
-      "category": "F:pending_calibration",
-      "status": "pending-calibration",
-      "ios_override": "",
+      "category": "B:geometry",
+      "status": "adapted",
+      "ios_override": "ios/resources/pipeline/fragment.json",
       "evidence": "",
-      "reason": "含 Android 固定几何字段 ['roi']，尚缺真实 iOS 截图校准"
+      "reason": "已在 iOS Pipeline 覆盖配置中完成适配"
     },
     {
       "name": "碎片挑战_检索孢子菇_ref",
@@ -24930,11 +25208,11 @@
       ],
       "offset_fields": [],
       "option_re_enabled": true,
-      "category": "F:pending_calibration",
-      "status": "pending-calibration",
-      "ios_override": "",
+      "category": "B:geometry",
+      "status": "adapted",
+      "ios_override": "ios/resources/pipeline/fragment.json",
       "evidence": "",
-      "reason": "含 Android 固定几何字段 ['roi']，尚缺真实 iOS 截图校准"
+      "reason": "已在 iOS Pipeline 覆盖配置中完成适配"
     },
     {
       "name": "碎片挑战_检索寒冰射手_ref",
@@ -24972,11 +25250,11 @@
       ],
       "offset_fields": [],
       "option_re_enabled": true,
-      "category": "F:pending_calibration",
-      "status": "pending-calibration",
-      "ios_override": "",
+      "category": "B:geometry",
+      "status": "adapted",
+      "ios_override": "ios/resources/pipeline/fragment.json",
       "evidence": "",
-      "reason": "含 Android 固定几何字段 ['roi']，尚缺真实 iOS 截图校准"
+      "reason": "已在 iOS Pipeline 覆盖配置中完成适配"
     },
     {
       "name": "碎片挑战_检索小喷菇_ref",
@@ -25014,11 +25292,11 @@
       ],
       "offset_fields": [],
       "option_re_enabled": true,
-      "category": "F:pending_calibration",
-      "status": "pending-calibration",
-      "ios_override": "",
+      "category": "B:geometry",
+      "status": "adapted",
+      "ios_override": "ios/resources/pipeline/fragment.json",
       "evidence": "",
-      "reason": "含 Android 固定几何字段 ['roi']，尚缺真实 iOS 截图校准"
+      "reason": "已在 iOS Pipeline 覆盖配置中完成适配"
     },
     {
       "name": "碎片挑战_检索旋涡枇杷_ref",
@@ -25056,11 +25334,11 @@
       ],
       "offset_fields": [],
       "option_re_enabled": true,
-      "category": "F:pending_calibration",
-      "status": "pending-calibration",
-      "ios_override": "",
+      "category": "B:geometry",
+      "status": "adapted",
+      "ios_override": "ios/resources/pipeline/fragment.json",
       "evidence": "",
-      "reason": "含 Android 固定几何字段 ['roi']，尚缺真实 iOS 截图校准"
+      "reason": "已在 iOS Pipeline 覆盖配置中完成适配"
     },
     {
       "name": "碎片挑战_检索旋转菠萝_ref",
@@ -25098,11 +25376,11 @@
       ],
       "offset_fields": [],
       "option_re_enabled": true,
-      "category": "F:pending_calibration",
-      "status": "pending-calibration",
-      "ios_override": "",
+      "category": "B:geometry",
+      "status": "adapted",
+      "ios_override": "ios/resources/pipeline/fragment.json",
       "evidence": "",
-      "reason": "含 Android 固定几何字段 ['roi']，尚缺真实 iOS 截图校准"
+      "reason": "已在 iOS Pipeline 覆盖配置中完成适配"
     },
     {
       "name": "碎片挑战_检索旋风橡果_ref",
@@ -25140,11 +25418,11 @@
       ],
       "offset_fields": [],
       "option_re_enabled": true,
-      "category": "F:pending_calibration",
-      "status": "pending-calibration",
-      "ios_override": "",
+      "category": "B:geometry",
+      "status": "adapted",
+      "ios_override": "ios/resources/pipeline/fragment.json",
       "evidence": "",
-      "reason": "含 Android 固定几何字段 ['roi']，尚缺真实 iOS 截图校准"
+      "reason": "已在 iOS Pipeline 覆盖配置中完成适配"
     },
     {
       "name": "碎片挑战_检索星星果_ref",
@@ -25182,11 +25460,11 @@
       ],
       "offset_fields": [],
       "option_re_enabled": true,
-      "category": "F:pending_calibration",
-      "status": "pending-calibration",
-      "ios_override": "",
+      "category": "B:geometry",
+      "status": "adapted",
+      "ios_override": "ios/resources/pipeline/fragment.json",
       "evidence": "",
-      "reason": "含 Android 固定几何字段 ['roi']，尚缺真实 iOS 截图校准"
+      "reason": "已在 iOS Pipeline 覆盖配置中完成适配"
     },
     {
       "name": "碎片挑战_检索机枪石榴_ref",
@@ -25224,11 +25502,11 @@
       ],
       "offset_fields": [],
       "option_re_enabled": true,
-      "category": "F:pending_calibration",
-      "status": "pending-calibration",
-      "ios_override": "",
+      "category": "B:geometry",
+      "status": "adapted",
+      "ios_override": "ios/resources/pipeline/fragment.json",
       "evidence": "",
-      "reason": "含 Android 固定几何字段 ['roi']，尚缺真实 iOS 截图校准"
+      "reason": "已在 iOS Pipeline 覆盖配置中完成适配"
     },
     {
       "name": "碎片挑战_检索树脂投手_ref",
@@ -25266,11 +25544,11 @@
       ],
       "offset_fields": [],
       "option_re_enabled": true,
-      "category": "F:pending_calibration",
-      "status": "pending-calibration",
-      "ios_override": "",
+      "category": "B:geometry",
+      "status": "adapted",
+      "ios_override": "ios/resources/pipeline/fragment.json",
       "evidence": "",
-      "reason": "含 Android 固定几何字段 ['roi']，尚缺真实 iOS 截图校准"
+      "reason": "已在 iOS Pipeline 覆盖配置中完成适配"
     },
     {
       "name": "碎片挑战_检索棉小雪_ref",
@@ -25308,11 +25586,11 @@
       ],
       "offset_fields": [],
       "option_re_enabled": true,
-      "category": "F:pending_calibration",
-      "status": "pending-calibration",
-      "ios_override": "",
+      "category": "B:geometry",
+      "status": "adapted",
+      "ios_override": "ios/resources/pipeline/fragment.json",
       "evidence": "",
-      "reason": "含 Android 固定几何字段 ['roi']，尚缺真实 iOS 截图校准"
+      "reason": "已在 iOS Pipeline 覆盖配置中完成适配"
     },
     {
       "name": "碎片挑战_检索棱镜草_ref",
@@ -25348,11 +25626,11 @@
       ],
       "offset_fields": [],
       "option_re_enabled": false,
-      "category": "F:pending_calibration",
-      "status": "pending-calibration",
-      "ios_override": "",
+      "category": "B:geometry",
+      "status": "adapted",
+      "ios_override": "ios/resources/pipeline/fragment.json",
       "evidence": "",
-      "reason": "含 Android 固定几何字段 ['roi']，尚缺真实 iOS 截图校准"
+      "reason": "已在 iOS Pipeline 覆盖配置中完成适配"
     },
     {
       "name": "碎片挑战_检索椰子加农炮",
@@ -25370,11 +25648,11 @@
       ],
       "offset_fields": [],
       "option_re_enabled": true,
-      "category": "F:pending_calibration",
-      "status": "pending-calibration",
-      "ios_override": "",
+      "category": "B:geometry",
+      "status": "adapted",
+      "ios_override": "ios/resources/pipeline/fragment.json",
       "evidence": "",
-      "reason": "含 Android 固定几何字段 ['roi']，尚缺真实 iOS 截图校准"
+      "reason": "已在 iOS Pipeline 覆盖配置中完成适配"
     },
     {
       "name": "碎片挑战_检索椰子加农炮_ref",
@@ -25412,11 +25690,11 @@
       ],
       "offset_fields": [],
       "option_re_enabled": true,
-      "category": "F:pending_calibration",
-      "status": "pending-calibration",
-      "ios_override": "",
+      "category": "B:geometry",
+      "status": "adapted",
+      "ios_override": "ios/resources/pipeline/fragment.json",
       "evidence": "",
-      "reason": "含 Android 固定几何字段 ['roi']，尚缺真实 iOS 截图校准"
+      "reason": "已在 iOS Pipeline 覆盖配置中完成适配"
     },
     {
       "name": "碎片挑战_检索橡木射手_ref",
@@ -25454,11 +25732,11 @@
       ],
       "offset_fields": [],
       "option_re_enabled": true,
-      "category": "F:pending_calibration",
-      "status": "pending-calibration",
-      "ios_override": "",
+      "category": "B:geometry",
+      "status": "adapted",
+      "ios_override": "ios/resources/pipeline/fragment.json",
       "evidence": "",
-      "reason": "含 Android 固定几何字段 ['roi']，尚缺真实 iOS 截图校准"
+      "reason": "已在 iOS Pipeline 覆盖配置中完成适配"
     },
     {
       "name": "碎片挑战_检索氧气海藻_ref",
@@ -25496,11 +25774,11 @@
       ],
       "offset_fields": [],
       "option_re_enabled": true,
-      "category": "F:pending_calibration",
-      "status": "pending-calibration",
-      "ios_override": "",
+      "category": "B:geometry",
+      "status": "adapted",
+      "ios_override": "ios/resources/pipeline/fragment.json",
       "evidence": "",
-      "reason": "含 Android 固定几何字段 ['roi']，尚缺真实 iOS 截图校准"
+      "reason": "已在 iOS Pipeline 覆盖配置中完成适配"
     },
     {
       "name": "碎片挑战_检索滴水冰莲_ref",
@@ -25538,11 +25816,11 @@
       ],
       "offset_fields": [],
       "option_re_enabled": true,
-      "category": "F:pending_calibration",
-      "status": "pending-calibration",
-      "ios_override": "",
+      "category": "B:geometry",
+      "status": "adapted",
+      "ios_override": "ios/resources/pipeline/fragment.json",
       "evidence": "",
-      "reason": "含 Android 固定几何字段 ['roi']，尚缺真实 iOS 截图校准"
+      "reason": "已在 iOS Pipeline 覆盖配置中完成适配"
     },
     {
       "name": "碎片挑战_检索潜伏芹菜_ref",
@@ -25580,11 +25858,11 @@
       ],
       "offset_fields": [],
       "option_re_enabled": true,
-      "category": "F:pending_calibration",
-      "status": "pending-calibration",
-      "ios_override": "",
+      "category": "B:geometry",
+      "status": "adapted",
+      "ios_override": "ios/resources/pipeline/fragment.json",
       "evidence": "",
-      "reason": "含 Android 固定几何字段 ['roi']，尚缺真实 iOS 截图校准"
+      "reason": "已在 iOS Pipeline 覆盖配置中完成适配"
     },
     {
       "name": "碎片挑战_检索激光豆_ref",
@@ -25622,11 +25900,11 @@
       ],
       "offset_fields": [],
       "option_re_enabled": true,
-      "category": "F:pending_calibration",
-      "status": "pending-calibration",
-      "ios_override": "",
+      "category": "B:geometry",
+      "status": "adapted",
+      "ios_override": "ios/resources/pipeline/fragment.json",
       "evidence": "",
-      "reason": "含 Android 固定几何字段 ['roi']，尚缺真实 iOS 截图校准"
+      "reason": "已在 iOS Pipeline 覆盖配置中完成适配"
     },
     {
       "name": "碎片挑战_检索火炬树桩_ref",
@@ -25664,11 +25942,11 @@
       ],
       "offset_fields": [],
       "option_re_enabled": true,
-      "category": "F:pending_calibration",
-      "status": "pending-calibration",
-      "ios_override": "",
+      "category": "B:geometry",
+      "status": "adapted",
+      "ios_override": "ios/resources/pipeline/fragment.json",
       "evidence": "",
-      "reason": "含 Android 固定几何字段 ['roi']，尚缺真实 iOS 截图校准"
+      "reason": "已在 iOS Pipeline 覆盖配置中完成适配"
     },
     {
       "name": "碎片挑战_检索火龙果_ref",
@@ -25706,11 +25984,11 @@
       ],
       "offset_fields": [],
       "option_re_enabled": true,
-      "category": "F:pending_calibration",
-      "status": "pending-calibration",
-      "ios_override": "",
+      "category": "B:geometry",
+      "status": "adapted",
+      "ios_override": "ios/resources/pipeline/fragment.json",
       "evidence": "",
-      "reason": "含 Android 固定几何字段 ['roi']，尚缺真实 iOS 截图校准"
+      "reason": "已在 iOS Pipeline 覆盖配置中完成适配"
     },
     {
       "name": "碎片挑战_检索烈焰菇_ref",
@@ -25748,11 +26026,11 @@
       ],
       "offset_fields": [],
       "option_re_enabled": true,
-      "category": "F:pending_calibration",
-      "status": "pending-calibration",
-      "ios_override": "",
+      "category": "B:geometry",
+      "status": "adapted",
+      "ios_override": "ios/resources/pipeline/fragment.json",
       "evidence": "",
-      "reason": "含 Android 固定几何字段 ['roi']，尚缺真实 iOS 截图校准"
+      "reason": "已在 iOS Pipeline 覆盖配置中完成适配"
     },
     {
       "name": "碎片挑战_检索爆炸坚果_ref",
@@ -25790,11 +26068,11 @@
       ],
       "offset_fields": [],
       "option_re_enabled": true,
-      "category": "F:pending_calibration",
-      "status": "pending-calibration",
-      "ios_override": "",
+      "category": "B:geometry",
+      "status": "adapted",
+      "ios_override": "ios/resources/pipeline/fragment.json",
       "evidence": "",
-      "reason": "含 Android 固定几何字段 ['roi']，尚缺真实 iOS 截图校准"
+      "reason": "已在 iOS Pipeline 覆盖配置中完成适配"
     },
     {
       "name": "碎片挑战_检索猕猴桃_ref",
@@ -25832,11 +26110,11 @@
       ],
       "offset_fields": [],
       "option_re_enabled": true,
-      "category": "F:pending_calibration",
-      "status": "pending-calibration",
-      "ios_override": "",
+      "category": "B:geometry",
+      "status": "adapted",
+      "ios_override": "ios/resources/pipeline/fragment.json",
       "evidence": "",
-      "reason": "含 Android 固定几何字段 ['roi']，尚缺真实 iOS 截图校准"
+      "reason": "已在 iOS Pipeline 覆盖配置中完成适配"
     },
     {
       "name": "碎片挑战_检索白萝卜_ref",
@@ -25874,11 +26152,11 @@
       ],
       "offset_fields": [],
       "option_re_enabled": true,
-      "category": "F:pending_calibration",
-      "status": "pending-calibration",
-      "ios_override": "",
+      "category": "B:geometry",
+      "status": "adapted",
+      "ios_override": "ios/resources/pipeline/fragment.json",
       "evidence": "",
-      "reason": "含 Android 固定几何字段 ['roi']，尚缺真实 iOS 截图校准"
+      "reason": "已在 iOS Pipeline 覆盖配置中完成适配"
     },
     {
       "name": "碎片挑战_检索眩晕洋葱_ref",
@@ -25916,11 +26194,11 @@
       ],
       "offset_fields": [],
       "option_re_enabled": true,
-      "category": "F:pending_calibration",
-      "status": "pending-calibration",
-      "ios_override": "",
+      "category": "B:geometry",
+      "status": "adapted",
+      "ios_override": "ios/resources/pipeline/fragment.json",
       "evidence": "",
-      "reason": "含 Android 固定几何字段 ['roi']，尚缺真实 iOS 截图校准"
+      "reason": "已在 iOS Pipeline 覆盖配置中完成适配"
     },
     {
       "name": "碎片挑战_检索窝瓜_ref",
@@ -25958,11 +26236,11 @@
       ],
       "offset_fields": [],
       "option_re_enabled": true,
-      "category": "F:pending_calibration",
-      "status": "pending-calibration",
-      "ios_override": "",
+      "category": "B:geometry",
+      "status": "adapted",
+      "ios_override": "ios/resources/pipeline/fragment.json",
       "evidence": "",
-      "reason": "含 Android 固定几何字段 ['roi']，尚缺真实 iOS 截图校准"
+      "reason": "已在 iOS Pipeline 覆盖配置中完成适配"
     },
     {
       "name": "碎片挑战_检索竹小弟_ref",
@@ -26000,11 +26278,11 @@
       ],
       "offset_fields": [],
       "option_re_enabled": true,
-      "category": "F:pending_calibration",
-      "status": "pending-calibration",
-      "ios_override": "",
+      "category": "B:geometry",
+      "status": "adapted",
+      "ios_override": "ios/resources/pipeline/fragment.json",
       "evidence": "",
-      "reason": "含 Android 固定几何字段 ['roi']，尚缺真实 iOS 截图校准"
+      "reason": "已在 iOS Pipeline 覆盖配置中完成适配"
     },
     {
       "name": "碎片挑战_检索竹笋_ref",
@@ -26042,11 +26320,11 @@
       ],
       "offset_fields": [],
       "option_re_enabled": true,
-      "category": "F:pending_calibration",
-      "status": "pending-calibration",
-      "ios_override": "",
+      "category": "B:geometry",
+      "status": "adapted",
+      "ios_override": "ios/resources/pipeline/fragment.json",
       "evidence": "",
-      "reason": "含 Android 固定几何字段 ['roi']，尚缺真实 iOS 截图校准"
+      "reason": "已在 iOS Pipeline 覆盖配置中完成适配"
     },
     {
       "name": "碎片挑战_检索胆小菇_ref",
@@ -26084,11 +26362,11 @@
       ],
       "offset_fields": [],
       "option_re_enabled": true,
-      "category": "F:pending_calibration",
-      "status": "pending-calibration",
-      "ios_override": "",
+      "category": "B:geometry",
+      "status": "adapted",
+      "ios_override": "ios/resources/pipeline/fragment.json",
       "evidence": "",
-      "reason": "含 Android 固定几何字段 ['roi']，尚缺真实 iOS 截图校准"
+      "reason": "已在 iOS Pipeline 覆盖配置中完成适配"
     },
     {
       "name": "碎片挑战_检索莲小蓬_ref",
@@ -26126,11 +26404,11 @@
       ],
       "offset_fields": [],
       "option_re_enabled": true,
-      "category": "F:pending_calibration",
-      "status": "pending-calibration",
-      "ios_override": "",
+      "category": "B:geometry",
+      "status": "adapted",
+      "ios_override": "ios/resources/pipeline/fragment.json",
       "evidence": "",
-      "reason": "含 Android 固定几何字段 ['roi']，尚缺真实 iOS 截图校准"
+      "reason": "已在 iOS Pipeline 覆盖配置中完成适配"
     },
     {
       "name": "碎片挑战_检索蒲公英_ref",
@@ -26168,11 +26446,11 @@
       ],
       "offset_fields": [],
       "option_re_enabled": true,
-      "category": "F:pending_calibration",
-      "status": "pending-calibration",
-      "ios_override": "",
+      "category": "B:geometry",
+      "status": "adapted",
+      "ios_override": "ios/resources/pipeline/fragment.json",
       "evidence": "",
-      "reason": "含 Android 固定几何字段 ['roi']，尚缺真实 iOS 截图校准"
+      "reason": "已在 iOS Pipeline 覆盖配置中完成适配"
     },
     {
       "name": "碎片挑战_检索蚕豆突击队_ref",
@@ -26210,11 +26488,11 @@
       ],
       "offset_fields": [],
       "option_re_enabled": true,
-      "category": "F:pending_calibration",
-      "status": "pending-calibration",
-      "ios_override": "",
+      "category": "B:geometry",
+      "status": "adapted",
+      "ios_override": "ios/resources/pipeline/fragment.json",
       "evidence": "",
-      "reason": "含 Android 固定几何字段 ['roi']，尚缺真实 iOS 截图校准"
+      "reason": "已在 iOS Pipeline 覆盖配置中完成适配"
     },
     {
       "name": "碎片挑战_检索西瓜投手_ref",
@@ -26252,11 +26530,11 @@
       ],
       "offset_fields": [],
       "option_re_enabled": true,
-      "category": "F:pending_calibration",
-      "status": "pending-calibration",
-      "ios_override": "",
+      "category": "B:geometry",
+      "status": "adapted",
+      "ios_override": "ios/resources/pipeline/fragment.json",
       "evidence": "",
-      "reason": "含 Android 固定几何字段 ['roi']，尚缺真实 iOS 截图校准"
+      "reason": "已在 iOS Pipeline 覆盖配置中完成适配"
     },
     {
       "name": "碎片挑战_检索豌豆射手_ref",
@@ -26294,11 +26572,11 @@
       ],
       "offset_fields": [],
       "option_re_enabled": true,
-      "category": "F:pending_calibration",
-      "status": "pending-calibration",
-      "ios_override": "",
+      "category": "B:geometry",
+      "status": "adapted",
+      "ios_override": "ios/resources/pipeline/fragment.json",
       "evidence": "",
-      "reason": "含 Android 固定几何字段 ['roi']，尚缺真实 iOS 截图校准"
+      "reason": "已在 iOS Pipeline 覆盖配置中完成适配"
     },
     {
       "name": "碎片挑战_检索辣椒投手_ref",
@@ -26336,11 +26614,11 @@
       ],
       "offset_fields": [],
       "option_re_enabled": true,
-      "category": "F:pending_calibration",
-      "status": "pending-calibration",
-      "ios_override": "",
+      "category": "B:geometry",
+      "status": "adapted",
+      "ios_override": "ios/resources/pipeline/fragment.json",
       "evidence": "",
-      "reason": "含 Android 固定几何字段 ['roi']，尚缺真实 iOS 截图校准"
+      "reason": "已在 iOS Pipeline 覆盖配置中完成适配"
     },
     {
       "name": "碎片挑战_检索钢地刺_ref",
@@ -26378,11 +26656,11 @@
       ],
       "offset_fields": [],
       "option_re_enabled": true,
-      "category": "F:pending_calibration",
-      "status": "pending-calibration",
-      "ios_override": "",
+      "category": "B:geometry",
+      "status": "adapted",
+      "ios_override": "ios/resources/pipeline/fragment.json",
       "evidence": "",
-      "reason": "含 Android 固定几何字段 ['roi']，尚缺真实 iOS 截图校准"
+      "reason": "已在 iOS Pipeline 覆盖配置中完成适配"
     },
     {
       "name": "碎片挑战_检索闪电芦苇_ref",
@@ -26420,11 +26698,11 @@
       ],
       "offset_fields": [],
       "option_re_enabled": false,
-      "category": "F:pending_calibration",
-      "status": "pending-calibration",
-      "ios_override": "",
+      "category": "B:geometry",
+      "status": "adapted",
+      "ios_override": "ios/resources/pipeline/fragment.json",
       "evidence": "",
-      "reason": "含 Android 固定几何字段 ['roi']，尚缺真实 iOS 截图校准"
+      "reason": "已在 iOS Pipeline 覆盖配置中完成适配"
     },
     {
       "name": "碎片挑战_检索飞碟瓜_ref",
@@ -26462,11 +26740,11 @@
       ],
       "offset_fields": [],
       "option_re_enabled": true,
-      "category": "F:pending_calibration",
-      "status": "pending-calibration",
-      "ios_override": "",
+      "category": "B:geometry",
+      "status": "adapted",
+      "ios_override": "ios/resources/pipeline/fragment.json",
       "evidence": "",
-      "reason": "含 Android 固定几何字段 ['roi']，尚缺真实 iOS 截图校准"
+      "reason": "已在 iOS Pipeline 覆盖配置中完成适配"
     },
     {
       "name": "碎片挑战_检索香水蘑菇_ref",
@@ -26504,11 +26782,11 @@
       ],
       "offset_fields": [],
       "option_re_enabled": true,
-      "category": "F:pending_calibration",
-      "status": "pending-calibration",
-      "ios_override": "",
+      "category": "B:geometry",
+      "status": "adapted",
+      "ios_override": "ios/resources/pipeline/fragment.json",
       "evidence": "",
-      "reason": "含 Android 固定几何字段 ['roi']，尚缺真实 iOS 截图校准"
+      "reason": "已在 iOS Pipeline 覆盖配置中完成适配"
     },
     {
       "name": "碎片挑战_检索高坚果_ref",
@@ -26546,11 +26824,11 @@
       ],
       "offset_fields": [],
       "option_re_enabled": true,
-      "category": "F:pending_calibration",
-      "status": "pending-calibration",
-      "ios_override": "",
+      "category": "B:geometry",
+      "status": "adapted",
+      "ios_override": "ios/resources/pipeline/fragment.json",
       "evidence": "",
-      "reason": "含 Android 固定几何字段 ['roi']，尚缺真实 iOS 截图校准"
+      "reason": "已在 iOS Pipeline 覆盖配置中完成适配"
     },
     {
       "name": "碎片挑战_检索魔音甜菜_ref",
@@ -26588,11 +26866,11 @@
       ],
       "offset_fields": [],
       "option_re_enabled": true,
-      "category": "F:pending_calibration",
-      "status": "pending-calibration",
-      "ios_override": "",
+      "category": "B:geometry",
+      "status": "adapted",
+      "ios_override": "ios/resources/pipeline/fragment.json",
       "evidence": "",
-      "reason": "含 Android 固定几何字段 ['roi']，尚缺真实 iOS 截图校准"
+      "reason": "已在 iOS Pipeline 覆盖配置中完成适配"
     },
     {
       "name": "碎片挑战_检索鳄梨_ref",
@@ -26630,11 +26908,11 @@
       ],
       "offset_fields": [],
       "option_re_enabled": true,
-      "category": "F:pending_calibration",
-      "status": "pending-calibration",
-      "ios_override": "",
+      "category": "B:geometry",
+      "status": "adapted",
+      "ios_override": "ios/resources/pipeline/fragment.json",
       "evidence": "",
-      "reason": "含 Android 固定几何字段 ['roi']，尚缺真实 iOS 截图校准"
+      "reason": "已在 iOS Pipeline 覆盖配置中完成适配"
     },
     {
       "name": "碎片挑战_检索龙舌兰_ref",
@@ -26672,11 +26950,11 @@
       ],
       "offset_fields": [],
       "option_re_enabled": false,
-      "category": "F:pending_calibration",
-      "status": "pending-calibration",
-      "ios_override": "",
+      "category": "B:geometry",
+      "status": "adapted",
+      "ios_override": "ios/resources/pipeline/fragment.json",
       "evidence": "",
-      "reason": "含 Android 固定几何字段 ['roi']，尚缺真实 iOS 截图校准"
+      "reason": "已在 iOS Pipeline 覆盖配置中完成适配"
     },
     {
       "name": "碎片挑战_清一下金币",
@@ -26695,11 +26973,11 @@
       ],
       "offset_fields": [],
       "option_re_enabled": false,
-      "category": "F:pending_calibration",
-      "status": "pending-calibration",
-      "ios_override": "",
+      "category": "B:geometry",
+      "status": "adapted",
+      "ios_override": "ios/resources/pipeline/fragment.json",
       "evidence": "",
-      "reason": "含 Android 固定几何字段 ['roi', 'target']，尚缺真实 iOS 截图校准"
+      "reason": "已在 iOS Pipeline 覆盖配置中完成适配"
     },
     {
       "name": "碎片挑战_点击叉叉_ref",
@@ -26737,11 +27015,11 @@
       ],
       "offset_fields": [],
       "option_re_enabled": false,
-      "category": "F:pending_calibration",
-      "status": "pending-calibration",
-      "ios_override": "",
+      "category": "B:geometry",
+      "status": "adapted",
+      "ios_override": "ios/resources/pipeline/fragment.json",
       "evidence": "",
-      "reason": "含 Android 固定几何字段 ['roi']，尚缺真实 iOS 截图校准"
+      "reason": "已在 iOS Pipeline 覆盖配置中完成适配"
     },
     {
       "name": "碎片挑战_电大_开始战斗",
@@ -26759,11 +27037,11 @@
       ],
       "offset_fields": [],
       "option_re_enabled": false,
-      "category": "F:pending_calibration",
-      "status": "pending-calibration",
-      "ios_override": "",
+      "category": "B:geometry",
+      "status": "adapted",
+      "ios_override": "ios/resources/pipeline/fragment.json",
       "evidence": "",
-      "reason": "含 Android 固定几何字段 ['roi']，尚缺真实 iOS 截图校准"
+      "reason": "已在 iOS Pipeline 覆盖配置中完成适配"
     },
     {
       "name": "碎片挑战_确认",
@@ -27003,11 +27281,11 @@
       ],
       "offset_fields": [],
       "option_re_enabled": false,
-      "category": "F:pending_calibration",
-      "status": "pending-calibration",
-      "ios_override": "",
+      "category": "B:geometry",
+      "status": "adapted",
+      "ios_override": "ios/resources/pipeline/fragment.json",
       "evidence": "",
-      "reason": "含 Android 固定几何字段 ['roi', 'begin', 'end']，尚缺真实 iOS 截图校准"
+      "reason": "已在 iOS Pipeline 覆盖配置中完成适配"
     },
     {
       "name": "碎片挑战_翻页_ref",
@@ -27317,11 +27595,11 @@
       ],
       "offset_fields": [],
       "option_re_enabled": false,
-      "category": "F:pending_calibration",
-      "status": "pending-calibration",
-      "ios_override": "",
+      "category": "B:geometry",
+      "status": "adapted",
+      "ios_override": "ios/resources/pipeline/fragment.json",
       "evidence": "",
-      "reason": "含 Android 固定几何字段 ['roi']，尚缺真实 iOS 截图校准"
+      "reason": "已在 iOS Pipeline 覆盖配置中完成适配"
     },
     {
       "name": "碎片挑战_邪恶入侵_选择多余植物进行占位",
@@ -27350,11 +27628,11 @@
       "geom_fields": [],
       "offset_fields": [],
       "option_re_enabled": false,
-      "category": "A:reused",
-      "status": "reused",
-      "ios_override": "",
+      "category": "B:geometry",
+      "status": "adapted",
+      "ios_override": "ios/resources/pipeline/fragment.json",
       "evidence": "",
-      "reason": "无固定坐标或平台差异，直接复用原版节点"
+      "reason": "已在 iOS Pipeline 覆盖配置中完成适配"
     },
     {
       "name": "碎片挑战_邪恶入侵局内",
@@ -27372,11 +27650,11 @@
       ],
       "offset_fields": [],
       "option_re_enabled": false,
-      "category": "F:pending_calibration",
-      "status": "pending-calibration",
-      "ios_override": "",
+      "category": "B:geometry",
+      "status": "adapted",
+      "ios_override": "ios/resources/pipeline/fragment.json",
       "evidence": "",
-      "reason": "含 Android 固定几何字段 ['roi']，尚缺真实 iOS 截图校准"
+      "reason": "已在 iOS Pipeline 覆盖配置中完成适配"
     },
     {
       "name": "碎片挑战_配置植物_寻找仙人掌",
@@ -27396,11 +27674,11 @@
         "target_offset"
       ],
       "option_re_enabled": false,
-      "category": "F:pending_calibration",
-      "status": "pending-calibration",
-      "ios_override": "",
+      "category": "B:geometry",
+      "status": "adapted",
+      "ios_override": "ios/resources/pipeline/fragment.json",
       "evidence": "",
-      "reason": "含 Android 固定几何字段 ['roi']，尚缺真实 iOS 截图校准"
+      "reason": "已在 iOS Pipeline 覆盖配置中完成适配"
     },
     {
       "name": "碎片挑战_配置植物_寻找大哥",
@@ -27420,11 +27698,11 @@
         "target_offset"
       ],
       "option_re_enabled": false,
-      "category": "F:pending_calibration",
-      "status": "pending-calibration",
-      "ios_override": "",
+      "category": "B:geometry",
+      "status": "adapted",
+      "ios_override": "ios/resources/pipeline/fragment.json",
       "evidence": "",
-      "reason": "含 Android 固定几何字段 ['roi']，尚缺真实 iOS 截图校准"
+      "reason": "已在 iOS Pipeline 覆盖配置中完成适配"
     },
     {
       "name": "碎片挑战_配置植物_寻找机枪射手",
@@ -27444,11 +27722,11 @@
         "target_offset"
       ],
       "option_re_enabled": false,
-      "category": "F:pending_calibration",
-      "status": "pending-calibration",
-      "ios_override": "",
+      "category": "B:geometry",
+      "status": "adapted",
+      "ios_override": "ios/resources/pipeline/fragment.json",
       "evidence": "",
-      "reason": "含 Android 固定几何字段 ['roi']，尚缺真实 iOS 截图校准"
+      "reason": "已在 iOS Pipeline 覆盖配置中完成适配"
     },
     {
       "name": "碎片挑战_配置植物_寻找猕猴桃",
@@ -27468,11 +27746,11 @@
         "target_offset"
       ],
       "option_re_enabled": false,
-      "category": "F:pending_calibration",
-      "status": "pending-calibration",
-      "ios_override": "",
+      "category": "B:geometry",
+      "status": "adapted",
+      "ios_override": "ios/resources/pipeline/fragment.json",
       "evidence": "",
-      "reason": "含 Android 固定几何字段 ['roi']，尚缺真实 iOS 截图校准"
+      "reason": "已在 iOS Pipeline 覆盖配置中完成适配"
     },
     {
       "name": "碎片挑战_配置植物_寻找电豌",
@@ -27492,11 +27770,11 @@
         "target_offset"
       ],
       "option_re_enabled": false,
-      "category": "F:pending_calibration",
-      "status": "pending-calibration",
-      "ios_override": "",
+      "category": "B:geometry",
+      "status": "adapted",
+      "ios_override": "ios/resources/pipeline/fragment.json",
       "evidence": "",
-      "reason": "含 Android 固定几何字段 ['roi']，尚缺真实 iOS 截图校准"
+      "reason": "已在 iOS Pipeline 覆盖配置中完成适配"
     },
     {
       "name": "碎片挑战_配置植物_寻找邪恶入侵大哥",
@@ -27516,11 +27794,11 @@
         "target_offset"
       ],
       "option_re_enabled": false,
-      "category": "F:pending_calibration",
-      "status": "pending-calibration",
-      "ios_override": "",
+      "category": "B:geometry",
+      "status": "adapted",
+      "ios_override": "ios/resources/pipeline/fragment.json",
       "evidence": "",
-      "reason": "含 Android 固定几何字段 ['roi']，尚缺真实 iOS 截图校准"
+      "reason": "已在 iOS Pipeline 覆盖配置中完成适配"
     },
     {
       "name": "碎片挑战_配置植物_寻找邪恶入侵电豌",
@@ -27540,11 +27818,11 @@
         "target_offset"
       ],
       "option_re_enabled": false,
-      "category": "F:pending_calibration",
-      "status": "pending-calibration",
-      "ios_override": "",
+      "category": "B:geometry",
+      "status": "adapted",
+      "ios_override": "ios/resources/pipeline/fragment.json",
       "evidence": "",
-      "reason": "含 Android 固定几何字段 ['roi']，尚缺真实 iOS 截图校准"
+      "reason": "已在 iOS Pipeline 覆盖配置中完成适配"
     },
     {
       "name": "碎片挑战_配置植物_邪恶入侵_寻找机枪",
@@ -27564,11 +27842,11 @@
         "target_offset"
       ],
       "option_re_enabled": false,
-      "category": "F:pending_calibration",
-      "status": "pending-calibration",
-      "ios_override": "",
+      "category": "B:geometry",
+      "status": "adapted",
+      "ios_override": "ios/resources/pipeline/fragment.json",
       "evidence": "",
-      "reason": "含 Android 固定几何字段 ['roi']，尚缺真实 iOS 截图校准"
+      "reason": "已在 iOS Pipeline 覆盖配置中完成适配"
     },
     {
       "name": "碎片挑战_重置所有偏移",
@@ -29634,11 +29912,11 @@
       ],
       "offset_fields": [],
       "option_re_enabled": false,
-      "category": "F:pending_calibration",
-      "status": "pending-calibration",
-      "ios_override": "",
+      "category": "B:geometry",
+      "status": "adapted",
+      "ios_override": "ios/resources/pipeline/video_card.json",
       "evidence": "",
-      "reason": "含 Android 固定几何字段 ['roi', 'target']，尚缺真实 iOS 截图校准"
+      "reason": "已在 iOS Pipeline 覆盖配置中完成适配"
     },
     {
       "name": "红水晶_观看广告",
@@ -29656,11 +29934,11 @@
       ],
       "offset_fields": [],
       "option_re_enabled": false,
-      "category": "F:pending_calibration",
-      "status": "pending-calibration",
-      "ios_override": "",
+      "category": "B:geometry",
+      "status": "adapted",
+      "ios_override": "ios/resources/pipeline/video_card.json",
       "evidence": "",
-      "reason": "含 Android 固定几何字段 ['all_of.geom']，尚缺真实 iOS 截图校准"
+      "reason": "已在 iOS Pipeline 覆盖配置中完成适配"
     },
     {
       "name": "红水晶_计数",
@@ -30242,11 +30520,11 @@
       ],
       "offset_fields": [],
       "option_re_enabled": false,
-      "category": "F:pending_calibration",
-      "status": "pending-calibration",
-      "ios_override": "",
+      "category": "B:geometry",
+      "status": "adapted",
+      "ios_override": "ios/resources/pipeline/video_card.json",
       "evidence": "",
-      "reason": "含 Android 固定几何字段 ['roi']，尚缺真实 iOS 截图校准"
+      "reason": "已在 iOS Pipeline 覆盖配置中完成适配"
     },
     {
       "name": "装扮转基因_第一次_点击页签",
@@ -30264,11 +30542,11 @@
       ],
       "offset_fields": [],
       "option_re_enabled": false,
-      "category": "F:pending_calibration",
-      "status": "pending-calibration",
-      "ios_override": "",
+      "category": "B:geometry",
+      "status": "adapted",
+      "ios_override": "ios/resources/pipeline/video_card.json",
       "evidence": "",
-      "reason": "含 Android 固定几何字段 ['roi']，尚缺真实 iOS 截图校准"
+      "reason": "已在 iOS Pipeline 覆盖配置中完成适配"
     },
     {
       "name": "装扮转基因_第一次_观看广告",
@@ -30286,11 +30564,11 @@
       ],
       "offset_fields": [],
       "option_re_enabled": false,
-      "category": "F:pending_calibration",
-      "status": "pending-calibration",
-      "ios_override": "",
+      "category": "B:geometry",
+      "status": "adapted",
+      "ios_override": "ios/resources/pipeline/video_card.json",
       "evidence": "",
-      "reason": "含 Android 固定几何字段 ['roi']，尚缺真实 iOS 截图校准"
+      "reason": "已在 iOS Pipeline 覆盖配置中完成适配"
     },
     {
       "name": "装扮转基因_计数",
@@ -30593,11 +30871,11 @@
       "geom_fields": [],
       "offset_fields": [],
       "option_re_enabled": false,
-      "category": "A:reused",
-      "status": "reused",
-      "ios_override": "",
+      "category": "C:ios_resource",
+      "status": "adapted",
+      "ios_override": "ios/resources/pipeline/home.json",
       "evidence": "",
-      "reason": "无固定坐标或平台差异，直接复用原版节点"
+      "reason": "已在 iOS Pipeline 覆盖配置中完成适配"
     },
     {
       "name": "返回主界面_返回按钮",
@@ -31364,11 +31642,11 @@
       ],
       "offset_fields": [],
       "option_re_enabled": false,
-      "category": "F:pending_calibration",
-      "status": "pending-calibration",
-      "ios_override": "",
+      "category": "B:geometry",
+      "status": "adapted",
+      "ios_override": "ios/resources/pipeline/fragment.json",
       "evidence": "",
-      "reason": "含 Android 固定几何字段 ['target']，尚缺真实 iOS 截图校准"
+      "reason": "已在 iOS Pipeline 覆盖配置中完成适配"
     },
     {
       "name": "邪恶入侵_传奇模式_ref",
@@ -31500,11 +31778,11 @@
       "geom_fields": [],
       "offset_fields": [],
       "option_re_enabled": false,
-      "category": "A:reused",
-      "status": "reused",
-      "ios_override": "",
+      "category": "B:geometry",
+      "status": "adapted",
+      "ios_override": "ios/resources/pipeline/fragment.json",
       "evidence": "",
-      "reason": "无固定坐标或平台差异，直接复用原版节点"
+      "reason": "已在 iOS Pipeline 覆盖配置中完成适配"
     },
     {
       "name": "邪恶入侵_尚未开放_ref",
@@ -31600,11 +31878,11 @@
       ],
       "offset_fields": [],
       "option_re_enabled": false,
-      "category": "F:pending_calibration",
-      "status": "pending-calibration",
-      "ios_override": "",
+      "category": "B:geometry",
+      "status": "adapted",
+      "ios_override": "ios/resources/pipeline/fragment.json",
       "evidence": "",
-      "reason": "含 Android 固定几何字段 ['roi']，尚缺真实 iOS 截图校准"
+      "reason": "已在 iOS Pipeline 覆盖配置中完成适配"
     },
     {
       "name": "邪恶入侵_点击继续游戏",
@@ -31622,11 +31900,11 @@
       ],
       "offset_fields": [],
       "option_re_enabled": false,
-      "category": "F:pending_calibration",
-      "status": "pending-calibration",
-      "ios_override": "",
+      "category": "B:geometry",
+      "status": "adapted",
+      "ios_override": "ios/resources/pipeline/fragment.json",
       "evidence": "",
-      "reason": "含 Android 固定几何字段 ['roi']，尚缺真实 iOS 截图校准"
+      "reason": "已在 iOS Pipeline 覆盖配置中完成适配"
     },
     {
       "name": "邪恶入侵_电大_开始战斗",
@@ -31642,11 +31920,11 @@
       ],
       "offset_fields": [],
       "option_re_enabled": false,
-      "category": "F:pending_calibration",
-      "status": "pending-calibration",
-      "ios_override": "",
+      "category": "B:geometry",
+      "status": "adapted",
+      "ios_override": "ios/resources/pipeline/fragment.json",
       "evidence": "",
-      "reason": "含 Android 固定几何字段 ['roi']，尚缺真实 iOS 截图校准"
+      "reason": "已在 iOS Pipeline 覆盖配置中完成适配"
     },
     {
       "name": "邪恶入侵_界面识别_ref",
@@ -31685,11 +31963,11 @@
       ],
       "offset_fields": [],
       "option_re_enabled": false,
-      "category": "F:pending_calibration",
-      "status": "pending-calibration",
-      "ios_override": "",
+      "category": "B:geometry",
+      "status": "adapted",
+      "ios_override": "ios/resources/pipeline/fragment.json",
       "evidence": "",
-      "reason": "含 Android 固定几何字段 ['begin', 'end']，尚缺真实 iOS 截图校准"
+      "reason": "已在 iOS Pipeline 覆盖配置中完成适配"
     },
     {
       "name": "邪恶入侵_种植大哥_1_4",
@@ -31708,11 +31986,11 @@
       ],
       "offset_fields": [],
       "option_re_enabled": false,
-      "category": "F:pending_calibration",
-      "status": "pending-calibration",
-      "ios_override": "",
+      "category": "B:geometry",
+      "status": "adapted",
+      "ios_override": "ios/resources/pipeline/fragment.json",
       "evidence": "",
-      "reason": "含 Android 固定几何字段 ['begin', 'end']，尚缺真实 iOS 截图校准"
+      "reason": "已在 iOS Pipeline 覆盖配置中完成适配"
     },
     {
       "name": "邪恶入侵_种植大哥_2_3",
@@ -31731,11 +32009,11 @@
       ],
       "offset_fields": [],
       "option_re_enabled": false,
-      "category": "F:pending_calibration",
-      "status": "pending-calibration",
-      "ios_override": "",
+      "category": "B:geometry",
+      "status": "adapted",
+      "ios_override": "ios/resources/pipeline/fragment.json",
       "evidence": "",
-      "reason": "含 Android 固定几何字段 ['begin', 'end']，尚缺真实 iOS 截图校准"
+      "reason": "已在 iOS Pipeline 覆盖配置中完成适配"
     },
     {
       "name": "邪恶入侵_种植大哥_2_4",
@@ -31754,11 +32032,11 @@
       ],
       "offset_fields": [],
       "option_re_enabled": false,
-      "category": "F:pending_calibration",
-      "status": "pending-calibration",
-      "ios_override": "",
+      "category": "B:geometry",
+      "status": "adapted",
+      "ios_override": "ios/resources/pipeline/fragment.json",
       "evidence": "",
-      "reason": "含 Android 固定几何字段 ['begin', 'end']，尚缺真实 iOS 截图校准"
+      "reason": "已在 iOS Pipeline 覆盖配置中完成适配"
     },
     {
       "name": "邪恶入侵_种植机枪_5_3",
@@ -31777,11 +32055,11 @@
       ],
       "offset_fields": [],
       "option_re_enabled": false,
-      "category": "F:pending_calibration",
-      "status": "pending-calibration",
-      "ios_override": "",
+      "category": "B:geometry",
+      "status": "adapted",
+      "ios_override": "ios/resources/pipeline/fragment.json",
       "evidence": "",
-      "reason": "含 Android 固定几何字段 ['begin', 'end']，尚缺真实 iOS 截图校准"
+      "reason": "已在 iOS Pipeline 覆盖配置中完成适配"
     },
     {
       "name": "邪恶入侵_种植机枪_5_4",
@@ -31800,11 +32078,11 @@
       ],
       "offset_fields": [],
       "option_re_enabled": false,
-      "category": "F:pending_calibration",
-      "status": "pending-calibration",
-      "ios_override": "",
+      "category": "B:geometry",
+      "status": "adapted",
+      "ios_override": "ios/resources/pipeline/fragment.json",
       "evidence": "",
-      "reason": "含 Android 固定几何字段 ['begin', 'end']，尚缺真实 iOS 截图校准"
+      "reason": "已在 iOS Pipeline 覆盖配置中完成适配"
     },
     {
       "name": "邪恶入侵_种植机枪_6_3",
@@ -31823,11 +32101,11 @@
       ],
       "offset_fields": [],
       "option_re_enabled": false,
-      "category": "F:pending_calibration",
-      "status": "pending-calibration",
-      "ios_override": "",
+      "category": "B:geometry",
+      "status": "adapted",
+      "ios_override": "ios/resources/pipeline/fragment.json",
       "evidence": "",
-      "reason": "含 Android 固定几何字段 ['begin', 'end']，尚缺真实 iOS 截图校准"
+      "reason": "已在 iOS Pipeline 覆盖配置中完成适配"
     },
     {
       "name": "邪恶入侵_种植机枪_6_4",
@@ -31846,11 +32124,11 @@
       ],
       "offset_fields": [],
       "option_re_enabled": false,
-      "category": "F:pending_calibration",
-      "status": "pending-calibration",
-      "ios_override": "",
+      "category": "B:geometry",
+      "status": "adapted",
+      "ios_override": "ios/resources/pipeline/fragment.json",
       "evidence": "",
-      "reason": "含 Android 固定几何字段 ['begin', 'end']，尚缺真实 iOS 截图校准"
+      "reason": "已在 iOS Pipeline 覆盖配置中完成适配"
     },
     {
       "name": "邪恶入侵_种植机枪_7_3",
@@ -31869,11 +32147,11 @@
       ],
       "offset_fields": [],
       "option_re_enabled": false,
-      "category": "F:pending_calibration",
-      "status": "pending-calibration",
-      "ios_override": "",
+      "category": "B:geometry",
+      "status": "adapted",
+      "ios_override": "ios/resources/pipeline/fragment.json",
       "evidence": "",
-      "reason": "含 Android 固定几何字段 ['begin', 'end']，尚缺真实 iOS 截图校准"
+      "reason": "已在 iOS Pipeline 覆盖配置中完成适配"
     },
     {
       "name": "邪恶入侵_种植机枪_7_4",
@@ -31892,11 +32170,11 @@
       ],
       "offset_fields": [],
       "option_re_enabled": false,
-      "category": "F:pending_calibration",
-      "status": "pending-calibration",
-      "ios_override": "",
+      "category": "B:geometry",
+      "status": "adapted",
+      "ios_override": "ios/resources/pipeline/fragment.json",
       "evidence": "",
-      "reason": "含 Android 固定几何字段 ['begin', 'end']，尚缺真实 iOS 截图校准"
+      "reason": "已在 iOS Pipeline 覆盖配置中完成适配"
     },
     {
       "name": "邪恶入侵_种植电碗_1_3",
@@ -31915,11 +32193,11 @@
       ],
       "offset_fields": [],
       "option_re_enabled": false,
-      "category": "F:pending_calibration",
-      "status": "pending-calibration",
-      "ios_override": "",
+      "category": "B:geometry",
+      "status": "adapted",
+      "ios_override": "ios/resources/pipeline/fragment.json",
       "evidence": "",
-      "reason": "含 Android 固定几何字段 ['begin', 'end']，尚缺真实 iOS 截图校准"
+      "reason": "已在 iOS Pipeline 覆盖配置中完成适配"
     },
     {
       "name": "邪恶入侵_种植电碗_1_4",
@@ -31938,11 +32216,11 @@
       ],
       "offset_fields": [],
       "option_re_enabled": false,
-      "category": "F:pending_calibration",
-      "status": "pending-calibration",
-      "ios_override": "",
+      "category": "B:geometry",
+      "status": "adapted",
+      "ios_override": "ios/resources/pipeline/fragment.json",
       "evidence": "",
-      "reason": "含 Android 固定几何字段 ['begin', 'end']，尚缺真实 iOS 截图校准"
+      "reason": "已在 iOS Pipeline 覆盖配置中完成适配"
     },
     {
       "name": "邪恶入侵_种植电碗_2_3",
@@ -31961,11 +32239,11 @@
       ],
       "offset_fields": [],
       "option_re_enabled": false,
-      "category": "F:pending_calibration",
-      "status": "pending-calibration",
-      "ios_override": "",
+      "category": "B:geometry",
+      "status": "adapted",
+      "ios_override": "ios/resources/pipeline/fragment.json",
       "evidence": "",
-      "reason": "含 Android 固定几何字段 ['begin', 'end']，尚缺真实 iOS 截图校准"
+      "reason": "已在 iOS Pipeline 覆盖配置中完成适配"
     },
     {
       "name": "邪恶入侵_种植电碗_2_4",
@@ -31984,11 +32262,11 @@
       ],
       "offset_fields": [],
       "option_re_enabled": false,
-      "category": "F:pending_calibration",
-      "status": "pending-calibration",
-      "ios_override": "",
+      "category": "B:geometry",
+      "status": "adapted",
+      "ios_override": "ios/resources/pipeline/fragment.json",
       "evidence": "",
-      "reason": "含 Android 固定几何字段 ['begin', 'end']，尚缺真实 iOS 截图校准"
+      "reason": "已在 iOS Pipeline 覆盖配置中完成适配"
     },
     {
       "name": "邪恶入侵_识别次数0_ref",
@@ -32088,11 +32366,11 @@
       ],
       "offset_fields": [],
       "option_re_enabled": false,
-      "category": "F:pending_calibration",
-      "status": "pending-calibration",
-      "ios_override": "",
+      "category": "B:geometry",
+      "status": "adapted",
+      "ios_override": "ios/resources/pipeline/fragment.json",
       "evidence": "",
-      "reason": "含 Android 固定几何字段 ['roi']，尚缺真实 iOS 截图校准"
+      "reason": "已在 iOS Pipeline 覆盖配置中完成适配"
     },
     {
       "name": "邪恶入侵_配置猕猴桃",
@@ -32110,11 +32388,11 @@
       ],
       "offset_fields": [],
       "option_re_enabled": false,
-      "category": "F:pending_calibration",
-      "status": "pending-calibration",
-      "ios_override": "",
+      "category": "B:geometry",
+      "status": "adapted",
+      "ios_override": "ios/resources/pipeline/fragment.json",
       "evidence": "",
-      "reason": "含 Android 固定几何字段 ['roi']，尚缺真实 iOS 截图校准"
+      "reason": "已在 iOS Pipeline 覆盖配置中完成适配"
     },
     {
       "name": "邪恶入侵_配置电大",
@@ -32132,11 +32410,11 @@
       ],
       "offset_fields": [],
       "option_re_enabled": false,
-      "category": "F:pending_calibration",
-      "status": "pending-calibration",
-      "ios_override": "",
+      "category": "B:geometry",
+      "status": "adapted",
+      "ios_override": "ios/resources/pipeline/fragment.json",
       "evidence": "",
-      "reason": "含 Android 固定几何字段 ['roi']，尚缺真实 iOS 截图校准"
+      "reason": "已在 iOS Pipeline 覆盖配置中完成适配"
     },
     {
       "name": "邪恶入侵_难度选择",
@@ -32156,9 +32434,9 @@
       "option_re_enabled": false,
       "category": "F:pending_calibration",
       "status": "pending-calibration",
-      "ios_override": "",
+      "ios_override": "ios/resources/pipeline/fragment.json",
       "evidence": "",
-      "reason": "含 Android 固定几何字段 ['roi']，尚缺真实 iOS 截图校准"
+      "reason": "部分字段未完成适配，仍沿用 Android 坐标: ['roi']"
     },
     {
       "name": "邪恶入侵_难度选择_ref",
@@ -32295,7 +32573,7 @@
       "option_re_enabled": false,
       "category": "B:geometry",
       "status": "adapted",
-      "ios_override": "ios/resources/pipeline/daily.json",
+      "ios_override": "ios/resources/pipeline/video_card.json",
       "evidence": "",
       "reason": "已在 iOS Pipeline 覆盖配置中完成适配"
     },

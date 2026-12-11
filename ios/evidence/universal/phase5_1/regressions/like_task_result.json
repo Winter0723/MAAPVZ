@@ -1,0 +1,12 @@
+{
+  "task": "好友点赞",
+  "entry": "好友点赞_前置检查",
+  "framework_status": "OK",
+  "business_status": "PASS",
+  "completion_rule": "pass_any",
+  "evidence": [
+    "好友点赞_点击一键点赞"
+  ],
+  "reason": "",
+  "returned_home": true
+}

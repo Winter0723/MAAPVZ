@@ -32,6 +32,7 @@ from interface import Catalog, merge_nodes
 from ios.geometry import CoordinateProvider, LayoutProvider, Size, detect_content_rect, validate_landscape
 from ios.scenes import SceneResolver
 from resource_adapter import ResourceAdapter
+from task_outcomes import TaskOutcome, evaluate_task_outcome
 from tasks import run_task
 
 BASE = ROOT / "assets" / "resource"
@@ -60,6 +61,17 @@ class Session:
         self._last_written_revision = -1
         self.unadapted_nodes: dict[str, list[str]] = {}
         self.allow_unadapted: bool = False
+        self.last_sink = None
+
+    def on_transition(self, reason: str, frame_size: Size | None = None) -> None:
+        self.layout_provider.invalidate()
+        self.scene_resolver.reset_hold()
+        self._last_written_revision = -1
+        CoordinateProvider.write_unsafe_runtime_config(
+            self.runtime_coords_path,
+            f"transition:{reason}",
+            frame_size or Size(1558, 720),
+        )
 
     def wait(self, job, seconds=12):
         limit = min(self.deadline, time.monotonic() + seconds)
@@ -444,6 +456,7 @@ def main():
                 allow_portrait_screencap=cold_start_mode,
                 allow_black_frames=cold_start_mode,
                 on_frame=lambda f: session.sync_runtime_coords(f),
+                on_transition=session.on_transition,
             )
             if not session.controller.set_screenshot_use_raw_size(True):
                 raise RuntimeError("FrameSpace 帧配置失败")
@@ -462,12 +475,61 @@ def main():
             session.start_agent()
             logging.info("执行 %s，入口 %s", item.name, item.entry)
             session.capture("task-before")
-            run_task(session, item.entry, item.override)
+            executed = run_task(session, item.entry, item.override)
+            sink = session.last_sink
+            agent_txt = (
+                (session.folder / "agent.log").read_text(encoding="utf-8", errors="ignore")
+                if (session.folder / "agent.log").is_file()
+                else ""
+            )
+            outcome = evaluate_task_outcome(
+                item.name,
+                item.entry,
+                framework_ok=True,
+                executed_nodes=executed,
+                reco_hits=sink.reco_hits if sink else (),
+                agent_log=agent_txt,
+                unadapted_blocked_count=sink.unadapted_blocked_count if sink else 0,
+            )
+            (session.folder / "task_result.json").write_text(
+                json.dumps(outcome, ensure_ascii=False, indent=2),
+                encoding="utf-8",
+            )
+            logging.info("框架状态: %s", outcome["framework_status"])
+            logging.info("业务结果: %s", outcome["business_status"])
+            logging.info("完成条件与证据: %s -> %s", outcome["completion_rule"], outcome["evidence"])
+            if outcome["reason"]:
+                logging.info("失败/跳过原因: %s", outcome["reason"])
+            logging.info("主界面恢复状态: %s", outcome["returned_home"])
             session.stop_agent()
             session.controller.release()
+            if outcome["business_status"] in (TaskOutcome.FAILED, TaskOutcome.BLOCKED):
+                return 1
         return 0
     except (Exception, KeyboardInterrupt) as error:
         logging.error("%s: %s", type(error).__name__, error)
+        if args.cmd == "run":
+            sink = getattr(session, "last_sink", None)
+            outcome = evaluate_task_outcome(
+                item.name if "item" in locals() else str(args.task),
+                item.entry if "item" in locals() else "",
+                framework_ok=False,
+                executed_nodes=sink.names if sink else (),
+                reco_hits=sink.reco_hits if sink else (),
+                error_reason=f"{type(error).__name__}: {error}",
+                unadapted_blocked_count=sink.unadapted_blocked_count if sink else 0,
+            )
+            try:
+                (session.folder / "task_result.json").write_text(
+                    json.dumps(outcome, ensure_ascii=False, indent=2),
+                    encoding="utf-8",
+                )
+            except Exception:
+                pass
+            logging.info("框架状态: %s", outcome["framework_status"])
+            logging.info("业务结果: %s", outcome["business_status"])
+            logging.info("失败/跳过原因: %s", outcome["reason"])
+            logging.info("主界面恢复状态: %s", outcome["returned_home"])
         if session.tasker and session.tasker.running:
             session.tasker.post_stop()
         if session.last is not None:

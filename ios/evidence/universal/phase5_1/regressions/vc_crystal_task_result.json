@@ -1,0 +1,16 @@
+{
+  "task": "免广告卡",
+  "entry": "有免广告卡_前置检查",
+  "framework_status": "OK",
+  "business_status": "UNCONFIRMED",
+  "completion_rule": "no_business_evidence",
+  "evidence": [
+    "返回主界面_关闭按钮",
+    "定位_不在主界面",
+    "返回主界面_关闭按钮",
+    "免广告卡_option节点",
+    "定位_在主界面"
+  ],
+  "reason": "Tasker 退出 0 但缺少明确业务完成证据（不默认判定 PASS）",
+  "returned_home": true
+}

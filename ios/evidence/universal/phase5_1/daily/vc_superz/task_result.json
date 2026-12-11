@@ -1,0 +1,16 @@
+{
+  "task": "免广告卡",
+  "entry": "有免广告卡_前置检查",
+  "framework_status": "ERROR",
+  "business_status": "FAILED",
+  "completion_rule": "framework_error",
+  "evidence": [
+    "免广告卡_超z钥匙_点击超z",
+    "免广告卡_超z钥匙_点击钥匙的加号",
+    "免广告卡_超z钥匙_观看广告",
+    "免广告卡_超z钥匙_观看广告_服务器通讯中",
+    "免广告卡_超z钥匙_观看广告_确定"
+  ],
+  "reason": "RuntimeError: 任务未到达预期结束节点",
+  "returned_home": false
+}

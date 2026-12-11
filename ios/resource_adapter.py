@@ -149,6 +149,8 @@ class ResourceAdapter:
     def _translate_node(self, body: Dict[str, Any], ctx: TransformContext) -> Dict[str, Any]:
         out = deepcopy(body)
         strat = AnchorStrategy(str(out.pop("_ios_strategy", "relative")))
+        target_strat_raw = out.pop("_ios_target_strategy", None)
+        target_strat = AnchorStrategy(str(target_strat_raw)) if target_strat_raw else strat
         # Do NOT translate target_offset or roi_offset — they are relative offsets, not absolute boxes.
         if isinstance(out.get("roi"), list) and len(out["roi"]) == 4:
             x, y, w, h = out["roi"]
@@ -166,7 +168,7 @@ class ResourceAdapter:
                     Rect(float(t[0]), float(t[1]), float(t[2]), float(t[3]), CoordSpace.REFERENCE),
                     CoordSpace.FRAME,
                     ctx,
-                    strategy=strat,
+                    strategy=target_strat,
                 )
                 out["target"] = list(r.as_int_tuple())
             elif len(t) == 2:
@@ -174,7 +176,7 @@ class ResourceAdapter:
                     Point(float(t[0]), float(t[1]), CoordSpace.REFERENCE),
                     CoordSpace.FRAME,
                     ctx,
-                    strategy=strat,
+                    strategy=target_strat,
                 )
                 out["target"] = list(p.as_int_tuple())
         def _translate_geom(val: Any) -> Any:
@@ -294,7 +296,11 @@ class ResourceAdapter:
                 and any(
                     isinstance(ov.get(ck), list)
                     and ov[ck]
-                    and all(isinstance(ch, str) and ch in overrides for ch in ov[ck])
+                    and all(
+                        (isinstance(ch, str) and ch in overrides)
+                        or (isinstance(ch, dict) and ("roi" in ch or ch.get("recognition") == "DirectHit"))
+                        for ch in ov[ck]
+                    )
                     for ck in ("any_of", "all_of")
                 )
             )

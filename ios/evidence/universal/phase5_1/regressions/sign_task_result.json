@@ -1,0 +1,12 @@
+{
+  "task": "签到",
+  "entry": "签到_前置检查",
+  "framework_status": "OK",
+  "business_status": "PASS",
+  "completion_rule": "pass_any",
+  "evidence": [
+    "执行签到"
+  ],
+  "reason": "",
+  "returned_home": true
+}

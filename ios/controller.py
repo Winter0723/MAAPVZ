@@ -8,6 +8,8 @@ from functools import wraps
 from threading import RLock
 from typing import Any, Callable, Dict, List, Optional, Tuple
 
+import numpy as np
+
 from maa.controller import ControllerEventSink, CustomController
 from maa.define import MaaControllerFeatureEnum
 from maa.event_sink import NotificationType
@@ -33,6 +35,23 @@ class TimingRecord:
     device_ms: float
     gap_from_prev_ms: Optional[float]
     dry_run: bool
+
+
+def classify_frame(frame: Any) -> str:
+    """Classify a FrameSpace frame into empty/black/white_loading/portrait/normal."""
+    if frame is None or not getattr(frame, "size", 0):
+        return "empty"
+    fh, fw = frame.shape[:2]
+    if fw < fh:
+        return "portrait"
+    sample = frame[::4, ::4]
+    if int(sample.max()) < 16:
+        return "black"
+    if int(sample.min()) > 235 or (
+        float(np.mean(sample > 240)) > 0.85 and float(np.std(sample)) < 35.0
+    ):
+        return "white_loading"
+    return "normal"
 
 
 def input_callback(method):
@@ -69,14 +88,26 @@ class IOSPlatformController(CustomController, ControllerEventSink):
         dry_run: bool = False,
         allow_portrait_screencap: bool = False,
         allow_black_frames: bool = False,
+        black_frame_timeout: float = 15.0,
+        black_frame_min_consecutive: int = 5,
+        empty_frame_timeout: float = 6.0,
+        transition_retry_interval: float = 0.25,
         on_frame: Optional[Callable[[Any], Optional[LayoutSnapshot]]] = None,
+        on_transition: Optional[Callable[[str, Optional[Size]], None]] = None,
+        cancel_check: Optional[Callable[[], bool]] = None,
     ) -> None:
         self.native = native
         self.bundle_id = bundle_id
         self.dry_run = dry_run
         self.allow_portrait_screencap = allow_portrait_screencap
         self.allow_black_frames = allow_black_frames
+        self.black_frame_timeout = float(black_frame_timeout)
+        self.black_frame_min_consecutive = int(black_frame_min_consecutive)
+        self.empty_frame_timeout = float(empty_frame_timeout)
+        self.transition_retry_interval = float(transition_retry_interval)
         self.on_frame = on_frame
+        self.on_transition = on_transition
+        self.cancel_check = cancel_check
         self.lock = RLock()
         self.error: Optional[str] = None
         self.frame_size: Optional[Size] = None
@@ -88,6 +119,11 @@ class IOSPlatformController(CustomController, ControllerEventSink):
         self.timing_log: List[TimingRecord] = []
         self.dry_run_actions: List[Tuple[str, Tuple[Any, ...]]] = []
         self._last_end_ns: Optional[int] = None
+        self._in_transition: bool = False
+        self._consecutive_black: int = 0
+        self._consecutive_empty: int = 0
+        self._abnormal_start_ts: Optional[float] = None
+        self._last_frame_kind: str = "normal"
         super().__init__()
         self.input_sink = self.add_sink(self)
         if self.input_sink is None:
@@ -139,33 +175,108 @@ class IOSPlatformController(CustomController, ControllerEventSink):
         else:
             self.native_gesture = None
 
+    def _abort_if_disconnected_or_cancelled(self) -> None:
+        if not bool(getattr(self.native, "connected", True)):
+            self.error = "设备断连"
+            raise ConnectionError(self.error)
+        if self.cancel_check is not None and self.cancel_check():
+            self.error = "任务已取消或超时"
+            raise RuntimeError(self.error)
+
+    def _notify_transition(self, reason: str, size: Optional[Size]) -> None:
+        self._in_transition = True
+        self.current_snapshot = None
+        if self.on_transition is not None:
+            self.on_transition(reason, size or self.frame_size)
+
     def screencap(self):
         with self.lock:
             try:
-                job = self.native.post_screencap().wait()
-                frame = job.get() if job.succeeded else None
-                if frame is None or not getattr(frame, "size", 0):
-                    raise RuntimeError("iOS 截图失败")
-                if not self.allow_black_frames and frame[::4, ::4].max() < 16:
-                    raise RuntimeError("iOS 截图黑屏")
-                fh, fw = frame.shape[:2]
-                size = Size(int(fw), int(fh))
-                if fw < fh:
-                    if not self.allow_portrait_screencap:
+                while True:
+                    self._abort_if_disconnected_or_cancelled()
+                    job = self.native.post_screencap().wait()
+                    frame = job.get() if job.succeeded else None
+                    kind = classify_frame(frame)
+                    self._last_frame_kind = kind
+
+                    if kind == "empty":
+                        self._consecutive_empty += 1
+                        if self._abnormal_start_ts is None:
+                            self._abnormal_start_ts = time.monotonic()
+                        elapsed = time.monotonic() - self._abnormal_start_ts
+                        self._notify_transition("empty_frame", self.frame_size)
+                        if elapsed >= self.empty_frame_timeout:
+                            raise RuntimeError(
+                                f"iOS 截图持续为空 ({elapsed:.1f}s, 连续 {self._consecutive_empty} 帧)"
+                            )
+                        time.sleep(self.transition_retry_interval)
+                        continue
+
+                    fh, fw = frame.shape[:2]
+                    size = Size(int(fw), int(fh))
+
+                    if kind == "black" and not self.allow_black_frames:
+                        self._consecutive_black += 1
+                        self._consecutive_empty = 0
+                        if self._abnormal_start_ts is None:
+                            self._abnormal_start_ts = time.monotonic()
+                        elapsed = time.monotonic() - self._abnormal_start_ts
+                        self._notify_transition("black_frame", size)
+                        if (
+                            self._consecutive_black >= self.black_frame_min_consecutive
+                            and elapsed >= self.black_frame_timeout
+                        ):
+                            raise RuntimeError(
+                                f"iOS 持续黑屏超时 ({elapsed:.1f}s, 连续 {self._consecutive_black} 帧)"
+                            )
+                        logging.debug(
+                            "[ios] 检测到过渡黑屏帧 (%d 帧, %.2fs)，等待画面恢复...",
+                            self._consecutive_black,
+                            elapsed,
+                        )
+                        time.sleep(self.transition_retry_interval)
+                        continue
+
+                    if kind == "portrait":
+                        if self.allow_portrait_screencap:
+                            self._consecutive_black = 0
+                            self._consecutive_empty = 0
+                            self._abnormal_start_ts = None
+                            self._in_transition = False
+                            self.frame_size = size
+                            self.current_snapshot = None
+                            return frame
+                        if self._abnormal_start_ts is None:
+                            self._abnormal_start_ts = time.monotonic()
+                        elapsed = time.monotonic() - self._abnormal_start_ts
+                        self._notify_transition("portrait_frame", size)
+                        if elapsed < self.empty_frame_timeout:
+                            time.sleep(self.transition_retry_interval)
+                            continue
                         validate_landscape(size)
+
+                    validate_landscape(size)
                     self.frame_size = size
-                    self.current_snapshot = None
+                    self._consecutive_black = 0
+                    self._consecutive_empty = 0
+                    self._abnormal_start_ts = None
+
+                    if kind == "white_loading":
+                        self._notify_transition("white_loading", size)
+                        return frame
+
+                    # Normal (or allowed black during cold start) landscape frame
+                    self._in_transition = False
+                    if self.on_frame is not None:
+                        self.current_snapshot = self.on_frame(frame)
                     return frame
-                validate_landscape(size)
-                self.frame_size = size
-                if self.on_frame is not None:
-                    self.current_snapshot = self.on_frame(frame)
-                return frame
             except Exception as exc:
                 self.error = str(exc)
                 raise
 
     def _validate_xy(self, x: int, y: int, bounds_size: Optional[Size] = None) -> None:
+        if self._in_transition:
+            raise RuntimeError("画面处于黑屏/加载过渡状态，禁止触控")
         size = bounds_size or self.frame_size
         if size is None:
             raise CoordinateBoundsError("尚未获取帧尺寸，无法校验坐标")

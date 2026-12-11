@@ -1,0 +1,105 @@
+{
+  "entry": "旅行原木_前置检查",
+  "reason": "[SafetyGate] 阻断未适配 Android 固定坐标节点 导航_旅行原木_点击 (缺失字段: ['roi'])",
+  "active_node": "导航_点击日常",
+  "last_failed_reco": "定位_全局_服务器通讯中",
+  "last_next_list": [],
+  "candidate_rois_frame": {
+    "定位_全局_服务器通讯中": [
+      560,
+      230,
+      440,
+      130
+    ]
+  },
+  "recent_nodes": [
+    "旅行原木_前置检查",
+    "导航_旅行原木",
+    "导航_点击日常"
+  ],
+  "trace": [
+    {
+      "ts": 1796945557.369,
+      "event": "pipeline.start",
+      "name": "旅行原木_前置检查"
+    },
+    {
+      "ts": 1796945557.369,
+      "event": "reco.ok",
+      "name": "旅行原木_前置检查"
+    },
+    {
+      "ts": 1796945557.583,
+      "event": "action.start",
+      "name": "旅行原木_前置检查"
+    },
+    {
+      "ts": 1796945558.001,
+      "event": "pipeline.start",
+      "name": "旅行原木_前置检查"
+    },
+    {
+      "ts": 1796945558.7,
+      "event": "reco.fail",
+      "name": "定位_不在主界面"
+    },
+    {
+      "ts": 1796945559.908,
+      "event": "reco.fail",
+      "name": "定位_主界面_非主界面元素"
+    },
+    {
+      "ts": 1796945559.908,
+      "event": "reco.ok",
+      "name": "导航_旅行原木"
+    },
+    {
+      "ts": 1796945560.114,
+      "event": "action.start",
+      "name": "导航_旅行原木"
+    },
+    {
+      "ts": 1796945560.331,
+      "event": "pipeline.start",
+      "name": "导航_点击日常"
+    },
+    {
+      "ts": 1796945561.146,
+      "event": "reco.ok",
+      "name": "导航_点击日常"
+    },
+    {
+      "ts": 1796945561.352,
+      "event": "action.start",
+      "name": "导航_点击日常"
+    },
+    {
+      "ts": 1796945561.898,
+      "event": "pipeline.start",
+      "name": "导航_点击日常"
+    },
+    {
+      "ts": 1796945562.068,
+      "event": "reco.fail",
+      "name": "定位_全局_菊花"
+    },
+    {
+      "ts": 1796945562.175,
+      "event": "reco.fail",
+      "name": "定位_全局_服务器通讯中"
+    },
+    {
+      "ts": 1796945562.175,
+      "event": "reco.ok",
+      "name": "导航_旅行原木_点击"
+    },
+    {
+      "ts": 1796945562.379,
+      "event": "action.blocked_unadapted",
+      "name": "导航_旅行原木_点击",
+      "missing": [
+        "roi"
+      ]
+    }
+  ]
+}

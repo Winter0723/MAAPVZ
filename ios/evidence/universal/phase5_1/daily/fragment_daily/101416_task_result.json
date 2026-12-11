@@ -1,0 +1,13 @@
+{
+  "task": "碎片挑战(beta)",
+  "entry": "碎片挑战_前置检查",
+  "framework_status": "OK",
+  "business_status": "PASS",
+  "completion_rule": "pass_any",
+  "evidence": [
+    "碎片挑战_钱袋子",
+    "碎片挑战_完成对局__确定"
+  ],
+  "reason": "",
+  "returned_home": false
+}

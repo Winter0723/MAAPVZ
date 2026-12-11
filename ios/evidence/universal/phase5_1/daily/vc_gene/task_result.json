@@ -1,0 +1,12 @@
+{
+  "task": "免广告卡",
+  "entry": "有免广告卡_前置检查",
+  "framework_status": "OK",
+  "business_status": "PASS",
+  "completion_rule": "pass_any",
+  "evidence": [
+    "装扮转基因_第一次_朕收下了"
+  ],
+  "reason": "",
+  "returned_home": true
+}

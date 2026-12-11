@@ -1,0 +1,188 @@
+{
+  "entry": "创意庭院_前置检查",
+  "reason": "任务未到达预期结束节点",
+  "active_node": "导航_创意庭院",
+  "last_failed_reco": "创意庭院_确认自己在创意庭院",
+  "last_next_list": [],
+  "candidate_rois_frame": {
+    "创意庭院_确认自己在创意庭院": [
+      516,
+      37,
+      226,
+      69
+    ]
+  },
+  "recent_nodes": [
+    "创意庭院_前置检查",
+    "导航_创意庭院",
+    "导航_点击竞技",
+    "导航_创意庭院_点击"
+  ],
+  "trace": [
+    {
+      "ts": 1796945337.57,
+      "event": "next_list.fail",
+      "name": "导航_创意庭院",
+      "next": []
+    },
+    {
+      "ts": 1796945338.81,
+      "event": "reco.fail",
+      "name": "创意庭院_确认自己在创意庭院"
+    },
+    {
+      "ts": 1796945338.81,
+      "event": "next_list.fail",
+      "name": "导航_创意庭院",
+      "next": []
+    },
+    {
+      "ts": 1796945339.583,
+      "event": "reco.fail",
+      "name": "创意庭院_确认自己在创意庭院"
+    },
+    {
+      "ts": 1796945339.583,
+      "event": "next_list.fail",
+      "name": "导航_创意庭院",
+      "next": []
+    },
+    {
+      "ts": 1796945340.6,
+      "event": "reco.fail",
+      "name": "创意庭院_确认自己在创意庭院"
+    },
+    {
+      "ts": 1796945340.6,
+      "event": "next_list.fail",
+      "name": "导航_创意庭院",
+      "next": []
+    },
+    {
+      "ts": 1796945341.611,
+      "event": "reco.fail",
+      "name": "创意庭院_确认自己在创意庭院"
+    },
+    {
+      "ts": 1796945341.611,
+      "event": "next_list.fail",
+      "name": "导航_创意庭院",
+      "next": []
+    },
+    {
+      "ts": 1796945342.572,
+      "event": "reco.fail",
+      "name": "创意庭院_确认自己在创意庭院"
+    },
+    {
+      "ts": 1796945342.572,
+      "event": "next_list.fail",
+      "name": "导航_创意庭院",
+      "next": []
+    },
+    {
+      "ts": 1796945343.931,
+      "event": "reco.fail",
+      "name": "创意庭院_确认自己在创意庭院"
+    },
+    {
+      "ts": 1796945343.931,
+      "event": "next_list.fail",
+      "name": "导航_创意庭院",
+      "next": []
+    },
+    {
+      "ts": 1796945344.711,
+      "event": "reco.fail",
+      "name": "创意庭院_确认自己在创意庭院"
+    },
+    {
+      "ts": 1796945344.711,
+      "event": "next_list.fail",
+      "name": "导航_创意庭院",
+      "next": []
+    },
+    {
+      "ts": 1796945345.597,
+      "event": "reco.fail",
+      "name": "创意庭院_确认自己在创意庭院"
+    },
+    {
+      "ts": 1796945345.597,
+      "event": "next_list.fail",
+      "name": "导航_创意庭院",
+      "next": []
+    },
+    {
+      "ts": 1796945346.625,
+      "event": "reco.fail",
+      "name": "创意庭院_确认自己在创意庭院"
+    },
+    {
+      "ts": 1796945346.626,
+      "event": "next_list.fail",
+      "name": "导航_创意庭院",
+      "next": []
+    },
+    {
+      "ts": 1796945347.609,
+      "event": "reco.fail",
+      "name": "创意庭院_确认自己在创意庭院"
+    },
+    {
+      "ts": 1796945347.609,
+      "event": "next_list.fail",
+      "name": "导航_创意庭院",
+      "next": []
+    },
+    {
+      "ts": 1796945348.915,
+      "event": "reco.fail",
+      "name": "创意庭院_确认自己在创意庭院"
+    },
+    {
+      "ts": 1796945348.915,
+      "event": "next_list.fail",
+      "name": "导航_创意庭院",
+      "next": []
+    },
+    {
+      "ts": 1796945349.713,
+      "event": "reco.fail",
+      "name": "创意庭院_确认自己在创意庭院"
+    },
+    {
+      "ts": 1796945349.713,
+      "event": "next_list.fail",
+      "name": "导航_创意庭院",
+      "next": []
+    },
+    {
+      "ts": 1796945350.718,
+      "event": "reco.fail",
+      "name": "创意庭院_确认自己在创意庭院"
+    },
+    {
+      "ts": 1796945350.718,
+      "event": "next_list.fail",
+      "name": "导航_创意庭院",
+      "next": []
+    },
+    {
+      "ts": 1796945351.634,
+      "event": "reco.fail",
+      "name": "创意庭院_确认自己在创意庭院"
+    },
+    {
+      "ts": 1796945351.634,
+      "event": "next_list.fail",
+      "name": "导航_创意庭院",
+      "next": []
+    },
+    {
+      "ts": 1796945351.634,
+      "event": "pipeline.fail",
+      "name": "导航_创意庭院"
+    }
+  ]
+}

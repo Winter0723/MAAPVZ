@@ -1,0 +1,14 @@
+{
+  "task": "潘妮秘宝(beta)",
+  "entry": "潘妮密保_前置检查",
+  "framework_status": "OK",
+  "business_status": "ALREADY-DONE",
+  "completion_rule": "already_done_all",
+  "evidence": [
+    "潘妮秘宝_普通宝物",
+    "潘妮秘宝_稀有宝物",
+    "潘妮秘宝_装扮宝物"
+  ],
+  "reason": "已检查全部条目，无可执行项",
+  "returned_home": true
+}

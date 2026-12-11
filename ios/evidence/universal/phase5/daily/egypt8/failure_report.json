@@ -1,0 +1,85 @@
+{
+  "entry": "刷金币_前置检查",
+  "reason": "[SafetyGate] 阻断未适配 Android 固定坐标节点 星系滑动 (缺失字段: ['begin', 'end'])",
+  "active_node": "点击星系",
+  "last_failed_reco": "查找埃及世界",
+  "last_next_list": [],
+  "candidate_rois_frame": {
+    "查找埃及世界": [
+      571,
+      473,
+      142,
+      37
+    ]
+  },
+  "recent_nodes": [
+    "刷金币_前置检查",
+    "点击星系"
+  ],
+  "trace": [
+    {
+      "ts": 1796944870.614,
+      "event": "pipeline.start",
+      "name": "刷金币_前置检查"
+    },
+    {
+      "ts": 1796944870.614,
+      "event": "reco.ok",
+      "name": "刷金币_前置检查"
+    },
+    {
+      "ts": 1796944870.828,
+      "event": "action.start",
+      "name": "刷金币_前置检查"
+    },
+    {
+      "ts": 1796944871.248,
+      "event": "pipeline.start",
+      "name": "刷金币_前置检查"
+    },
+    {
+      "ts": 1796944872.006,
+      "event": "reco.fail",
+      "name": "定位_不在主界面"
+    },
+    {
+      "ts": 1796944873.203,
+      "event": "reco.fail",
+      "name": "定位_主界面_非主界面元素"
+    },
+    {
+      "ts": 1796944873.291,
+      "event": "reco.ok",
+      "name": "点击星系"
+    },
+    {
+      "ts": 1796944873.491,
+      "event": "action.start",
+      "name": "点击星系"
+    },
+    {
+      "ts": 1796944876.822,
+      "event": "pipeline.start",
+      "name": "点击星系"
+    },
+    {
+      "ts": 1796944877.633,
+      "event": "reco.fail",
+      "name": "查找埃及世界"
+    },
+    {
+      "ts": 1796944877.633,
+      "event": "reco.ok",
+      "name": "星系滑动"
+    },
+    {
+      "ts": 1796944877.847,
+      "event": "action.blocked_unadapted",
+      "name": "星系滑动",
+      "missing": [
+        "begin",
+        "end"
+      ]
+    }
+  ]
+}

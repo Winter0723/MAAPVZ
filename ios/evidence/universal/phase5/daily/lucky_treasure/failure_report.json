@@ -1,0 +1,181 @@
+{
+  "entry": "幸运宝藏_前置检查",
+  "reason": "任务未到达预期结束节点",
+  "active_node": "幸运宝藏_点击日常",
+  "last_failed_reco": "幸运宝藏_点击日常",
+  "last_next_list": [],
+  "candidate_rois_frame": {
+    "幸运宝藏_点击日常": [
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "recent_nodes": [
+    "幸运宝藏_前置检查",
+    "幸运宝藏_点击日常"
+  ],
+  "trace": [
+    {
+      "ts": 1796945085.054,
+      "event": "reco.fail",
+      "name": "幸运宝藏_点击日常"
+    },
+    {
+      "ts": 1796945085.054,
+      "event": "next_list.fail",
+      "name": "幸运宝藏_点击日常",
+      "next": []
+    },
+    {
+      "ts": 1796945085.963,
+      "event": "reco.fail",
+      "name": "幸运宝藏_点击活动集合"
+    },
+    {
+      "ts": 1796945086.067,
+      "event": "reco.fail",
+      "name": "幸运宝藏_点击日常"
+    },
+    {
+      "ts": 1796945086.067,
+      "event": "next_list.fail",
+      "name": "幸运宝藏_点击日常",
+      "next": []
+    },
+    {
+      "ts": 1796945086.968,
+      "event": "reco.fail",
+      "name": "幸运宝藏_点击活动集合"
+    },
+    {
+      "ts": 1796945087.073,
+      "event": "reco.fail",
+      "name": "幸运宝藏_点击日常"
+    },
+    {
+      "ts": 1796945087.073,
+      "event": "next_list.fail",
+      "name": "幸运宝藏_点击日常",
+      "next": []
+    },
+    {
+      "ts": 1796945087.981,
+      "event": "reco.fail",
+      "name": "幸运宝藏_点击活动集合"
+    },
+    {
+      "ts": 1796945088.084,
+      "event": "reco.fail",
+      "name": "幸运宝藏_点击日常"
+    },
+    {
+      "ts": 1796945088.084,
+      "event": "next_list.fail",
+      "name": "幸运宝藏_点击日常",
+      "next": []
+    },
+    {
+      "ts": 1796945089.064,
+      "event": "reco.fail",
+      "name": "幸运宝藏_点击活动集合"
+    },
+    {
+      "ts": 1796945089.167,
+      "event": "reco.fail",
+      "name": "幸运宝藏_点击日常"
+    },
+    {
+      "ts": 1796945089.167,
+      "event": "next_list.fail",
+      "name": "幸运宝藏_点击日常",
+      "next": []
+    },
+    {
+      "ts": 1796945089.956,
+      "event": "reco.fail",
+      "name": "幸运宝藏_点击活动集合"
+    },
+    {
+      "ts": 1796945090.061,
+      "event": "reco.fail",
+      "name": "幸运宝藏_点击日常"
+    },
+    {
+      "ts": 1796945090.061,
+      "event": "next_list.fail",
+      "name": "幸运宝藏_点击日常",
+      "next": []
+    },
+    {
+      "ts": 1796945090.995,
+      "event": "reco.fail",
+      "name": "幸运宝藏_点击活动集合"
+    },
+    {
+      "ts": 1796945091.099,
+      "event": "reco.fail",
+      "name": "幸运宝藏_点击日常"
+    },
+    {
+      "ts": 1796945091.099,
+      "event": "next_list.fail",
+      "name": "幸运宝藏_点击日常",
+      "next": []
+    },
+    {
+      "ts": 1796945092.067,
+      "event": "reco.fail",
+      "name": "幸运宝藏_点击活动集合"
+    },
+    {
+      "ts": 1796945092.17,
+      "event": "reco.fail",
+      "name": "幸运宝藏_点击日常"
+    },
+    {
+      "ts": 1796945092.17,
+      "event": "next_list.fail",
+      "name": "幸运宝藏_点击日常",
+      "next": []
+    },
+    {
+      "ts": 1796945093.079,
+      "event": "reco.fail",
+      "name": "幸运宝藏_点击活动集合"
+    },
+    {
+      "ts": 1796945093.18,
+      "event": "reco.fail",
+      "name": "幸运宝藏_点击日常"
+    },
+    {
+      "ts": 1796945093.18,
+      "event": "next_list.fail",
+      "name": "幸运宝藏_点击日常",
+      "next": []
+    },
+    {
+      "ts": 1796945094.269,
+      "event": "reco.fail",
+      "name": "幸运宝藏_点击活动集合"
+    },
+    {
+      "ts": 1796945094.371,
+      "event": "reco.fail",
+      "name": "幸运宝藏_点击日常"
+    },
+    {
+      "ts": 1796945094.371,
+      "event": "next_list.fail",
+      "name": "幸运宝藏_点击日常",
+      "next": []
+    },
+    {
+      "ts": 1796945094.371,
+      "event": "pipeline.fail",
+      "name": "幸运宝藏_点击日常"
+    }
+  ]
+}

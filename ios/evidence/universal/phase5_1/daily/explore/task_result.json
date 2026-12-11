@@ -1,0 +1,12 @@
+{
+  "task": "植物探险(beta)",
+  "entry": "植物探险_前置检查_ref",
+  "framework_status": "OK",
+  "business_status": "PASS",
+  "completion_rule": "pass_any",
+  "evidence": [
+    "植物探险_点击探险完成"
+  ],
+  "reason": "",
+  "returned_home": true
+}

@@ -134,7 +134,7 @@ def _hit(node, rel):
     r = out.nodes[-1].recognition if out and out.nodes else None
     return bool(r and r.hit)
 
-assert _hit("定位_特殊界面_局内_退出关卡", "ios/runs/20261210-201048-745550/35-通用_重开.png")
+assert _hit("定位_特殊界面_局内_返回地图", "ios/runs/20261210-201048-745550/35-通用_重开.png")
 assert _hit("无尽挑战_方案2_失败后继续", "ios/runs/20261210-191956-047795/before.png")
 print("P41_REPLAY_OK")
 """

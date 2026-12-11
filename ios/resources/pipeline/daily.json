@@ -269,64 +269,22 @@
       55
     ]
   },
-  "执行每日50钻": {
+  "导航_旅行原木_点击": {
     "_ios_strategy": "right",
-    "target": [
-      1185,
-      14,
-      50,
-      50
+    "roi": [
+      680,
+      355,
+      220,
+      140
     ]
   },
-  "iOS_领取钻石_模板": {
-    "recognition": "TemplateMatch",
-    "_ios_strategy": "relative",
-    "template": [
-      "Daily_Diamonds_Free_Version/领取钻石.png"
-    ],
-    "threshold": [
-      0.7
-    ],
+  "导航_活动合集": {
+    "_ios_strategy": "right",
     "roi": [
-      265,
-      460,
-      165,
-      75
-    ],
-    "method": 10001
-  },
-  "iOS_领取钻石_颜色": {
-    "recognition": "ColorMatch",
-    "_ios_strategy": "relative",
-    "lower": [
-      41,
-      219,
-      41
-    ],
-    "upper": [
-      82,
-      227,
-      82
-    ],
-    "roi": [
-      265,
-      460,
-      165,
-      75
-    ]
-  },
-  "领取钻石": {
-    "recognition": "And",
-    "all_of": [
-      "iOS_领取钻石_模板",
-      "iOS_领取钻石_颜色"
-    ],
-    "_ios_strategy": "relative",
-    "target": [
-      320,
-      470,
-      50,
-      50
+      1080,
+      355,
+      200,
+      140
     ]
   }
 }

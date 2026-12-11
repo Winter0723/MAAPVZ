@@ -1,0 +1,16 @@
+{
+  "task": "免广告卡",
+  "entry": "有免广告卡_前置检查",
+  "framework_status": "ERROR",
+  "business_status": "FAILED",
+  "completion_rule": "framework_error",
+  "evidence": [
+    "定位_不在主界面",
+    "返回主界面_关闭按钮",
+    "定位_不在主界面",
+    "返回主界面_关闭按钮",
+    "定位_不在主界面"
+  ],
+  "reason": "TimeoutError: 任务超时",
+  "returned_home": false
+}

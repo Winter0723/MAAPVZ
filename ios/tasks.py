@@ -21,6 +21,7 @@ class NodeLog(ContextEventSink):
         self.session = session
         self._entry = entry
         self.names: List[str] = []
+        self.reco_hits: List[str] = []
         self.trace: Deque[Dict[str, Any]] = deque(maxlen=50)
         self._active_node: str = ""
         self._last_failed_reco: Optional[str] = None
@@ -55,6 +56,7 @@ class NodeLog(ContextEventSink):
         if not name:
             return
         if noti_type == NotificationType.Succeeded:
+            self.reco_hits.append(name)
             self._record_trace("reco.ok", name)
             logging.debug("识别命中: %s", name)
         elif noti_type == NotificationType.Failed:
@@ -101,6 +103,8 @@ class NodeLog(ContextEventSink):
             if controller is not None:
                 controller.error = err
             write_failure_diagnostics(self.session, self._entry or eff_name, self, err)
+            if getattr(self.session, "tasker", None) is not None and self.session.tasker.running:
+                self.session.tasker.post_stop()
             return
         self.names.append(eff_name)
         self._record_trace("action.start", eff_name)
@@ -174,9 +178,16 @@ def write_failure_diagnostics(session, entry: str, sink: NodeLog, reason: str) -
 
 def run_task(session, entry, override=None):
     sink = NodeLog(session, entry=entry)
+    session.last_sink = sink
     sink_id = session.tasker.add_context_sink(sink)
     if sink_id is None:
         raise RuntimeError("无法记录任务节点")
+    controller = getattr(session, "controller", None)
+    if isinstance(controller, IOSPlatformController):
+        controller.cancel_check = lambda: (
+            time.monotonic() >= session.deadline
+            or (session.tasker is not None and not session.tasker.running)
+        )
     try:
         job = session.tasker.post_task(entry, override or {})
         while not job.done:
@@ -190,14 +201,6 @@ def run_task(session, entry, override=None):
             if not session.tasker.controller.connected:
                 write_failure_diagnostics(session, entry, sink, "设备断连")
                 raise ConnectionError("设备断连")
-            try:
-                frame = session.controller.cached_image
-            except RuntimeError:
-                frame = None
-            allow_black = getattr(session.controller, "allow_black_frames", False)
-            if not allow_black and frame is not None and frame.size and frame[::4, ::4].max() < 16:
-                write_failure_diagnostics(session, entry, sink, "任务中检测到黑屏")
-                raise RuntimeError("任务中检测到黑屏")
             time.sleep(0.15)
         if getattr(session.controller, "error", None):
             err = str(session.controller.error)
@@ -206,10 +209,14 @@ def run_task(session, entry, override=None):
         if not job.succeeded:
             write_failure_diagnostics(session, entry, sink, "任务未到达预期结束节点")
             raise RuntimeError("任务未到达预期结束节点")
+        if isinstance(controller, IOSPlatformController):
+            controller.cancel_check = None
         session.capture("after")
         logging.info("结果 %s 已结束", entry)
         return sink.names
     finally:
+        if isinstance(controller, IOSPlatformController):
+            controller.cancel_check = None
         if session.tasker.running:
             session.tasker.post_stop()
         session.tasker.remove_context_sink(sink_id)

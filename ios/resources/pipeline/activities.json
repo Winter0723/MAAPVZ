@@ -1,0 +1,192 @@
+{
+  "幸运宝藏_点击活动集合": {
+    "recognition": "Or",
+    "any_of": [
+      {
+        "recognition": "TemplateMatch",
+        "template": [
+          "Lucky_Treasure/活动合集.png"
+        ],
+        "_ios_strategy": "right",
+        "roi": [
+          1080,
+          355,
+          200,
+          140
+        ]
+      },
+      {
+        "recognition": "OCR",
+        "expected": [
+          "活动合集"
+        ],
+        "_ios_strategy": "right",
+        "roi": [
+          1080,
+          355,
+          200,
+          140
+        ]
+      }
+    ]
+  },
+  "幸运宝藏_点击幸运宝藏": {
+    "_ios_strategy": "left",
+    "roi": [
+      20,
+      50,
+      170,
+      610
+    ]
+  },
+  "幸运宝藏_滑动": {
+    "_ios_strategy": "left",
+    "begin": [
+      100,
+      287,
+      3,
+      3
+    ],
+    "end": [
+      100,
+      113,
+      5,
+      2
+    ]
+  },
+  "幸运宝藏_点击领取": {
+    "_ios_strategy": "center",
+    "roi": [
+      525,
+      589,
+      92,
+      59
+    ]
+  },
+  "幸运宝藏_点击领取2": {
+    "_ios_strategy": "center",
+    "roi": [
+      805,
+      595,
+      76,
+      52
+    ]
+  },
+  "幸运宝藏_点击领取3": {
+    "_ios_strategy": "center",
+    "roi": [
+      1173,
+      607,
+      51,
+      38
+    ]
+  },
+  "幸运宝藏_跳过": {
+    "_ios_strategy": "right",
+    "roi": [
+      1410,
+      48,
+      91,
+      44
+    ]
+  },
+  "幸运宝藏_识别幸运宝藏": {
+    "_ios_strategy": "center",
+    "roi": [
+      445,
+      118,
+      565,
+      61
+    ]
+  },
+  "幸运宝藏_确定": {
+    "_ios_strategy": "center",
+    "roi": [
+      878,
+      607,
+      114,
+      42
+    ]
+  },
+  "创意庭院_确认自己在创意庭院": {
+    "_ios_strategy": "center",
+    "roi": [
+      655,
+      37,
+      240,
+      69
+    ]
+  },
+  "点击戴夫杯": {
+    "_ios_strategy": "left",
+    "roi": [
+      20,
+      50,
+      170,
+      610
+    ]
+  },
+  "戴夫杯_立即前往": {
+    "_ios_strategy": "right",
+    "roi": [
+      1320,
+      555,
+      200,
+      75
+    ]
+  },
+  "戴夫杯_点击匹配": {
+    "_ios_strategy": "center",
+    "roi": [
+      678,
+      527,
+      134,
+      64
+    ]
+  },
+  "戴夫杯_按兵不动": {
+    "_ios_strategy": "center",
+    "roi": [
+      682,
+      490,
+      192,
+      70
+    ]
+  },
+  "戴夫杯_结算": {
+    "_ios_strategy": "center",
+    "roi": [
+      664,
+      638,
+      230,
+      73
+    ]
+  },
+  "创意庭院_使用收藏的关卡_点击游玩": {
+    "_ios_strategy": "center",
+    "roi": [
+      344,
+      159,
+      124,
+      112
+    ]
+  },
+  "创意庭院_使用收藏的关卡_点击我的收藏": {
+    "_ios_strategy": "center",
+    "roi": [
+      926,
+      138,
+      134,
+      65
+    ]
+  },
+  "创意庭院_使用收藏的关卡_第一个收藏关": {
+    "_ios_strategy": "center",
+    "target": [
+      596,
+      299,
+      6,
+      2
+    ]
+  }
+}

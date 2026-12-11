@@ -1,0 +1,16 @@
+{
+  "task": "免广告卡",
+  "entry": "有免广告卡_前置检查",
+  "framework_status": "ERROR",
+  "business_status": "FAILED",
+  "completion_rule": "framework_error",
+  "evidence": [
+    "有免广告卡_前置检查",
+    "免广告卡_option节点",
+    "定位_不在主界面",
+    "定位_在主界面",
+    "定位_在主界面"
+  ],
+  "reason": "TimeoutError: Maa 操作超时",
+  "returned_home": true
+}
