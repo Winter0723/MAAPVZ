@@ -32,6 +32,7 @@ from __future__ import annotations
 import json
 import re
 import sys
+import os
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
@@ -473,6 +474,38 @@ _OUTER_PICK_PIPE_PARTS = (
 )
 
 
+def _essential_outer_plants(js, outer_plants: List[str]) -> List[str]:
+    """从作业集所有阵容表（普通+Boss 槽位与阵容）提取必选植物，保持 outer_plants 原有顺序。"""
+    needed: List[str] = []
+    seen = set()
+    for t in getattr(js, "tables", None) or []:
+        sources = (
+            list((getattr(t, "slots", None) or {}).values())
+            + list((getattr(t, "boss_slots", None) or {}).values())
+            + list(getattr(t, "plants", None) or [])
+            + list(getattr(t, "boss_plants", None) or [])
+        )
+        for p in sources:
+            name = str(p).strip() if p else ""
+            if name and name not in seen:
+                seen.add(name)
+                needed.append(name)
+    if not needed:
+        return []
+    ordered: List[str] = []
+    added = set()
+    for p in outer_plants or []:
+        name = str(p).strip() if p else ""
+        if name in seen and name not in added:
+            added.add(name)
+            ordered.append(name)
+    for name in needed:
+        if name not in added:
+            added.add(name)
+            ordered.append(name)
+    return ordered
+
+
 def _apply_outer_pick(context: Context, js) -> None:
     """把作业集级 outer_pick（无尽局外 80 选卡）注入 pipeline。失败只记日志。
 
@@ -528,7 +561,17 @@ def _apply_outer_pick(context: Context, js) -> None:
         except Exception as e:
             _log(f"局外选卡注入失败（{type(e).__name__}: {e}）")
         return
-    merged = {"无尽局外选卡": True, "植物列表": plants}
+    pick_plants = list(plants)
+    ios_mode = bool(os.environ.get("MAAPVZ_IOS_RUNTIME_CONFIG"))
+    next_after_pick: Optional[List[str]] = None
+    if ios_mode:
+        essential = _essential_outer_plants(js, plants)
+        if essential and len(essential) < len(plants):
+            pick_plants = essential
+            _log(f"局外选卡（iOS精简）：仅精准选取作业集必选植物 {len(pick_plants)} 株（原列表 {len(plants)} 株）")
+        if len(pick_plants) < 80:
+            next_after_pick = [NODE_OUTER_ONECLICK]
+    merged = {"无尽局外选卡": True, "植物列表": pick_plants}
     pipe_path = RESOURCE_DIR.joinpath(*_OUTER_PICK_PIPE_PARTS)
     try:
         with open(pipe_path, "r", encoding="utf-8") as f:
@@ -542,15 +585,19 @@ def _apply_outer_pick(context: Context, js) -> None:
         _log(f"读取 80 选卡 pipe 参数失败，坐标将用 custom 缺省值"
              f"（{type(e).__name__}: {e}）")
     try:
+        pick_override: Dict[str, Any] = {
+            "custom_action_param": json.dumps(merged, ensure_ascii=False),
+        }
+        if next_after_pick is not None:
+            pick_override["next"] = next_after_pick
         context.override_pipeline({
             NODE_OUTER_GATE: {"next": [NODE_OUTER_AUTO_ENTRY]},
-            NODE_OUTER_PICK: {
-                "custom_action_param": json.dumps(merged, ensure_ascii=False),
-            },
+            NODE_OUTER_PICK: pick_override,
         })
+        tail = "一键选择 -> 确定" if next_after_pick else "确定"
         _log(f"局外选卡=按列表自动选取：「选择挑战植物」-> 清空 -> 自动选 "
-             f"{len(plants)} 个 -> 确定；已注入 {plants[:5]}"
-             f"{'...' if len(plants) > 5 else ''}")
+             f"{len(pick_plants)} 个 -> {tail}；已注入 {pick_plants[:5]}"
+             f"{'...' if len(pick_plants) > 5 else ''}")
         # ★ 识别过程日志：把「80 选卡界面要用的识别几何」一并打出来 ——
         #   用户排查「局外选卡认不到/点错」时，第一眼要看的就是这几个值
         #   （它们来自 pipe 里用户实测的参数，runtime 只做合并、不改）。

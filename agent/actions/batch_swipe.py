@@ -1038,6 +1038,7 @@ guard:节点A|节点B@@roi:盒1|盒2 —— 区域守卫声明：click/swipe/mul
     #   滑动路径按每 ~24px 采样一个点参与判定（「经过」也算碰到）。
     GUARD_MARGIN = 50
     GUARD_PATH_STEP = 24
+    IOS_GUARD_COOLDOWN_SEC = 4.5
 
     def _act_touch_points(self, act) -> list:
         """动作的触点集合：click=点；swipe/multi=滑动路径采样点（起终点必含）。"""
@@ -1055,6 +1056,12 @@ guard:节点A|节点B@@roi:盒1|盒2 —— 区域守卫声明：click/swipe/mul
                 return
             if p1 is None or p2 is None:
                 pts.append(p1 or p2)
+                return
+            if self._RUNTIME_COORDS_PATH:
+                # iOS drag swipes only register touch at endpoints; mid-path sampling
+                # over bottom settlement ROIs triggers ~1s USB screencaps mid-combo.
+                pts.append(p1)
+                pts.append(p2)
                 return
             dist = math.hypot(p2[0] - p1[0], p2[1] - p1[1])
             if dist <= self.GUARD_PATH_STEP:
@@ -1077,6 +1084,19 @@ guard:节点A|节点B@@roi:盒1|盒2 —— 区域守卫声明：click/swipe/mul
             for fin in act.get('fingers') or []:
                 _path(fin.get('from'), fin.get('to'))
         return pts
+
+    @staticmethod
+    def _is_ios_artifact_pair(prev_act, next_act) -> bool:
+        """Return True for a 2-stage artifact activation pair (entry click -> option click)."""
+        if not isinstance(prev_act, dict) or not isinstance(next_act, dict):
+            return False
+        if str(prev_act.get('type', '')).lower() != 'click':
+            return False
+        if str(next_act.get('type', '')).lower() != 'click':
+            return False
+        t1 = str(prev_act.get('target', ''))
+        t2 = str(next_act.get('target', ''))
+        return t1 == '神器_初始化_神器位置' and t2.startswith('神器_初始化_') and t2 != '神器_初始化_神器位置'
 
     def _guard_match(self, act, guards):
         """动作触点是否碰到某个守卫的区域；碰到返回该 guard，否则 None。"""
@@ -1920,11 +1940,15 @@ guard:节点A|节点B@@roi:盒1|盒2 —— 区域守卫声明：click/swipe/mul
                 'settlement', 'home', 'selection', 'supply', 'restart', 'map', 'squad_selection'
             )
 
+        last_guard_safe_ts = 0.0
+
         # 若配置了识别触发，执行前先识别一次（屏幕当前已命中则直接停止，不做任何动作）
         # ★ 「开头不识别」声明时跳过这轮（单次链：能量豆命中即出手，开局不可能有结算）
-        if watch_triggers and not skip_first_watch and self._watch_check(context, controller, watch_triggers, watch_rois):
-            print("[BatchSwipe] 🔍 开始前即识别到命中内容，停止本次批量，跟随当前节点 next 列表执行")
-            return True
+        if watch_triggers and not skip_first_watch:
+            if self._watch_check(context, controller, watch_triggers, watch_rois):
+                print("[BatchSwipe] 🔍 开始前即识别到命中内容，停止本次批量，跟随当前节点 next 列表执行")
+                return True
+            last_guard_safe_ts = time.monotonic()
 
         # 附属顺序块：与主块叠加执行。不占主块计数、不触发识别点、不计入 resume。
         attach_queue = list(attach_actions)
@@ -1968,7 +1992,15 @@ guard:节点A|节点B@@roi:盒1|盒2 —— 区域守卫声明：click/swipe/mul
             # ★ guard 误触守卫：click/swipe/multi 的触点或滑动路径碰到守卫区域时，
             #   执行前先跑守卫节点的识别 —— 命中（已跳屏）就停手、跟随 next。
             #   不占动作计数/识别点/间隔。
-            if guards:
+            prev_act = actions[idx - 1] if idx > 0 else None
+            skip_pair_guard = bool(self._RUNTIME_COORDS_PATH) and self._is_ios_artifact_pair(prev_act, act)
+            guard_in_cooldown = (
+                bool(self._RUNTIME_COOLDOWN_GUARD if hasattr(self, "_RUNTIME_COOLDOWN_GUARD") else self._RUNTIME_COORDS_PATH)
+                and self.IOS_GUARD_COOLDOWN_SEC > 0
+                and last_guard_safe_ts > 0.0
+                and (time.monotonic() - last_guard_safe_ts) < self.IOS_GUARD_COOLDOWN_SEC
+            )
+            if guards and not skip_pair_guard and not guard_in_cooldown:
                 g = self._guard_match(act, guards)
                 if g is not None:
                     _drain()
@@ -1980,6 +2012,7 @@ guard:节点A|节点B@@roi:盒1|盒2 —— 区域守卫声明：click/swipe/mul
                         print(f"[BatchSwipe] 🛡 守卫命中：动作「{self._pos_name(act, idx)}」触点进守卫区，"
                               f"识别到（{names}），停止剩余动作，跟随当前节点 next 列表执行")
                         return True
+                    last_guard_safe_ts = time.monotonic()
                 if _non_battle_scene_exited():
                     print(f"[BatchSwipe] 场景已切换至 {self._RUNTIME_SCENE}，安全结束当前动作链交由 Pipeline 后续节点处理")
                     return True
@@ -2042,9 +2075,12 @@ guard:节点A|节点B@@roi:盒1|盒2 —— 区域守卫声明：click/swipe/mul
             # ★ 「」无间隔组：当前动作后面还跟着同组动作 = 组中间。
             #   组中间不截图识别（会拖慢背靠背节奏），挂起到组末补做。
             nxt_act = actions[idx + 1] if idx + 1 < total else None
-            mid_group = (isinstance(act, dict) and isinstance(nxt_act, dict)
-                         and act.get('_noint') is not None
-                         and act.get('_noint') == nxt_act.get('_noint'))
+            mid_group = (
+                (isinstance(act, dict) and isinstance(nxt_act, dict)
+                 and act.get('_noint') is not None
+                 and act.get('_noint') == nxt_act.get('_noint'))
+                or (bool(self._RUNTIME_COORDS_PATH) and self._is_ios_artifact_pair(act, nxt_act))
+            )
             if watch_due and mid_group:
                 watch_pending = True
                 watch_due = False
@@ -2061,6 +2097,7 @@ guard:节点A|节点B@@roi:盒1|盒2 —— 区域守卫声明：click/swipe/mul
                     print(f"[BatchSwipe] 🔍 {reason}后识别到命中内容（断点停在 {self._pos_name(act, idx)}），"
                           f"停止剩余动作，跟随当前节点 next 列表执行")
                     return True
+                last_guard_safe_ts = time.monotonic()
                 if _non_battle_scene_exited():
                     print(f"[BatchSwipe] 场景已切换至 {self._RUNTIME_SCENE}，安全结束当前动作链交由 Pipeline 后续节点处理")
                     return True
@@ -2094,6 +2131,7 @@ guard:节点A|节点B@@roi:盒1|盒2 —— 区域守卫声明：click/swipe/mul
                             print(f"[BatchSwipe] 🔍 固定动作前识别到命中内容（断点停在 {self._pos_name(act, idx)}），"
                                   f"跳过本次固定动作并停止剩余动作，跟随当前节点 next 列表执行")
                             return True
+                        last_guard_safe_ts = time.monotonic()
                         if _non_battle_scene_exited():
                             print(f"[BatchSwipe] 场景已切换至 {self._RUNTIME_SCENE}，安全结束当前动作链交由 Pipeline 后续节点处理")
                             return True

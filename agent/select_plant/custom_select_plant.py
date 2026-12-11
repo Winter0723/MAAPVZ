@@ -420,6 +420,89 @@ class SelectPlants(CustomAction):
         [176, 583], [301, 583], [422, 581], [539, 581], [661, 583],
     ]
 
+    @classmethod
+    def _ios_fill_positions(cls, ios_cfg):
+        """Return 15 top plant-picker centers shifted for iOS FrameSpace width."""
+        fsize = ios_cfg.get("frame_size") if isinstance(ios_cfg, dict) else None
+        dx = 0
+        if isinstance(fsize, (list, tuple)) and len(fsize) >= 1 and int(fsize[0]) > 1280:
+            dx = (int(fsize[0]) - 1280) // 2
+        return [[int(p[0]) + dx, int(p[1])] for p in cls.DEFAULT_FILL_POSITIONS]
+
+    @staticmethod
+    def _start_btn_is_dimmed(img) -> bool:
+        """Return True if bottom-right 开始战斗 button is dimmed/disabled (no bright text/highlight)."""
+        if img is None or getattr(img, "ndim", 0) < 3 or img.shape[0] < 700 or img.shape[1] < 220:
+            return False
+        fw = img.shape[1]
+        roi = img[652:700, fw - 213:fw - 28]
+        bright = ((roi[:, :, 0] > 200) & (roi[:, :, 1] > 200) & (roi[:, :, 2] > 200)).sum()
+        return int(bright) < 100
+
+    def _run_zero_stock_cleanup(self, context: Context, param: dict) -> bool:
+        """Eject 0-stock cards from slots 8..1 and fill empty slots until 开始战斗 lights up."""
+        ctl = context.tasker.controller
+        ios_cfg = _load_ios_runtime_cfg()
+        ios_rois = ios_cfg.get("rois") if isinstance(ios_cfg, dict) else {}
+        ios_pts = (ios_cfg.get("points") or ios_cfg.get("coords")) if isinstance(ios_cfg, dict) else {}
+
+        img = self._screen(ctl)
+        if img is None:
+            return False
+        if not self._start_btn_is_dimmed(img):
+            _wlog("零库存补位: 开始战斗按钮已亮起，无需处理")
+            return True
+
+        for slot_idx in range(8, 0, -1):
+            if self._stopped(context):
+                return False
+            sroi = ios_rois.get(f"slot_{slot_idx}_plant") if isinstance(ios_rois, dict) else None
+            if not (isinstance(sroi, (list, tuple)) and len(sroi) >= 4):
+                sroi = [95, 84 + (slot_idx - 1) * 71, 110, 68]
+            sx, sy, sw, sh = int(sroi[0]), int(sroi[1]), int(sroi[2]), int(sroi[3])
+            badge_patch = img[max(0, sy + 34):min(img.shape[0], sy + 68), max(0, sx - 5):min(img.shape[1], sx + 37)]
+            if badge_patch.size == 0:
+                continue
+            # Skip empty slot (no red stock badge in BGR)
+            red_px = ((badge_patch[:, :, 2] > 150) & (badge_patch[:, :, 1] < 70)).sum()
+            if int(red_px) < 40:
+                continue
+            badge_roi = [max(0, sx - 5), sy + 34, 42, 34]
+            txt = self._ocr_roi_text(context, img, badge_roi)
+            if txt.strip() == "0":
+                cx, cy = sx + sw // 2, sy + sh // 2
+                _wlog(f"零库存剔除: 槽位{slot_idx} 库存=0，已移出卡槽 @({cx},{cy})")
+                self._click(ctl, cx, cy)
+                time.sleep(0.3)
+
+        img = self._screen(ctl)
+        if img is not None and not self._start_btn_is_dimmed(img):
+            _wlog("零库存补位完成，开始战斗按钮已亮起")
+            return True
+
+        fill_pts = self._ios_fill_positions(ios_cfg)
+        swipe = dict(self.DEFAULT_SWIPE)
+        if isinstance(ios_pts, dict) and ios_pts.get("select_swipe_begin") and ios_pts.get("select_swipe_end"):
+            swipe["begin"] = list(ios_pts["select_swipe_begin"])
+            swipe["end"] = list(ios_pts["select_swipe_end"])
+
+        for screen_idx in range(2):
+            for px, py in fill_pts:
+                if self._stopped(context):
+                    return False
+                self._click(ctl, int(px), int(py))
+                time.sleep(0.25)
+                img = self._screen(ctl)
+                if img is not None and not self._start_btn_is_dimmed(img):
+                    _wlog("零库存补位完成，开始战斗按钮已亮起")
+                    return True
+            if screen_idx == 0:
+                self._do_swipe(ctl, swipe)
+                time.sleep(0.35)
+
+        _wlog("零库存补位失败: 尝试2屏补位后开始战斗仍为灰色")
+        return False
+
     # ==================== 编队选择模式（2026-10-23 新增） ====================
     # 目标界面：选卡屏点「配队」后的编队列表（标题「植物编队」，1-6 号编队）。
     # ★ 识别几何全部继承自已退役的 pipe 节点（识别编队1/2、滑动寻找编队）：
@@ -520,6 +603,10 @@ class SelectPlants(CustomAction):
                 ok = self._run_squad_select(context, squad_target, param)
                 return CustomAction.RunResult(success=ok)
 
+            if self._to_bool(param.get("无尽清理零库存补位")):
+                ok = self._run_zero_stock_cleanup(context, param)
+                return CustomAction.RunResult(success=ok)
+
             tdir = param.get("模板目录")
             if not tdir:
                 # ★ 模板目录缺省按模式自动选：局外 80 选卡用 plant_ref_endless，
@@ -580,7 +667,7 @@ class SelectPlants(CustomAction):
             # 未传「填充位置」时，使用内置默认 DEFAULT_FILL_POSITIONS（玩家实测占位点）。
             fill_positions = param.get("填充位置", None)
             if fill_positions is None:
-                fill_positions = list(self.DEFAULT_FILL_POSITIONS)
+                fill_positions = self._ios_fill_positions(ios_cfg) if ios_cfg else list(self.DEFAULT_FILL_POSITIONS)
             fill_click_gap = int(param.get("填充点击间隔", 100))
 
             # ---- 可选开关（缺省 = 旧行为；runtime 注入只带「植物列表」，不会撞名）----
@@ -648,6 +735,17 @@ class SelectPlants(CustomAction):
             # ---- 无尽局外选卡模式（80 选卡）：一帧多目标，与单目标路径完全分离 ----
             # 隐含：不做核对 / 槽位检查 / 占位填充；触底回顶机制与单目标一致。
             if endless_mode:
+                ios_cfg = _load_ios_runtime_cfg()
+                fsize = ios_cfg.get("frame_size") if isinstance(ios_cfg, dict) else None
+                if isinstance(fsize, (list, tuple)) and len(fsize) >= 2 and int(fsize[0]) > 1280:
+                    dx = (int(fsize[0]) - 1280) // 2
+                    if isinstance(search_roi, list) and len(search_roi) >= 4 and int(search_roi[0]) == 229:
+                        search_roi = [int(search_roi[0]) + dx, int(search_roi[1]), int(search_roi[2]), int(search_roi[3])]
+                        for g in (swipe, backtop):
+                            if isinstance(g, dict):
+                                for k in ("begin", "end"):
+                                    if isinstance(g.get(k), list) and len(g[k]) >= 2:
+                                        g[k] = [int(g[k][0]) + dx, int(g[k][1])] + list(g[k][2:])
                 ok = self._run_endless_select(
                     context, ctl, targets, search_roi,
                     swipe, backtop, threshold, scales,

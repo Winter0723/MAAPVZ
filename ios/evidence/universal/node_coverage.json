@@ -1,10 +1,10 @@
 {
   "summary": {
-    "total_nodes": 1451,
+    "total_nodes": 1453,
     "unaudited_count": 0,
     "by_status": {
-      "adapted": 576,
-      "pending-calibration": 449,
+      "adapted": 585,
+      "pending-calibration": 442,
       "reused": 366,
       "unsupported": 43,
       "verified-live": 6,
@@ -12,16 +12,16 @@
     },
     "by_category": {
       "A:reused": 366,
-      "B:geometry": 392,
-      "C:ios_resource": 27,
+      "B:geometry": 398,
+      "C:ios_resource": 30,
       "D:agent_platform": 143,
       "E:platform_specific": 74,
-      "F:pending_calibration": 449
+      "F:pending_calibration": 442
     },
-    "endless_total": 179,
+    "endless_total": 181,
     "endless_by_status": {
-      "adapted": 103,
-      "pending-calibration": 9,
+      "adapted": 112,
+      "pending-calibration": 2,
       "reused": 42,
       "unsupported": 8,
       "verified-live": 6,
@@ -41,8 +41,8 @@
         "pending-calibration": 1
       },
       "免广告卡": {
-        "total": 98,
-        "adapted": 60,
+        "total": 99,
+        "adapted": 61,
         "reused": 30,
         "verified-offline": 1,
         "unsupported": 7
@@ -53,16 +53,16 @@
         "reused": 3
       },
       "创意庭院": {
-        "total": 149,
-        "adapted": 43,
+        "total": 150,
+        "adapted": 44,
         "reused": 38,
         "pending-calibration": 59,
         "unsupported": 8,
         "verified-offline": 1
       },
       "刷胜场/金币(beta)": {
-        "total": 130,
-        "adapted": 57,
+        "total": 131,
+        "adapted": 58,
         "reused": 32,
         "pending-calibration": 33,
         "verified-offline": 1,
@@ -74,8 +74,8 @@
         "pending-calibration": 38
       },
       "好友点赞": {
-        "total": 59,
-        "adapted": 37,
+        "total": 60,
+        "adapted": 38,
         "reused": 14,
         "verified-offline": 1,
         "unsupported": 7
@@ -85,31 +85,31 @@
         "reused": 1
       },
       "幸运宝藏(beta)": {
-        "total": 67,
-        "adapted": 42,
+        "total": 68,
+        "adapted": 43,
         "reused": 16,
         "verified-offline": 1,
         "pending-calibration": 1,
         "unsupported": 7
       },
       "开始登录": {
-        "total": 82,
-        "adapted": 35,
+        "total": 83,
+        "adapted": 36,
         "unsupported": 24,
         "reused": 21,
         "verified-offline": 1,
         "pending-calibration": 1
       },
       "旅行原木(beta)": {
-        "total": 62,
-        "adapted": 37,
+        "total": 63,
+        "adapted": 38,
         "reused": 17,
         "verified-offline": 1,
         "unsupported": 7
       },
       "无尽挑战(beta)": {
-        "total": 125,
-        "adapted": 72,
+        "total": 127,
+        "adapted": 74,
         "verified-offline": 4,
         "reused": 36,
         "unsupported": 8,
@@ -118,19 +118,18 @@
       },
       "无尽挑战(beta)[Agent动态]": {
         "total": 54,
-        "adapted": 31,
+        "adapted": 38,
         "reused": 6,
         "verified-live": 3,
-        "verified-offline": 7,
-        "pending-calibration": 7
+        "verified-offline": 7
       },
       "日志清理": {
         "total": 1,
         "unsupported": 1
       },
       "时空秘境(beta)": {
-        "total": 214,
-        "adapted": 102,
+        "total": 216,
+        "adapted": 104,
         "verified-offline": 4,
         "reused": 51,
         "pending-calibration": 47,
@@ -138,38 +137,38 @@
         "verified-live": 3
       },
       "植物探险(beta)": {
-        "total": 179,
-        "adapted": 134,
+        "total": 180,
+        "adapted": 135,
         "reused": 37,
         "verified-offline": 1,
         "unsupported": 7
       },
       "活动合集": {
-        "total": 74,
-        "adapted": 45,
+        "total": 75,
+        "adapted": 46,
         "reused": 20,
         "verified-offline": 1,
         "pending-calibration": 1,
         "unsupported": 7
       },
       "潘妮秘宝(beta)": {
-        "total": 73,
-        "adapted": 51,
+        "total": 74,
+        "adapted": 52,
         "reused": 14,
         "verified-offline": 1,
         "unsupported": 7
       },
       "碎片挑战(beta)": {
-        "total": 350,
-        "adapted": 240,
+        "total": 351,
+        "adapted": 241,
         "reused": 98,
         "verified-offline": 1,
         "pending-calibration": 3,
         "unsupported": 8
       },
       "签到": {
-        "total": 57,
-        "adapted": 34,
+        "total": 58,
+        "adapted": 35,
         "reused": 15,
         "verified-offline": 1,
         "unsupported": 7
@@ -665,6 +664,65 @@
       "category": "C:ios_resource",
       "status": "adapted",
       "ios_override": "ios/resources/pipeline/home.json",
+      "evidence": "",
+      "reason": "已在 iOS Pipeline 覆盖配置中完成适配"
+    },
+    {
+      "name": "iOS_定位_确认挑战植物取消",
+      "source_file": "ios/resources/pipeline/home.json",
+      "tasks": [
+        "免广告卡",
+        "创意庭院",
+        "刷胜场/金币(beta)",
+        "好友点赞",
+        "幸运宝藏(beta)",
+        "开始登录",
+        "旅行原木(beta)",
+        "无尽挑战(beta)",
+        "时空秘境(beta)",
+        "植物探险(beta)",
+        "活动合集",
+        "潘妮秘宝(beta)",
+        "碎片挑战(beta)",
+        "签到"
+      ],
+      "reachable": true,
+      "recognition": "OCR",
+      "action": "Click",
+      "custom_action": "",
+      "custom_recognition": "",
+      "geom_fields": [
+        "roi",
+        "target"
+      ],
+      "offset_fields": [],
+      "option_re_enabled": false,
+      "category": "C:ios_resource",
+      "status": "adapted",
+      "ios_override": "ios/resources/pipeline/home.json",
+      "evidence": "",
+      "reason": "已在 iOS Pipeline 覆盖配置中完成适配"
+    },
+    {
+      "name": "iOS_无尽_开始战斗变灰补位",
+      "source_file": "ios/resources/pipeline/endless.json",
+      "tasks": [
+        "无尽挑战(beta)",
+        "时空秘境(beta)"
+      ],
+      "reachable": true,
+      "recognition": "ColorMatch",
+      "action": "Custom",
+      "custom_action": "SelectPlants",
+      "custom_recognition": "",
+      "geom_fields": [
+        "roi"
+      ],
+      "offset_fields": [],
+      "option_re_enabled": false,
+      "category": "C:ios_resource",
+      "status": "adapted",
+      "ios_override": "ios/resources/pipeline/endless.json",
       "evidence": "",
       "reason": "已在 iOS Pipeline 覆盖配置中完成适配"
     },
@@ -19631,11 +19689,11 @@
       ],
       "offset_fields": [],
       "option_re_enabled": false,
-      "category": "F:pending_calibration",
-      "status": "pending-calibration",
-      "ios_override": "",
+      "category": "B:geometry",
+      "status": "adapted",
+      "ios_override": "ios/resources/pipeline/endless.json",
       "evidence": "",
-      "reason": "含 Android 固定几何字段 ['roi']，尚缺真实 iOS 截图校准"
+      "reason": "已在 iOS Pipeline 覆盖配置中完成适配"
     },
     {
       "name": "无尽选卡_80个植物_确定",
@@ -19653,11 +19711,11 @@
       ],
       "offset_fields": [],
       "option_re_enabled": false,
-      "category": "F:pending_calibration",
-      "status": "pending-calibration",
-      "ios_override": "",
+      "category": "B:geometry",
+      "status": "adapted",
+      "ios_override": "ios/resources/pipeline/endless.json",
       "evidence": "",
-      "reason": "含 Android 固定几何字段 ['roi']，尚缺真实 iOS 截图校准"
+      "reason": "已在 iOS Pipeline 覆盖配置中完成适配"
     },
     {
       "name": "时空秘境_前置检查",
@@ -22718,11 +22776,11 @@
       ],
       "offset_fields": [],
       "option_re_enabled": false,
-      "category": "F:pending_calibration",
-      "status": "pending-calibration",
-      "ios_override": "",
+      "category": "C:ios_resource",
+      "status": "adapted",
+      "ios_override": "ios/resources/pipeline/endless.json",
       "evidence": "",
-      "reason": "含 Android 固定几何字段 ['roi']，尚缺真实 iOS 截图校准"
+      "reason": "已在 iOS Pipeline 覆盖配置中完成适配"
     },
     {
       "name": "清空植物_一键选取",
@@ -22740,11 +22798,11 @@
       ],
       "offset_fields": [],
       "option_re_enabled": false,
-      "category": "F:pending_calibration",
-      "status": "pending-calibration",
-      "ios_override": "",
+      "category": "B:geometry",
+      "status": "adapted",
+      "ios_override": "ios/resources/pipeline/endless.json",
       "evidence": "",
-      "reason": "含 Android 固定几何字段 ['roi']，尚缺真实 iOS 截图校准"
+      "reason": "已在 iOS Pipeline 覆盖配置中完成适配"
     },
     {
       "name": "清空植物_滑动",
@@ -22763,11 +22821,11 @@
       ],
       "offset_fields": [],
       "option_re_enabled": false,
-      "category": "F:pending_calibration",
-      "status": "pending-calibration",
-      "ios_override": "",
+      "category": "B:geometry",
+      "status": "adapted",
+      "ios_override": "ios/resources/pipeline/endless.json",
       "evidence": "",
-      "reason": "含 Android 固定几何字段 ['begin', 'end']，尚缺真实 iOS 截图校准"
+      "reason": "已在 iOS Pipeline 覆盖配置中完成适配"
     },
     {
       "name": "清空植物_点击全部植物",
@@ -22785,11 +22843,11 @@
       ],
       "offset_fields": [],
       "option_re_enabled": false,
-      "category": "F:pending_calibration",
-      "status": "pending-calibration",
-      "ios_override": "",
+      "category": "B:geometry",
+      "status": "adapted",
+      "ios_override": "ios/resources/pipeline/endless.json",
       "evidence": "",
-      "reason": "含 Android 固定几何字段 ['roi']，尚缺真实 iOS 截图校准"
+      "reason": "已在 iOS Pipeline 覆盖配置中完成适配"
     },
     {
       "name": "清空植物_点击白色植物",
@@ -22807,11 +22865,11 @@
       ],
       "offset_fields": [],
       "option_re_enabled": false,
-      "category": "F:pending_calibration",
-      "status": "pending-calibration",
-      "ios_override": "",
+      "category": "B:geometry",
+      "status": "adapted",
+      "ios_override": "ios/resources/pipeline/endless.json",
       "evidence": "",
-      "reason": "含 Android 固定几何字段 ['roi']，尚缺真实 iOS 截图校准"
+      "reason": "已在 iOS Pipeline 覆盖配置中完成适配"
     },
     {
       "name": "清空植物_点勾取消",
