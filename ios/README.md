@@ -53,3 +53,12 @@
    - 用 4 角点生成 9×5 网格并微调特殊格点。
    - 截取场景视觉锚点模板并验证识别分数。
 4. 仅在完成真实截图核对或实机触控验证后，再将对应条目标记为 `verified-offline` 或 `verified-live`。
+
+
+## Phase 5.3 USB 基准（不启动游戏）
+
+```powershell
+.\.venv\Scripts\python.exe -X utf8 ios\tools\phase5_3_usb_bench.py --samples 30
+```
+
+默认只截图。触控基准须在有人监督的无副作用横屏进行，参数见 `--help`。阶段状态与限制见 [Phase 5.3 报告](evidence/universal/PHASE5_3_TIMING_AND_GUARD_REPORT.md)。

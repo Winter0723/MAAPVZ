@@ -16,6 +16,10 @@ from maa.event_sink import NotificationType
 from controller import IOSPlatformController
 
 
+class PipelineIncomplete(RuntimeError):
+    """The native job ended without reaching a successful terminal node."""
+
+
 class NodeLog(ContextEventSink):
     def __init__(self, session, entry: str = ""):
         self.session = session
@@ -116,7 +120,8 @@ class NodeLog(ContextEventSink):
         if frame is not None and frame.size:
             self.session.last = frame
             filename = re.sub(r'[<>:"/\\|?*]', "_", eff_name)
-            self.session.save(f"{len(self.names):02d}-{filename}")
+            prefix = getattr(self.session, "ranked_attempt_prefix", "")
+            self.session.save(f"{prefix}{len(self.names):02d}-{filename}")
 
 
 def write_failure_diagnostics(session, entry: str, sink: NodeLog, reason: str) -> None:
@@ -208,7 +213,7 @@ def run_task(session, entry, override=None):
             raise RuntimeError(err)
         if not job.succeeded:
             write_failure_diagnostics(session, entry, sink, "任务未到达预期结束节点")
-            raise RuntimeError("任务未到达预期结束节点")
+            raise PipelineIncomplete("任务未到达预期结束节点")
         if isinstance(controller, IOSPlatformController):
             controller.cancel_check = None
         session.capture("after")

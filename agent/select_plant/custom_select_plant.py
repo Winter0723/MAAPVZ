@@ -439,6 +439,203 @@ class SelectPlants(CustomAction):
         bright = ((roi[:, :, 0] > 200) & (roi[:, :, 1] > 200) & (roi[:, :, 2] > 200)).sum()
         return int(bright) < 100
 
+    def _squad_slot_errors(self, context, img, rois, expected):
+        errors = []
+        if not isinstance(expected, dict) or not expected:
+            return ["没有可核对的编队槽位"]
+        if img is None or getattr(img, "ndim", 0) < 3:
+            return ["未取得选卡画面"]
+        for key, name in sorted(expected.items()):
+            k = str(key)
+            if k not in "12345678" or len(k) != 1 or not isinstance(name, str) or not name.strip():
+                errors.append(f"无效槽位 {key!r}: {name!r}")
+                continue
+            roi = rois.get(f"selection_deck_slot_{k}")
+            if not isinstance(roi, (list, tuple)) or len(roi) != 4:
+                errors.append(f"槽{k} {name}：无已验证的选卡坐标")
+                continue
+            x, y, w, h = map(int, roi)
+            if min(x, y) < 0 or w <= 0 or h <= 0 or x+w > img.shape[1] or y+h > img.shape[0]:
+                errors.append(f"槽{k} {name}：选卡坐标越界")
+                continue
+            en, quality = PL.resolve(name)
+            templates = PL.resolve_templates(en, quality) if en else []
+            score = self._slot_score(img, templates, roi, scales=[0.6, 0.7, 0.8, 0.9, 1.0, 1.1]) if templates else 0.0
+            if score < 0.90:
+                errors.append(f"槽{k} 应为{name}，缺卡、错位或无法核实 (匹配 {score:.3f})")
+                continue
+            if self._ranked_badge_count(context, img, roi) == 0:
+                errors.append(f"槽{k} {name}：正赛次数已归零")
+        return errors
+
+    def _ranked_badge_count(self, context, img, roi):
+        # 左下红牌是正赛次数；不读右侧阳光花费或训练白色 0。
+        if img is None or not roi:
+            return None
+        x, y, w, h = map(int, roi)
+        bx, by = x + round(0.04*w), y + round(0.60*h)
+        bw, bh = max(1, round(0.27*w)), max(1, round(0.32*h))
+        badge = img[by:by+bh, bx:bx+bw]
+        if not badge.size or np.mean((badge[:,:,2] > 150) & (badge[:,:,1] < 90) & (badge[:,:,0] < 100)) < 0.08:
+            return None
+        txt = self._ocr_roi_text(context, img, [bx, by, bw, bh])
+        return int(txt) if re.fullmatch(r"[0-9０-９]{1,3}", txt) else None
+
+    def _ranked_actual_slots(self, context, img, rois, expected, nodes):
+        from endless_slot_bindings import used_slots
+        used = set().union(*(used_slots(dsl) for dsl in nodes.values()))
+        if not used or not used <= expected.keys():
+            return {}
+        actual = {}
+        for slot in sorted(used):
+            matches = [str(i) for i in range(1, 9)
+                       if not self._squad_slot_errors(context, img, rois, {str(i): expected[slot]})]
+            if len(matches) != 1 or matches[0] in actual.values():
+                return {}
+            actual[slot] = matches[0]
+        return actual
+
+    def _rebuild_ranked_squad(self, context, argv, expected, rois):
+        """One bounded rebuild using the ordinary exact manual picker; never start battle here."""
+        keys = [str(i) for i in range(1, len(expected) + 1)]
+        if sorted(expected) != keys or len(set(expected.values())) != len(keys):
+            _wlog("编队重建要求槽位连续且植物不重复")
+            return False
+
+        ctl = context.tasker.controller
+        def read(img, key):
+            roi = rois.get(key)
+            return self._ocr_roi_text(context, img, roi) if roi else ""
+        def click(label, roi_key, img):
+            r = rois.get(roi_key)
+            if not r or label not in read(img, roi_key) or self._stopped(context):
+                return False
+            x, y, w, h = map(int, r)
+            return ctl.post_click(x+w//2, y+h//2).wait().succeeded
+        def open_plant_panel(img):
+            if "筛选" in read(img, "selection_plant_filter"):
+                return img
+            if not click("植物", "selection_plant_tab_text", img):
+                # 配队打开时「植物」页签可能是暗字。只有平面选卡标题与
+                # 编队面板标题均核实，才能使用已校准的页签中心。
+                if ("选择你的植物" not in read(img, "selection_picker_title")
+                        or "植物编队" not in read(img, "selection_squad_title")
+                        or self._stopped(context)):
+                    return None
+                rect = rois.get("selection_plant_tab_text")
+                if not rect:
+                    return None
+                x, y, w, h = map(int, rect)
+                if not ctl.post_click(x+w//2, y+h//2).wait().succeeded:
+                    return None
+            time.sleep(0.45)
+            img = self._screen(ctl)
+            return img if "筛选" in read(img, "selection_plant_filter") else None
+
+        img = self._screen(ctl)
+        if "选择你的植物" not in read(img, "selection_picker_title"):
+            return False
+        img = open_plant_panel(img)
+        if img is None or not click("清空卡牌", "clear_cards_roi", img):
+            return False
+        time.sleep(0.45)
+        img = open_plant_panel(self._screen(ctl))
+        if img is None:
+            return False
+
+        slots = [rois.get(f"selection_deck_slot_{i}") for i in keys]
+        if not all(slots):
+            return False
+        pos = [[x+w//2, y+h//2] for x,y,w,h in slots]
+        from dataclasses import replace
+        res = self.run(context, replace(argv, custom_action_param={
+                "植物列表": [expected[i] for i in keys],
+                "槽位roi": slots, "槽位坐标": pos, "槽位上限": len(slots),
+                "占位填充": False, "选后回顶": False,
+                "最多重试": 1, "最多滑动步数": 22, "恢复总时限秒": 85,
+                "必须精确选卡": True,
+            }
+        ))
+        return bool(res.success)
+
+    def _verify_squad_and_start(self, context, argv, param):
+        ctl = context.tasker.controller
+        errors = ["未获有效证据"]
+        expected = param.get("预期槽位")
+        nodes = param.get("卡位映射动作") or {}
+        task_id = getattr(getattr(argv, "task_detail", None), "task_id", None)
+        from endless_slot_bindings import commit
+        commit(None, {}, {})
+        # 前两帧允许 UI 正常加载。仅在证实存在卡槽错位后重建一次，
+        # 不把偶发黑帧或切屏误识别当成补卡指令。
+        rebuild_enabled = bool(param.get("自动重建编队"))
+        for attempt in range(3 if rebuild_enabled else 2):
+            if self._stopped(context):
+                return False
+            if attempt:
+                time.sleep(0.35)
+            img = self._screen(ctl)
+            cfg = _load_ios_runtime_cfg()
+            rois = cfg.get("rois") or {}
+            actual = {}
+            if (attempt == 2 and isinstance(expected, dict) and expected and img is not None
+                    and any("缺卡、错位" in error for error in errors)):
+                if task_id and nodes:
+                    actual = self._ranked_actual_slots(context, img, rois, expected, nodes)
+            if (attempt == 2 and isinstance(expected, dict) and expected and img is not None
+                    and not actual and any("缺卡、错位" in error for error in errors)):
+                _wlog("编队未完整加载，尝试按原槽位精确重建")
+                if not self._rebuild_ranked_squad(context, argv, expected, rois):
+                    errors.append("精确重建未能取得全部必需植物（可能已无次数）")
+                    break
+                img = self._screen(ctl)
+                rois = _load_ios_runtime_cfg().get("rois") or {}
+            errors = self._squad_slot_errors(context, img, rois, expected)
+            if errors and not actual:
+                continue
+            # 下一步仍由原节点负责；只替换此处盲点「开始战斗」的动作。
+            button = rois.get("start_battle_roi")
+            if not button or self._start_btn_is_dimmed(img):
+                errors = ["开始战斗按钮不可用"]
+                continue
+            x, y, w, h = map(int, button)
+            if self._stopped(context):
+                return False
+            if self._ocr_roi_text(context, img, [x, y, w, h]) != "开始战斗":
+                errors = ["当前画面未核实开始战斗按钮"]
+                continue
+            if actual:
+                _wlog(f"无尽编队{param.get('编队')}：所有本关出牌同名植物均在栏，按实际槽位 {actual} 执行原动作")
+                commit(task_id, nodes, actual)
+            else:
+                _wlog(f"无尽编队{param.get('编队')}：按槽核对通过，开始战斗")
+            try:
+                if ctl.post_click(x+w//2, y+h//2).wait().succeeded:
+                    # The source is the verified pre-click frame, not a live battle frame.
+                    if task_id:
+                        positions = actual or {k: k for k in expected}
+                        observations = {}
+                        for k, slot in positions.items():
+                            name = expected[k]
+                            stock = self._ranked_badge_count(context, img, rois.get(f"selection_deck_slot_{slot}"))
+                            quality = PL.resolve(name)[1]
+                            if stock is not None and quality:
+                                observations[name] = (quality, stock)
+                        if observations:
+                            try:
+                                from jobset.runtime import record_ranked_supply_stock
+                                record_ranked_supply_stock(context, task_id, observations)
+                            except Exception as exc:
+                                _wlog(f"未应用库存补给偏好：{exc}")
+                    return True
+            except Exception:
+                commit(None, {}, {})
+                raise
+            commit(None, {}, {})
+            return False
+        _wlog(f"无尽编队{param.get('编队')}：拒绝开战，不自动补位。{'；'.join(errors)}")
+        return False
+
     def _run_zero_stock_cleanup(self, context: Context, param: dict) -> bool:
         """Eject 0-stock cards from slots 8..1 and fill empty slots until 开始战斗 lights up."""
         ctl = context.tasker.controller
@@ -603,6 +800,9 @@ class SelectPlants(CustomAction):
                 ok = self._run_squad_select(context, squad_target, param)
                 return CustomAction.RunResult(success=ok)
 
+            if self._to_bool(param.get("无尽编队核对并开始")):
+                return CustomAction.RunResult(success=self._verify_squad_and_start(context, argv, param))
+
             if self._to_bool(param.get("无尽清理零库存补位")):
                 ok = self._run_zero_stock_cleanup(context, param)
                 return CustomAction.RunResult(success=ok)
@@ -682,6 +882,8 @@ class SelectPlants(CustomAction):
             # 选完后是否自己回顶（关掉则保持当前滚动位置）
             backtop_after = self._to_bool(param.get("选后回顶", True))
 
+            strict_outer = (endless_mode and bool(os.environ.get("MAAPVZ_IOS_RUNTIME_CONFIG"))
+                            and self._to_bool(param.get("品质补卡")))
             # 解析每个目标 -> (中文名, 英文名, 品质, 模板列表, 有效槽位roi)
             targets = []
             for zh in plants:
@@ -703,6 +905,12 @@ class SelectPlants(CustomAction):
                       f"模板 {len(tpls)} 张"
                       f"{'：' + '、'.join(Path(t).name for t in tpls[:4]) if len(tpls) > 1 else ''}"
                       f"{' …' if len(tpls) > 4 else ''}）")
+            if self._to_bool(param.get("必须精确选卡")) and len(targets) != len(plants):
+                _wlog("精确编队重建：存在无模板植物，不跳过")
+                return CustomAction.RunResult(success=False)
+            if strict_outer and (len(targets) != len(plants) or not 1 <= len(plants) <= 80):
+                _wlog("局外选卡停止：必选植物清单或模板不完整，不补卡、不点确定")
+                return CustomAction.RunResult(success=False)
             if not targets and not fill_only:
                 print("[SelectPlants] 没有可执行的植物", file=sys.stderr, flush=True)
                 return CustomAction.RunResult(success=False)
@@ -754,7 +962,11 @@ class SelectPlants(CustomAction):
                     max_retry, max_slides,
                     watch_count=int(param.get("踩点数量", 3)),
                     backtop_extra=int(param.get(
-                        "回顶额外次数", self.ENDLESS_BACKTOP_EXTRA_STEPS)))
+                        "回顶额外次数", self.ENDLESS_BACKTOP_EXTRA_STEPS)),
+                    strict_frames=strict_outer)
+                if ok and strict_outer:
+                    from outer_gold import fill as fill_by_rarity
+                    ok = fill_by_rarity(self, context, ctl, len(targets), log=_wlog)
                 return CustomAction.RunResult(success=ok)
 
             # ---- 槽位状态：-1=跳过/未用 0=未就绪 1=已就绪 ----
@@ -775,6 +987,8 @@ class SelectPlants(CustomAction):
             #   （屏数 < 当前屏数 -> 它在上方 -> 轮到它先回顶，不往下白滑）。
             prev_slides = 0
             seen_depth = {}
+            seconds = float(param.get("恢复总时限秒") or 0)
+            deadline = time.monotonic() + seconds if seconds > 0 else None
             for i, tgt in enumerate(targets):
                 si = off + i                      # 绝对槽位下标（0-based）
                 if si >= slot_limit:
@@ -820,7 +1034,7 @@ class SelectPlants(CustomAction):
                     post_click_wait, sim_threshold, backoff_frames,
                     max_retry, max_slides, verify, scales,
                     start_slide_count=prev_slides,
-                    watch_targets=watch_targets, watch_seen=seen_depth)
+                    watch_targets=watch_targets, watch_seen=seen_depth, deadline=deadline)
                 if placed:
                     if si < len(slot_done):
                         slot_done[si] = True
@@ -1112,7 +1326,7 @@ class SelectPlants(CustomAction):
             slot_roi, slot_xy, backtop, swipe, threshold,
             post_swipe_wait, post_click_wait, sim_threshold,
             backoff_frames, max_retry, max_slides, verify=True, scales=None,
-            start_slide_count=0, watch_targets=None, watch_seen=None):
+            start_slide_count=0, watch_targets=None, watch_seen=None, deadline=None):
         """返回 (该槽是否已正确放入目标植物, 本植物结束时累计下滑屏数)。
 
         三个计数器分工（2026-10-03 改版）：
@@ -1161,7 +1375,7 @@ class SelectPlants(CustomAction):
               f"{[w['zh'] for w in watch_targets] or '（无）'}")
 
         while retry <= max_retry and bounce_run < max_retry:
-            if self._stopped(context):
+            if (deadline is not None and time.monotonic() >= deadline) or self._stopped(context):
                 return False, slide_count
             # ---- 每次"识别"前先截图当前画面 ----
             img = self._screen(ctl)
@@ -1252,6 +1466,11 @@ class SelectPlants(CustomAction):
                                                   slot_roi, scales=scales)
                     slot_hit = slot_score >= slot_thr
                     ok = slot_hit
+                # 重建模式需要真实送入正确槽位；点到零库存时只弹名称也不算成功。
+                if deadline is not None:
+                    slot_score = self._slot_score(img2, tgt["templates"], slot_roi, scales=scales)
+                    slot_hit = slot_score >= 0.90
+                    ok = ok and slot_hit
                 print(f"[SelectPlants] 核对 #{slot_index+1}: "
                       f"ocr='{ocr_text}' ocr_hit={ocr_hit} slot_hit={slot_hit} -> ok={ok}",
                       file=sys.stderr, flush=True)
@@ -1611,7 +1830,7 @@ class SelectPlants(CustomAction):
                             backtop, threshold, scales, post_swipe_wait,
                             click_gap, sim_threshold, backoff_frames,
                             max_retry, max_slides, watch_count=3,
-                            backtop_extra=None):
+                            backtop_extra=None, strict_frames=False):
         """无尽局外 80 选卡（「选择挑战植物」界面，无文本、无核对手段）。
 
         ★ 严格按「植物列表」顺序选取（2026-10 改）：
@@ -1679,13 +1898,19 @@ class SelectPlants(CustomAction):
         #   - 触底反弹【不算失败次数】，只有连续 max_retry 次触底都没选中才放弃。
         # ★ 2026-10-29 加顺路踩点：每帧顺带记录后面 watch_count 个在第几屏出现过；
         #   当前目标没找到且记录显示它在上方 -> 先回顶，别白滑到底。
+        empty_frames = 0
         while pending and bounce_run < max_retry:
             if self._stopped(context):
                 return False
             img = self._screen(ctl)
             if img is None:
+                empty_frames += 1
+                if strict_frames and empty_frames >= 3:
+                    _wlog("局外选卡连续三次无画面；保留现场，不点确定")
+                    return False
                 time.sleep(0.3)
                 continue
+            empty_frames = 0
             frame += 1
 
             # ---- 顺路踩点：只记不点（后面 watch_count 个未选的）----

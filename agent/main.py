@@ -49,6 +49,7 @@ import get_ui # noqa: F401
 
 
 if _ios_runtime_cfg:
+    sys.path.insert(0, str(current_script_dir.parent))  # shared iOS-only menu verifier
     BatchSwipe.configure_runtime_coords(_ios_runtime_cfg)
 else:
     BatchSwipe.load_coords('./assets/resource/coords.json')

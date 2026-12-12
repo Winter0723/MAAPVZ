@@ -207,6 +207,7 @@ class Session:
 
         child_env = os.environ.copy()
         child_env["MAAPVZ_PLATFORM"] = "ios"
+        child_env["MAAPVZ_IOS_RUNNER_PID"] = str(os.getpid())
         if self.runtime_coords_path.is_file():
             child_env["MAAPVZ_IOS_RUNTIME_CONFIG"] = str(self.runtime_coords_path)
 

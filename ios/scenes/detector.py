@@ -30,9 +30,9 @@ BASE_SCENE_ORDER: Tuple[str, ...] = (
     "selection",
     "battle_preview",
     "battle_setup",
+    "settlement",  # a victory overlay leaves the battlefield HUD visible underneath
     "battle",
     "supply",
-    "settlement",
     "restart",
 )
 
@@ -140,7 +140,14 @@ class SceneDetector:
             return hit_count
 
         base_matched = False
-        if scenes is None and preferred_base and preferred_base in BASE_SCENE_ORDER:
+        # Before reusing battle, check the existing victory-title anchor on THIS same
+        # frame. The visible HUD remains technically valid behind a victory overlay.
+        # Never perform another USB capture or touch from scene classification.
+        if scenes is None and preferred_base == "battle":
+            hc = _eval_scene("settlement")
+            if hc is not None and hc >= required["settlement"]:
+                base_matched = True
+        if not base_matched and scenes is None and preferred_base and preferred_base in BASE_SCENE_ORDER:
             hc = _eval_scene(preferred_base)
             if hc is not None and hc >= required[preferred_base]:
                 base_matched = True

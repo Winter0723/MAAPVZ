@@ -283,8 +283,8 @@ class IOSPlatformController(CustomController, ControllerEventSink):
         validate_landscape(size)
         validate_point_bounds(Point(float(x), float(y), CoordSpace.FRAME), size)
 
-    def _send(self, method: Any, *args: Any) -> bool:
-        if self.error:
+    def _send(self, method: Any, *args: Any, release_contact: bool = False) -> bool:
+        if self.error and not release_contact:
             return False
         sched_ns = time.perf_counter_ns()
         gap_ms = (
@@ -296,6 +296,18 @@ class IOSPlatformController(CustomController, ControllerEventSink):
         if self.dry_run:
             self.dry_run_actions.append((method.__name__, args))
             ok = True
+        elif release_contact and self.error:
+            # Cleanup is the only input still permitted after a fatal error.
+            # Never enqueue a retry after a timeout: the original may still finish.
+            if not bool(getattr(self.native, "connected", True)):
+                return False
+            deadline = time.monotonic() + 1.0
+            job = method(*args)
+            while not job.done:
+                if time.monotonic() >= deadline:
+                    return False
+                time.sleep(0.01)
+            ok = bool(job.succeeded)
         else:
             ok = bool(method(*args).wait().succeeded)
         end_ns = time.perf_counter_ns()
@@ -367,7 +379,7 @@ class IOSPlatformController(CustomController, ControllerEventSink):
         with self.lock:
             if contact not in self.contacts:
                 return False
-            ok = self._send(self.native.post_touch_up, int(contact))
+            ok = self._send(self.native.post_touch_up, int(contact), release_contact=True)
             if ok:
                 del self.contacts[contact]
                 self.contact_snapshots.pop(contact, None)

@@ -220,7 +220,7 @@ print("P52_COOLDOWN_OK")
             self.assertEqual(proc.returncode, 0, proc.stderr + proc.stdout)
             self.assertIn("P52_COOLDOWN_OK", proc.stdout)
 
-    def test_ios_outer_pick_trims_to_essential_plants_and_uses_oneclick(self) -> None:
+    def test_ios_outer_pick_keeps_essentials_and_uses_rarity_fill(self) -> None:
         script = f"""
 import json, os, sys
 sys.path.insert(0, {str(ROOT)!r})
@@ -250,7 +250,7 @@ param_android = json.loads(pick_android["custom_action_param"])
 assert len(param_android["植物列表"]) == 80, len(param_android["植物列表"])
 assert "next" not in pick_android, pick_android
 
-# 2. iOS mode (MAAPVZ_IOS_RUNTIME_CONFIG set): trims to 14 essential plants + next -> 一键选择
+# 2. iOS mode (MAAPVZ_IOS_RUNTIME_CONFIG set): selects 14 essential plants then fills by rarity without 一键选择
 os.environ["MAAPVZ_IOS_RUNTIME_CONFIG"] = "1"
 calls.clear()
 runtime._apply_outer_pick(_FakeCtx(), js)
@@ -258,7 +258,14 @@ assert len(calls) == 1
 pick_ios = calls[0][runtime.NODE_OUTER_PICK]
 param_ios = json.loads(pick_ios["custom_action_param"])
 assert param_ios["植物列表"] == expected_14, param_ios["植物列表"]
-assert pick_ios.get("next") == [runtime.NODE_OUTER_ONECLICK], pick_ios
+assert param_ios.get("品质补卡") is True
+assert pick_ios.get("next") == [runtime.NODE_OUTER_CONFIRM], pick_ios
+# Legacy auto with no explicit outer list can still infer required squads.
+js.outer_pick_plants = []
+calls.clear()
+runtime._apply_outer_pick(_FakeCtx(), js)
+derived = json.loads(calls[0][runtime.NODE_OUTER_PICK]["custom_action_param"])
+assert set(derived["植物列表"]) == set(expected_14) and derived["品质补卡"] is True
 print("P52_OUTER_PICK_OK")
 """
         proc = subprocess.run(

@@ -1,0 +1,38 @@
+{
+  "frame_space": [
+    1558,
+    720
+  ],
+  "sample_count": 30,
+  "method": "native same controller, 5 ms status polling; not a test of a separate channel",
+  "metrics": {
+    "capture_only.submit_ms": {
+      "n": 30,
+      "p50": 0.024,
+      "p95": 0.217,
+      "p99": 0.45,
+      "max": 0.45
+    },
+    "capture_only.total_ms": {
+      "n": 30,
+      "p50": 572.752,
+      "p95": 932.257,
+      "p99": 995.361,
+      "max": 995.361
+    },
+    "capture_only.frame_read_ms": {
+      "n": 30,
+      "p50": 3.065,
+      "p95": 4.953,
+      "p99": 5.24,
+      "max": 5.24
+    },
+    "capture_only.classify_ms": {
+      "n": 30,
+      "p50": 1.597,
+      "p95": 3.088,
+      "p99": 3.208,
+      "max": 3.208
+    }
+  }
+}

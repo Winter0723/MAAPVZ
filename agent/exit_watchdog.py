@@ -283,6 +283,13 @@ def arm(AgentServer=None) -> None:
               "（宿主生命周期由外壳管理）", file=sys.stderr, flush=True)
         return
     chain = _ancestor_chain()
+    owner = os.environ.get("MAAPVZ_IOS_RUNNER_PID", "")
+    if os.environ.get("MAAPVZ_PLATFORM") == "ios" and owner.isdecimal():
+        # A detached iOS runner owns this child. Its transient launch shell and
+        # Codex host may exit while the actual runner is still active.
+        _dev_mode = False
+        _start_ancestor_watch([(pid, name) for pid, name in chain if pid == int(owner)])
+        return
     _start_ancestor_watch(chain)
 
     if _IS_WINDOWS and any("code" in name.lower() for _pid, name in chain):
