@@ -192,6 +192,12 @@ def scene_overrides(nodes, size, reference):
                 if rule == "share-card":
                     # Keep the original card target inside its template search box.
                     reason = "卡片模板和卡片内目标共用居中锚点"
+            elif rule == "training-world":
+                # Only the centered island shows a title. Tapping the text itself
+                # does not enter the world. Keep PI's enabled flag and OCR aliases.
+                update = {"roi": box([648, 458, 260, 59], 1558),
+                          "target": box([770, 323, 22, 24], 1558)}
+                reason = "居中识别训练世界名称，点击名称上方的岛屿，沿用童话森林真机落点"
             elif rule == "palace-day":
                 update = {"roi": box([841, 63, 363, 64], 1558, "right")}
                 reason = "地宫局内标题与颜色过滤器同区，覆盖右侧关数"

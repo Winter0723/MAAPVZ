@@ -160,6 +160,16 @@ class DesktopLog(NodeLog):
             return
         if noti_type == NotificationType.Succeeded:
             self.names.append(name)
+            # Native PipelineTask skips recognition (and its callbacks) on a
+            # failed capture. Verify the stream before handing the graph back.
+            if name == "无尽挑战_加载作业集代码" and self._entry == ENDLESS_ENTRY:
+                tasker = context.tasker
+                if tasker.stopping:
+                    return
+                try:
+                    self.session.desktop_capture.endless_frame(tasker)
+                except Exception as exc:
+                    print(f"[iOS] 作业集加载后无法取得新画面，{exc}", file=sys.stderr)
             return
         if noti_type != NotificationType.Starting:
             return
@@ -188,7 +198,13 @@ class DesktopLog(NodeLog):
                 missing = self.session.unadapted_nodes[name]
                 raise RuntimeError(f"[SafetyGate] 缺少坐标适配 {missing}")
             if kind in ("Click", "LongPress", "Swipe", "MultiSwipe", "InputText", "TouchDown"):
-                frame = ctrl.post_screencap().wait().get()
+                capture = ctrl.post_screencap().wait()
+                if not capture.succeeded:
+                    reason = "触控前截图失败，禁止使用旧画面"
+                    if getattr(self.session, "desktop_capture", None):
+                        self.session.desktop_capture.error = reason
+                    raise RuntimeError(reason)
+                frame = capture.get()
                 if classify_frame(frame) != "normal" or frame.shape[:2] != self.session.frame_shape:
                     raise RuntimeError("过渡画面、锁屏或分辨率发生变化")
                 self._observe_calendar(name, frame)
@@ -211,6 +227,8 @@ class DesktopResults(TaskerEventSink):
         sink = self.sink
         if noti_type == NotificationType.Starting:
             sink.session.has_action_sink = False
+            sink.session.startup_error = None
+            sink.session.desktop_capture = None
             sink.names.clear()
             sink.reco_hits.clear()
             sink.unadapted_blocked_count = 0
@@ -221,6 +239,12 @@ class DesktopResults(TaskerEventSink):
             executed_nodes=sink.names, reco_hits=sink.reco_hits,
             unadapted_blocked_count=sink.unadapted_blocked_count,
         )
+        capture = getattr(sink.session, "desktop_capture", None)
+        startup_error = getattr(sink.session, "startup_error", None)
+        cause = startup_error or getattr(capture, "error", None)
+        if cause:
+            result.update(business_status="FAILED", reason=cause,
+                          completion_rule="initialization_failed" if startup_error else "capture_failed")
         print(f"[iOS] {title} {result['business_status']} {result['reason']}", file=sys.stderr)
         result.update(executed_nodes=sink.names, reco_hits=sink.reco_hits,
                       blocked_count=sink.unadapted_blocked_count)

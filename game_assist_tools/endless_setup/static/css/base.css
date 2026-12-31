@@ -230,12 +230,23 @@ h1 small { font-size:14px; font-weight:400; color:#888; }
     user-select:none; -webkit-user-drag:none; pointer-events:none;
 }
 
+/* 链条类型沿用旧棋盘颜色，和链号、名称、执行位置无关。 */
+[data-chain-type="once"] { --chain-bg:#cbd5e1; --chain-ink:#475569; }
+[data-chain-type="loop"] { --chain-bg:#1e293b; --chain-ink:#fff; }
+[data-chain-type="end"] { --chain-bg:#dc2626; --chain-ink:#fff; }
+[data-chain-type="unused"] { --chain-bg:#fff; --chain-ink:#64748b; }
+select[data-chain-type], select option[data-chain-type]:not(:disabled) {
+    background-color:var(--chain-bg); color:var(--chain-ink);
+}
+select[data-chain-type="unused"] { box-shadow:inset 0 0 0 1px #cbd5e1; }
+select[data-chain-type] option:disabled { background:#f1f5f9; color:#64748b; }
+
 /* 种植序号角标：右上角小圆点数字 */
 .cell .job-seq {
     position:absolute; right:-2px; top:-2px;
     min-width:12px; height:12px; line-height:12px;
     padding:0 2px; border-radius:6px;
-    background:#1e293b; color:#fff;
+    background:var(--chain-bg); color:var(--chain-ink);
     font-size:8px; font-weight:700; text-align:center;
     box-shadow:0 1px 2px rgba(0,0,0,.35);
     z-index:5; pointer-events:none; box-sizing:border-box;
@@ -245,14 +256,7 @@ h1 small { font-size:14px; font-weight:400; color:#888; }
 .cell.job-n8 .job-seq, .cell.job-n9 .job-seq {
     min-width:10px; height:10px; line-height:10px; font-size:7px; right:-1px; top:-1px;
 }
-/* 单次形态：序号底色变灰；循环为默认深色 */
-.cell .job-seq.job-seq-once {
-    background:#cbd5e1; color:#475569; box-shadow:0 1px 2px rgba(0,0,0,.18);
-}
-/* 收尾形态：序号底色变红 */
-.cell .job-seq.job-seq-end {
-    background:#dc2626; color:#fff; box-shadow:0 1px 2px rgba(0,0,0,.35);
-}
+.cell .job-seq[data-chain-type="once"] { box-shadow:0 1px 2px rgba(0,0,0,.18); }
 
 /* ================= 种植顺序链条（拖动整块，决定先种哪个槽） ================= */
 .seq-chain {
@@ -404,11 +408,9 @@ h1 small { font-size:14px; font-weight:400; color:#888; }
 
 /* ---- 槽位芯片上的形态角标 ---- */
 .slot-mode-badge {
-    font-size:10px; line-height:14px; padding:0 4px; border-radius:7px;
-    background:#dbeafe; color:#1d4ed8; font-weight:700;
+    font-size:12px; line-height:14px; padding:0 4px; border-radius:7px;
+    font-weight:700;
 }
-.slot-mode-badge.is-once { background:#e2e8f0; color:#475569; }
-.slot-mode-badge.is-end { background:#dcfce7; color:#15803d; }
 
 /* ---- 收尾参数面板（棋盘下侧，收尾落子时才显示）---- */
 .end-params {
@@ -661,7 +663,7 @@ select, input[type="text"], input[type="number"] { padding:3px 8px; border:1px s
 #jobSlots > :is([data-state="inherit"], [data-state="blocked"]) { opacity: .55; }
 #jobSlots > [data-state="blocked"] { border-style: dashed; }
 #jobSlots .slot-name { font-size: 12px; white-space: nowrap; }
-#jobSlots [data-act] { font-size: 12px; color: #2d7aff; padding: 0 2px; flex: 0 0 auto; }
+#jobSlots :is([data-act="pick"], [data-act="del"]) { font-size: 12px; color: #2d7aff; padding: 0 2px; flex: 0 0 auto; }
 #jobSlots [data-act="del"] { font-size: 11px; color: #ef4444; }
 #jobSlots [data-state="blocked"] [data-act="del"] { color: #2d7aff; }
 #jobSlots .job-slot-armed { animation: jobPulse 1.3s ease-in-out infinite; }
@@ -729,10 +731,8 @@ select, input[type="text"], input[type="number"] { padding:3px 8px; border:1px s
 #cellDetail .cd-name { font-size:12px; color:#1e293b; }
 #cellDetail .cd-mode {
     font-size:9px; font-weight:700; padding:0 4px; line-height:13px; border-radius:4px;
-    background:#dbeafe; color:#1d4ed8; flex:0 0 auto;
+    background:var(--chain-bg); color:var(--chain-ink); flex:0 0 auto;
 }
-#cellDetail .cd-mode-once { background:#e2e8f0; color:#475569; }
-#cellDetail .cd-mode-end { background:#fee2e2; color:#b91c1c; }
 #cellDetail .cd-meta { font-size:10px; color:#94a3b8; margin-left:auto; white-space:nowrap; }
 
 /* 尊重「减少动态效果」系统设置 */
@@ -990,10 +990,8 @@ body.m-app .supply-stage { min-height: calc(var(--sc-card-w) * var(--sc-card-rat
 #cellQueueModal .cq-ghead { display: flex; align-items: center; gap: 7px; margin-bottom: 7px; }
 #cellQueueModal .cq-gtag {
     font-size: 10px; font-weight: 700; padding: 1px 7px; border-radius: 5px;
-    background: #e0f2fe; color: #0369a1;
+    background: var(--chain-bg); color: var(--chain-ink);
 }
-#cellQueueModal .cq-gtag.k-once { background: #e2e8f0; color: #475569; }
-#cellQueueModal .cq-gtag.k-end { background: #fee2e2; color: #b91c1c; }
 #cellQueueModal .cq-gcount { font-size: 10px; color: #94a3b8; }
 #cellQueueModal .cq-ghint { font-size: 10px; color: #cbd5e1; margin-left: auto; }
 #cellQueueModal .cq-grid {
@@ -1026,12 +1024,10 @@ body.m-app .supply-stage { min-height: calc(var(--sc-card-w) * var(--sc-card-rat
 #cellQueueModal .cq-seq {
     position: absolute; right: -3px; bottom: -3px;
     min-width: 15px; height: 15px; padding: 0 3px; box-sizing: border-box;
-    border-radius: 5px; background: #2d7aff; color: #fff;
+    border-radius: 5px; background: var(--chain-bg); color: var(--chain-ink);
     font-size: 9px; line-height: 15px; text-align: center; font-weight: 700;
     box-shadow: 0 1px 2px rgba(15,23,42,.3);
 }
-#cellQueueModal .cq-seq.k-once { background: #64748b; }
-#cellQueueModal .cq-seq.k-end { background: #dc2626; }
 #cellQueueModal .cq-x {
     position: absolute; right: -4px; top: -4px;
     width: 14px; height: 14px; border-radius: 50%;
@@ -1827,7 +1823,7 @@ body.m-app .supply-stage { min-height: calc(var(--sc-card-w) * var(--sc-card-rat
 }
 .job-block-target select {
     flex: 1; min-width: 0; min-height: 40px; padding: 6px 8px;
-    border: 1px solid #94a3b8; border-radius: 8px; background: #fff; color: inherit; font: inherit;
+    border: 1px solid #94a3b8; border-radius: 8px; font: inherit;
 }
 body.m-app .job-block-target select { min-height: 44px; font-size: 16px; }
 #genPicker .gp-foot {
@@ -2311,7 +2307,7 @@ body.m-app #jobOverviewModal .ov-panel {
 #boardMoreList .bml-item .bml-desc { font-size: 10px; color: #94a3b8; margin-top: 2px; }
 #boardMoreList .bml-item .bml-badge {
     flex: 0 0 auto; font-size: 10px; padding: 1px 6px; border-radius: 6px;
-    background: #ffedd5; color: #c2410c; font-weight: 700; white-space: nowrap;
+    background: var(--chain-bg); color: var(--chain-ink); font-weight: 700; white-space: nowrap;
 }
 
 /* ============ 参数弹窗里的参数行 ============ */
@@ -3582,7 +3578,7 @@ body.m-app #mSlotStrip::-webkit-scrollbar { display: none; }
 }
 #mSlotStrip .m-slot-btn.m-slot-on { border-color: #2d7aff; box-shadow: 0 0 0 2px rgba(45, 122, 255, .22); }
 #mSlotStrip .m-slot-btn.m-slot-empty { border-style: dashed; color: #94a3b8; }
-/* 形态角标（1× 单次 / ⟳ 循环 / 🚩 收尾）——「重复点击切链条」的结果看得见 */
+/* 落子去向角标，与链条选择框中的序号对应。 */
 #mSlotStrip .m-slot-mode {
     position: absolute; right: 2px; top: 2px;
     min-width: 14px; height: 13px; line-height: 13px;
@@ -3590,8 +3586,6 @@ body.m-app #mSlotStrip::-webkit-scrollbar { display: none; }
     font-size: 8px; font-weight: 700; text-align: center;
     background: #2563eb; color: #fff;
 }
-#mSlotStrip .m-slot-mode.m-mode-once { background: #94a3b8; }
-#mSlotStrip .m-slot-mode.m-mode-end { background: #dc2626; }
 
 /* 全屏的植物选择器 / 局外选卡必须压在底部导航**上面**
    （它们原来的 z-index 是 9999，会被导航 10050 盖住一条，关闭按钮就在那条里） */
@@ -3629,22 +3623,17 @@ body.m-app #seqDrawer { padding-bottom: 56px; }
 #mSlotSheet .mss-danger { background: #fef2f2; border-color: #fecaca; color: #dc2626; }
 #mSlotSheet .mss-cancel { background: #fff; border-color: #e2e8f0; color: #64748b; font-weight: 500; }
 
-/* ---- 「● 有未保存改动」胶囊（45-jobset-dirty.js）----
-   本地缓存是自动存的，但**写回作业集文件必须手点 💾** —— 界面上原本完全看不出来。
-   点它 = 直接保存（复用 jobSave）。只在脏的时候出现，干净时 display:none。 */
+/* 「● 有未保存改动」只读提示（45-jobset-dirty.js）。 */
 #jobDirtyBadge {
     display: none; position: fixed; left: 10px; bottom: 10px; z-index: 10045;
     align-items: center; gap: 6px; padding: 7px 13px;
-    border-radius: 999px; cursor: pointer; font-family: inherit;
+    border-radius: 999px; pointer-events: none; font-family: inherit;
     background: #fff7ed; border: 1px solid #fdba74; color: #c2410c;
     font-size: 12px; font-weight: 700;
     box-shadow: 0 4px 14px rgba(15, 23, 42, .18);
     animation: jobFadeIn .16s ease-out both;
 }
 #jobDirtyBadge.on { display: flex; }
-#jobDirtyBadge:active { background: #ffedd5; }
-/* 手机上让开底部导航 */
-body.m-app #jobDirtyBadge { bottom: 70px; }
 
 /* ============================================================
    植物选择器 / 局外选卡：行内样式搬进 CSS（2026-11-02）
@@ -4311,23 +4300,8 @@ body.m-app #jobFrontendAsk {
 }
 body.m-app #battlePreModal .bp-panel { width: 100vw; max-width: 100vw; border-radius: 16px 16px 0 0; }
 
-/* 两种顺序页共用实际执行路线入口。 */
+/* 种植顺序与有机星图。 */
 #jobBlockEditor:not(.open) { display: none; }
-button.job-block-link {
-    display: flex; align-items: center; gap: 12px; min-width: 0; flex: none; cursor: pointer;
-    font: inherit; text-align: left; margin: 10px 12px 0; padding: 10px 12px; border-radius: 12px;
-    background: #ebf6ee; color: #186042; border: 1px solid #bfddcd;
-}
-.job-block-link strong { font-size: 14px; white-space: nowrap; }
-.job-block-link small { flex: 1; font-size: 12px; text-overflow: ellipsis; overflow: hidden; white-space: nowrap; }
-.job-block-link::after { content: '›'; font-size: 22px; line-height: 1; }
-.job-block-link:hover { filter: brightness(.95); }
-#seqDrawer .job-block-link.custom + .seq-drawer-tip { font-size: 0; }
-#seqDrawer .job-block-link.custom + .seq-drawer-tip::after {
-    content: '这里仅调整动作来源的顺序。要改变执行顺序，请点上方「自由编排」。';
-    color: #426652; font-size: 12px;
-}
-body.m-app .job-block-link { margin: 6px 10px 0; min-height: 44px; }
 .job-block-sky { position: absolute; inset: 0; overflow: hidden; background: radial-gradient(ellipse at center,#1a3934,#081917); }
 .job-block-sky canvas { display: block; width: 100%; height: 100%; position: absolute; inset: 0; cursor: grab; touch-action: none; outline-offset: -3px; }
 .job-block-sky .jb-labels { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }

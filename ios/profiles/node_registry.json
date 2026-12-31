@@ -2,7 +2,12 @@
   "version": 1,
   "description": "Unified iOS node adaptation registry recording verification status and evidence.",
   "nodes": {
-    "无尽挑战_收尾重开": {
+    "无尽挑战_收尾等待继续": {
+      "status": "verified-offline",
+      "evidence": "ios/tests/fixtures/replay/endless-win.png",
+      "reason": "MaaFramework 离线回放确认胜利画面进入等待继续分支，未点击暂停"
+    },
+    "无尽挑战_收尾点击暂停": {
       "status": "verified-offline",
       "evidence": "ios/tests/fixtures/replay/pause-click-anchor.png",
       "reason": "MaaFramework 离线回放命中暂停按钮 (1494,16,46,44)"

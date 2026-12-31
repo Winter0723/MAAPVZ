@@ -33,9 +33,10 @@
   "points": {
     "selection_start_battle": {"ref_point": [1438, 673], "strategy": "right", "status": "verified-offline"},
     "selection_clear_cards": {"ref_point": [148, 674], "strategy": "left", "status": "verified-offline"},
+    "选卡_取消_槽3": {"ref_point": [151, 259], "strategy": "left", "status": "verified-live"},
     "selection_squad_tab": {"ref_point": [878, 360], "strategy": "center", "status": "verified-live"},
     "selection_plant_tab": {"ref_point": [878, 456], "strategy": "center", "status": "verified-offline"},
-    "selection_artifact_button": {"ref_point": [945, 224], "strategy": "center", "status": "verified-offline"},
+    "selection_artifact_button": {"ref_point": [922, 162], "strategy": "center", "status": "verified-live", "notes": "选卡页点击绿色双箭头，确认出现选择你的神器弹窗"},
     "squad_swipe_begin": {"ref_point": [586, 535], "strategy": "center", "status": "verified-live"},
     "squad_swipe_end": {"ref_point": [589, 147], "strategy": "center", "status": "verified-live"},
     "select_swipe_begin": {"ref_point": [354, 587], "strategy": "center", "status": "verified-offline"},

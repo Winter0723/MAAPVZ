@@ -280,6 +280,41 @@ def evaluate_task_outcome(
 
     # A recognition candidate is not proof that its reward action ran.
     pass_ev = [n for n in rule.get("pass_any", []) if n in nodes]
+    if entry == "碎片挑战_前置检查_ref":
+        # The two modes run in sequence. Only executed nodes count, never
+        # recognition probes, a money bag click or the legacy completion flag.
+        def fragment_result(status, rule_id, evidence, reason):
+            return dict(task=task_name, entry=entry, framework_status="OK",
+                        business_status=status, completion_rule=rule_id,
+                        evidence=evidence, reason=reason, returned_home=returned_home)
+
+        defeat, empty = "碎片挑战_战败_ref", "碎片挑战_未选目标_ref"
+        if defeat in nodes:
+            return fragment_result(TaskOutcome.FAILED, "fragment_defeat", [defeat], "碎片挑战战败")
+        if nodes and nodes[-1] == empty:
+            return fragment_result(TaskOutcome.SKIPPED, "fragment_no_selection", [empty], "未选择目标碎片")
+
+        # A double reward may go straight to the retry node, without a second confirmation.
+        start, retry = "碎片挑战_布阵开战_ref", "碎片挑战_再战_ref"
+        last_start = max((i for i, n in enumerate(nodes) if n == start), default=-1)
+        battle = nodes[last_start:] if last_start >= 0 else []
+        reward = next((n for n in battle if n in rule.get("reward_any", [])), None)
+        if reward and retry in battle[battle.index(reward) + 1:]:
+            pass_ev = [start, reward, retry]
+        else:
+            giant_skip, evil_skip = "碎片挑战_跳过巨人危机_ref", "碎片挑战_返回主界面_ref"
+            giant = [*rule.get("giant_exhausted_any", []), giant_skip]
+            evil = [*rule.get("evil_exhausted_any", []), evil_skip]
+            first = next((i for i, n in enumerate(nodes) if n in giant), None)
+            second = next((n for n in nodes[first + 1:] if n in evil), None) if first is not None else None
+            if not battle and second and returned_home:
+                evidence = [nodes[first], second]
+                if giant_skip in evidence or evil_skip in evidence:
+                    return fragment_result(TaskOutcome.SKIPPED, "fragment_no_target", evidence, "未找到目标碎片")
+                return fragment_result(TaskOutcome.ALREADY_DONE, "fragment_exhausted", evidence,
+                                       "巨人危机和邪恶入侵均无次数或尚未开放")
+            return fragment_result(TaskOutcome.UNCONFIRMED, "fragment_incomplete", nodes[-5:],
+                                   "未确认碎片挑战结算或两种模式的检查结果")
     if task_name == "刷胜场/金币(beta)":
         # Settlement and replay nodes can run multiple times for one battle.
         # Count only an ordered attempt -> settlement -> return to that stage's map.

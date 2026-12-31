@@ -86,6 +86,27 @@ class Session:
                     overrides.get(name, {}).pop(field, None)
         return overrides
 
+    def adapt_fragment_options(self, entry, size, overrides, context=None):
+        """Center the selected wish-pool description after PI has chosen its recognizers."""
+        if entry != "碎片挑战_前置检查_ref":
+            return
+        # MXU exposes normalized v2 nodes. The CLI will submit flat PI overrides
+        # after loading the resource, so update that map directly in this case.
+        lookup = context.get_node_data if context is not None else overrides.get
+        regions = {}
+        for name in self._original_nodes["碎片挑战_匹配目标_ref"]["body"]["any_of"]:
+            node = lookup(name) or {}
+            recognition = node.get("recognition")
+            params = node
+            if isinstance(recognition, dict):
+                params = recognition.get("param", {})
+                recognition = recognition.get("type")
+            roi = params.get("roi")
+            if recognition == "OCR" and isinstance(roi, list) and len(roi) == 4 and roi[2] > 0:
+                regions[name] = {"_ios_strategy": "center", "roi": roi}
+        translated = self.resource_adapter.translate_override_map(regions, size, ref_size=Size(1280, 720))
+        merge_nodes(overrides, translated)
+
     def on_transition(self, reason: str, frame_size: Size | None = None) -> None:
         self.layout_provider.invalidate()
         self.scene_resolver.reset_hold()
@@ -497,6 +518,7 @@ def main():
             session.on_transition("before-task", frame_size)
 
             session.load(frame_size, logical=True, roots=catalog.resources)
+            session.adapt_fragment_options(item.entry, frame_size, item.override)
             session.start_agent()
             logging.info("执行 %s，入口 %s", item.name, item.entry)
             session.capture("task-before")

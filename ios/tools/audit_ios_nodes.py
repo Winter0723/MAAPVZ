@@ -89,6 +89,7 @@ KNOWN_ADAPTED_CUSTOM = {
     "CreateYardOCRLevelID",
     "CreateYardInputLevelID",
     "OpenJobEditor",
+    "FragmentRankFilter",
 }
 
 
@@ -673,13 +674,12 @@ def run_audit(*, write_files: bool = True, check_upstream: bool = False) -> Tupl
                        ios_override="ios/profiles/measurements")
         elif name in adapter.mapping_basis:
             if not row["geom_fields"]:
-                row["geom_fields"] = ["custom_action_param.ios_points"]
+                row["geom_fields"] = [key for key in ("roi", "target") if key in resolved[name]] or [
+                    "custom_action_param.ios_points"]
             row.update(status="adapted", category="B:geometry", reason=adapter.mapping_basis[name],
                        ios_override="ios/profiles/scene_mapping.json")
         elif name in adapter.nested_rois and "recognition" in resolved.get(name, {}):
             reason = "嵌套识别区域按战斗坐标表、左侧卡槽或居中弹窗定位"
-            if name.startswith("神器_初始化_相机"):
-                reason = "以神器按钮为原点，按葫芦面板升高比例换算相机选项"
             row.update(status="adapted", category="B:geometry", geom_fields=["recognition.param.roi"],
                        reason=reason, ios_override="ios/calibration.py")
         elif row["category"].startswith("F:"):
@@ -747,6 +747,11 @@ def write_matrix(records, output, *, all_nodes=False):
                          pending="0", blocked_fields=""))
     for r in rows:
         name = r["node"]
+        if name not in by_name:
+            r.update(group="X", gate="", fields="", tasks="",
+                     basis="上游已移除该节点", verification="原版已移除",
+                     implementation="", override_1558x720="")
+            continue
         current = by_name[name]
         disabled = resolved.get(name, {}).get("enabled") is False
         status = current["status"]

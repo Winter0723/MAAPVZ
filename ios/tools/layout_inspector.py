@@ -736,7 +736,7 @@ def create_inspector_app(image_path: Optional[str] = None, udid: Optional[str] =
         state_holder["native_udid"] = target_udid
         return ctrl
     if state_holder["bgr"] is None:
-        sample = IOS_DIR / "runs" / "20261210-143258-862214" / "before.png"
+        sample = IOS_DIR / "tests/fixtures/replay/inspector-battle.png"
         if sample.is_file():
             state_holder["bgr"] = _normalize_to_720(_load_bgr_image(sample))
         else:

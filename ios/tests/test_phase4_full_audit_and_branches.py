@@ -22,7 +22,7 @@ from ios.resource_adapter import ResourceAdapter
 from ios.scenes import SceneResolver
 from ios.geometry import LayoutProvider
 from ios.tasks import NodeLog, write_failure_diagnostics
-from ios.tools.audit_ios_nodes import load_android_nodes, run_audit
+from ios.tools.audit_ios_nodes import load_android_nodes, load_ios_overrides, run_audit
 from ios.tools.layout_inspector import create_inspector_app
 
 
@@ -38,9 +38,18 @@ class Phase4FullAuditAndBranchTests(unittest.TestCase):
         self.assertEqual(parse_errors, [])
         self.assertEqual(issues, [])
         self.assertEqual(summary["unaudited_count"], 0)
-        self.assertGreater(summary["total_nodes"], 1400)
+        upstream, errors = load_android_nodes()
+        ios_nodes, _, _ = load_ios_overrides()
+        self.assertFalse(errors)
         by_name = {r["name"]: r for r in records}
-        for n in ("通用_重开_暂停", "通用_重开", "iOS_通用_重开_二次确认", "无尽挑战_收尾重开"):
+        self.assertEqual(set(by_name), upstream.keys() | ios_nodes.keys())
+        self.assertEqual(summary["total_nodes"], len(by_name))
+        self.assertGreaterEqual(len(by_name), 1227)
+        for name in ("碎片挑战_前置检查_ref", "碎片挑战_读描述_ref", "碎片挑战_布阵开战_ref"):
+            self.assertIn(name, by_name)
+        self.assertEqual(by_name["无尽挑战_收尾重开"]["status"], "reused")
+        for n in ("通用_重开_暂停", "通用_重开", "iOS_通用_重开_二次确认",
+                  "无尽挑战_收尾点击暂停", "无尽挑战_收尾等待继续"):
             self.assertIn(n, by_name)
             self.assertEqual(by_name[n]["status"], "verified-offline")
 
@@ -138,20 +147,52 @@ def _load_bgr(path: Path) -> np.ndarray:
 
 res = Resource()
 res.use_cpu()
-res.post_bundle(ROOT / "assets" / "resource").wait()
-res.post_bundle(ROOT / "ios" / "resources").wait()
-ov = ResourceAdapter().build_overrides(Size(1558, 720))
+from ios.tools.audit_ios_nodes import load_android_nodes
+assert res.post_bundle(ROOT / "assets" / "resource").wait().succeeded
+assert res.post_bundle(ROOT / "ios" / "resources").wait().succeeded
+ov = ResourceAdapter().task_overrides(load_android_nodes()[0], Size(1558, 720))
 assert res.override_pipeline(ov)
+
+# The pause icon remains visible under both dialogs. Replay actual next-list
+# priority and clicks against the three successive screenshots.
+replay = ROOT / "ios/tests/fixtures/replay"
+frames = [_load_bgr(replay / (name + ".png"))
+          for name in ("pause-click-anchor", "pause-menu", "restart-confirmation")]
+clicks = []
 
 class _BufCtrl(CustomController):
     def connect(self): return True
     def request_uuid(self): return "offline_replay"
-    def screencap(self): return np.zeros((720, 1558, 3), dtype=np.uint8)
+    def screencap(self): return frames[min(len(clicks), len(frames) - 1)].copy()
+    def get_features(self): return 0
+    def click(self, x, y):
+        clicks.append((x, y))
+        return len(clicks) <= 3
 
 ctrl = _BufCtrl()
-ctrl.post_connection().wait()
+assert ctrl.set_screenshot_use_raw_size(True) and ctrl.post_connection().wait().succeeded
 tasker = Tasker()
 assert tasker.bind(res, ctrl)
+
+dispatch, pause = "无尽挑战_收尾重开", "无尽挑战_收尾点击暂停"
+restart, confirm = "通用_重开", "iOS_通用_重开_二次确认"
+after, advance = "无尽挑战_收尾重开后确认", "无尽挑战_收尾等待继续"
+# Stop at the new anchor or victory hand-off, before the next level.
+override = {{dispatch: dict(enabled=True, timeout=3000),
+            after: dict(next=[]), advance: dict(next=[])}}
+job = tasker.post_task(dispatch, override).wait()
+trace = [node.name for node in job.get().nodes]
+assert job.succeeded and trace == [dispatch, pause, dispatch, restart, confirm, after], (trace, clicks)
+boxes = [(1494, 16, 46, 44), (723, 544, 110, 32), (867, 483, 109, 33)]
+assert len(clicks) == len(boxes), clicks
+for (x, y), (left, top, w, h) in zip(clicks, boxes):
+    assert left <= x < left + w and top <= y < top + h, clicks
+
+clicks.clear()
+frames[0] = _load_bgr(replay / "endless-win.png")
+job = tasker.post_task(dispatch, override).wait()
+trace = [node.name for node in job.get().nodes]
+assert job.succeeded and trace == [dispatch, advance] and not clicks, (trace, clicks)
 
 def _hit(node_name: str, rel_img: str) -> bool:
     defn = res.get_node_object(node_name)
@@ -162,7 +203,7 @@ def _hit(node_name: str, rel_img: str) -> bool:
     r = d.nodes[-1].recognition if d and d.nodes else None
     return bool(r and r.hit)
 
-assert _hit("无尽挑战_收尾重开", "ios/tests/fixtures/replay/pause-click-anchor.png")
+assert not _hit(pause, "ios/tests/fixtures/replay/endless-win.png")
 assert _hit("通用_重开_暂停", "ios/tests/fixtures/replay/pause-click-anchor.png")
 assert _hit("通用_重开", "ios/tests/fixtures/replay/pause-menu.png")
 assert not _hit("iOS_通用_重开_二次确认", "ios/tests/fixtures/replay/pause-menu.png")
@@ -179,7 +220,8 @@ st, snap = resolver.resolve(_load_bgr(ROOT / "ios/tests/fixtures/replay/green-ef
 assert st.base_scene == "battle" and snap is not None
 print("REPLAY_OK")
 """
-        proc = subprocess.run([sys.executable, "-X", "utf8", "-c", script], capture_output=True, text=True, check=False)
+        proc = subprocess.run([sys.executable, "-X", "utf8", "-c", script], capture_output=True,
+                              text=True, encoding="utf8", timeout=60, check=False)
         self.assertEqual(proc.returncode, 0, proc.stderr + proc.stdout)
         self.assertIn("REPLAY_OK", proc.stdout)
 

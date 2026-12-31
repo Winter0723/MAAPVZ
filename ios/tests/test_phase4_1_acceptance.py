@@ -81,13 +81,40 @@ class Phase41AcceptanceAndNegativeTests(unittest.TestCase):
         records, _, _, _ = run_audit(write_files=False, check_upstream=True)
         by_name = {r["name"]: r for r in records}
         # Fragment_Challenge nodes sharing [Anchor]下一个动作 must NOT leak into 无尽挑战(beta)
-        frag_nodes = [r for r in records if "fragment_challenge/" in r["source_file"].casefold()]
+        frag_nodes = [r for r in records if "fragment_ref/" in r["source_file"].casefold()]
         self.assertTrue(frag_nodes)
         for r in frag_nodes:
             self.assertNotIn("无尽挑战(beta)", r["tasks"], f"Leaked into Endless: {r['name']}")
         # Real Endless nodes must still be present
         self.assertTrue(any("无尽挑战(beta)" in t for t in by_name["无尽挑战_收尾重开"]["tasks"]))
         self.assertTrue(any("无尽挑战(beta)" in t for t in by_name["通用_重开"]["tasks"]))
+
+    def test_fragment_counter_and_battle_anchors(self):
+        nodes, errors = load_android_nodes()
+        self.assertFalse(errors)
+        for width in (960, 1280, 1558, 1565):
+            with self.subTest(width=width):
+                ov = ResourceAdapter().task_overrides(nodes, Size(width, 720))
+                for mode, cx in (("巨人危机", 534), ("邪恶入侵", 837)):
+                    zero = ov[f"{mode}_识别次数0_ref"]["roi"]
+                    self.assertEqual(zero, ov[f"{mode}_识别次数非0_ref"]["roi"])
+                    # only_rec must see the digit alone, without the label or plus button.
+                    x, y, w, h = zero
+                    self.assertLessEqual(w, 32)
+                    self.assertTrue(y <= 546 < y + h)
+                    if width >= 1280:
+                        self.assertTrue(x <= cx + (width - 1558) // 2 < x + w)
+                # Both pages say 开始战斗. Keep each search over its own button.
+                for key, x, y in (
+                    ("碎片挑战_选卡页开始战斗_ref", width - 120, 673),
+                    ("通用动作_坚不可摧_开始战斗", width - 173, 114),
+                    ("碎片挑战_下一波_ref", width - 54, 219),
+                    ("碎片挑战_点击继续游戏_ref", 388, 341),
+                    ("碎片挑战_识别清空卡牌_ref", 148, 674),
+                ):
+                    left, top, w, h = ov[key]["roi"]
+                    self.assertTrue(0 <= left <= x < left + w <= width, key)
+                    self.assertTrue(0 <= top <= y < top + h <= 720, key)
 
     def test_reused_nodes_have_zero_fixed_geometry(self):
         records, _, _, _ = run_audit(write_files=False, check_upstream=False)

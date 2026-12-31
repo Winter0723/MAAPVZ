@@ -26,10 +26,22 @@ def main():
     image = np.ascontiguousarray(np.asarray(Image.open(ROOT / "ios/tests/fixtures/replay/home.png").convert("RGB"))[:, :, ::-1])
     clicks, replay = [], []
     class Offline(CustomController):
+        frames_before_outage = None
+        persistent_outage = False
+        connections = 0
+
         def start_app(self, intent): return True
-        def connect(self): return True
+        def connect(self):
+            self.connections += 1
+            if not self.persistent_outage:
+                self.frames_before_outage = None
+            return True
         def request_uuid(self): return "offline"
         def screencap(self):
+            if self.frames_before_outage is not None:
+                if self.frames_before_outage == 0:
+                    return np.empty((0, 0, 3), dtype=np.uint8)
+                self.frames_before_outage -= 1
             return image.copy()
         def touch_down(self, contact, x, y, pressure): return self.click(x, y)
         def touch_move(self, contact, x, y, pressure): return True
@@ -112,11 +124,33 @@ def main():
             return
         if (PKG / "jobs/current.json").exists():
             entry, load = "无尽挑战_前置检查_ref", "无尽挑战_加载作业集代码"
-            job = tasker.post_task(entry, {load: {"next": [], "custom_action_param": {
-                "重置": True, "起始关卡": 1}}}).wait()
-            assert job.succeeded and [n.name for n in job.get().nodes] == [entry, load], entry
-            assert not clicks
-            print("[iOS] OK stock JobSetLoad via jobs/current.json", file=sys.stderr)
+            route = {load: {"next": ["定位_在主界面"], "custom_action_param": {"重置": True}}}
+            # The stream stays down until the Agent reconnects the controller.
+            # Fail at entry, auto-count, or handoff to native recognition.
+            for outage in (None, 0, 1, 2):
+                connections = ctrl.connections
+                ctrl.frames_before_outage = outage
+                job = tasker.post_task(entry, route).wait()
+                names = [n.name for n in job.get().nodes]
+                assert job.succeeded and names == [entry, load, "定位_在主界面"], (outage, names)
+                assert ctrl.connections == connections + int(outage is not None), outage
+                assert not clicks
+                print("[iOS] OK stock JobSetLoad via jobs/current.json, outage", outage, file=sys.stderr)
+            ctrl.persistent_outage = True
+            ctrl.frames_before_outage = 1
+            connections = ctrl.connections
+            job = tasker.post_task(entry, route).wait()
+            report = path / f"task-{job.job_id}.json"
+            deadline = time.monotonic() + 3
+            while not report.exists() and time.monotonic() < deadline:
+                time.sleep(.05)
+            result = json.loads(report.read_text(encoding="utf8"))
+            assert result["business_status"] == "FAILED" and result["completion_rule"] == "capture_failed", result
+            assert "定位_在主界面" not in result["executed_nodes"] and not clicks, result
+            assert ctrl.connections == connections + 1
+            ctrl.persistent_outage = False
+            ctrl.frames_before_outage = None
+            print("[iOS] OK persistent capture failure stopped before recognition", file=sys.stderr)
         # Verify the success path too, so a permanently disabled controller cannot pass.
         assert not clicks
         entry = "iOS_模拟点击"

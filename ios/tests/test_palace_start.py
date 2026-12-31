@@ -71,6 +71,11 @@ class PalaceOpeningTests(unittest.TestCase):
         self.assertIn("iOS_地宫_返回地图", mode["all_of"])
         self.assertEqual([entry["recognition"] for entry in mode["all_of"][2:]],
                          ["ColorMatch", "ColorMatch"])
+        # The central clock changes with the selected mode (s1421 / s1408).
+        clock = mode["all_of"][-1]
+        for rgb in ((46, 205, 229), (148, 115, 220)):
+            self.assertTrue(any(all(a <= c <= b for a, c, b in zip(lo, rgb, hi))
+                                for lo, hi in zip(clock["lower"], clock["upper"])))
         self.assertEqual(self.nodes[name]["body"]["recognition"], "OCR")
         self.assertNotIn("all_of", self.ios["地宫2无尽_无尽模式"])
         self.assertNotIn("all_of", ResourceAdapter().task_overrides(self.nodes, Size(1280, 720))[name])

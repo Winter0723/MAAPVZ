@@ -202,6 +202,46 @@ class TestTaskOutcomeEvaluation(unittest.TestCase):
         )
         self.assertEqual(res["business_status"], TaskOutcome.ALREADY_DONE)
 
+    def test_fragment_ref_settlement_requires_executed_reward_and_retry(self):
+        start, retry = "碎片挑战_布阵开战_ref", "碎片挑战_再战_ref"
+        reward, double = "碎片挑战_确认奖励_ref", "碎片挑战_双倍领取_ref"
+        home, fail = "定位_在主界面", "碎片挑战_战败_ref"
+        for nodes, expected in (
+            ([start, reward, retry, home], TaskOutcome.PASS),
+            ([start, double, retry, home], TaskOutcome.PASS),
+            ([start, double, reward, retry], TaskOutcome.PARTIAL),
+            ([start, "碎片挑战_领取钱袋_ref", home], TaskOutcome.UNCONFIRMED),
+            ([start, retry, reward, home], TaskOutcome.UNCONFIRMED),
+            ([start, reward, retry, start, home], TaskOutcome.UNCONFIRMED),
+            ([start, reward, retry, start, fail], TaskOutcome.FAILED),
+        ):
+            with self.subTest(nodes=nodes):
+                result = evaluate_task_outcome(
+                    "碎片挑战(beta)", "碎片挑战_前置检查_ref", framework_ok=True,
+                    executed_nodes=nodes, reco_hits=[reward, retry, fail])
+                self.assertEqual(result["business_status"], expected)
+
+    def test_fragment_ref_checks_both_modes_before_skipping(self):
+        giant, evil = "巨人危机_识别次数0_ref", "邪恶入侵_尚未开放_ref"
+        skip_giant, skip_evil = "碎片挑战_跳过巨人危机_ref", "碎片挑战_返回主界面_ref"
+        home = "定位_在主界面"
+        for nodes, expected in (
+            (["碎片挑战_未选目标_ref"], TaskOutcome.SKIPPED),
+            ([giant, evil, home], TaskOutcome.ALREADY_DONE),
+            (["巨人危机_尚未开放_ref", "邪恶入侵_识别次数0_ref", home], TaskOutcome.ALREADY_DONE),
+            ([skip_giant, evil, home], TaskOutcome.SKIPPED),
+            ([giant, skip_evil, home], TaskOutcome.SKIPPED),
+            ([skip_giant, skip_evil, home], TaskOutcome.SKIPPED),
+            ([giant, home], TaskOutcome.UNCONFIRMED),
+            ([evil, giant, home], TaskOutcome.UNCONFIRMED),
+            ([giant, evil], TaskOutcome.UNCONFIRMED),
+        ):
+            with self.subTest(nodes=nodes):
+                result = evaluate_task_outcome(
+                    "碎片挑战(beta)", "碎片挑战_前置检查_ref", framework_ok=True,
+                    executed_nodes=nodes, reco_hits=[giant, evil])
+                self.assertEqual(result["business_status"], expected)
+
     def test_unknown_task_without_evidence_is_unconfirmed(self):
         res = evaluate_task_outcome(
             "未知任务",

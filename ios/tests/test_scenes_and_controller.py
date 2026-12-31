@@ -32,7 +32,7 @@ class SceneAndControllerTests(unittest.TestCase):
         provider = LayoutProvider()
         resolver = SceneResolver(provider)
 
-        battle_bgr = _load_bgr(IOS_DIR / "runs/20261210-143258-862214/before.png")
+        battle_bgr = _load_bgr(IOS_DIR / "tests/fixtures/replay/inspector-battle.png")
         st_b, snap_b = resolver.resolve(battle_bgr)
         self.assertEqual(st_b.base_scene, "battle")
         self.assertTrue(st_b.is_safe)
@@ -44,7 +44,7 @@ class SceneAndControllerTests(unittest.TestCase):
         self.assertEqual(snap_b2.revision, snap_b.revision)
 
         # Scene switch invalidates cache
-        sel_bgr = _load_bgr(IOS_DIR / "runs/20261210-143248-450541/before.png")
+        sel_bgr = _load_bgr(IOS_DIR / "tests/fixtures/replay/start-enabled.png")
         st_s, snap_s = resolver.resolve(sel_bgr)
         self.assertEqual(st_s.base_scene, "selection")
         self.assertIsNotNone(snap_s)
@@ -72,7 +72,7 @@ class SceneAndControllerTests(unittest.TestCase):
         for required_node in (
             "无尽挑战_进入到局内",
             "无尽挑战_局内识别boss关",
-            "无尽挑战_收尾重开",
+            "无尽挑战_战前动作_暂停",
             "通用_重开_暂停",
             "无尽挑战_识别开始战斗",
             "无尽挑战_识别开始战斗_清空卡牌",
@@ -112,7 +112,7 @@ class SceneAndControllerTests(unittest.TestCase):
             self.assertTrue(list(diag_dir.glob("diag_unknown_*.png")))
 
             # Composable battle + artifact_popup
-            battle_bgr = _load_bgr(IOS_DIR / "runs/20261210-143258-862214/before.png").copy()
+            battle_bgr = _load_bgr(IOS_DIR / "tests/fixtures/replay/inspector-battle.png").copy()
             with Image.open(IOS_DIR / "profiles/phone-wide/anchors/artifact_title.png") as anc:
                 anc_bgr = np.asarray(anc.convert("RGB"))[:, :, ::-1]
                 ah, aw = anc_bgr.shape[:2]

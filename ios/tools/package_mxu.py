@@ -77,7 +77,7 @@ def package(dest=OUTPUT, *, local_jobs=None, native_ios_dll=None, native_ios_sha
     }]
     pi["agent"]["child_args"] = ["-X", "utf8", "-u", "./agent/main.py"]
     shutil.copytree(ROOT / "agent", dest / "agent", dirs_exist_ok=True,
-                    ignore=shutil.ignore_patterns("*.pyc", "__pycache__", "debug"))
+                    ignore=shutil.ignore_patterns("*.pyc", "__pycache__", "debug", "*.log", "*.bak"))
     for name in ("profiles", "resources", "geometry", "scenes"):
         shutil.copytree(IOS / name, dest / "ios" / name, dirs_exist_ok=True,
                         ignore=shutil.ignore_patterns("projected_*.json", "*.bak", "*.pyc", "__pycache__"))

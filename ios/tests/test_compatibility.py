@@ -38,10 +38,10 @@ class Compatibility(unittest.TestCase):
                          [m["name"] for m in catalog.presets["日常任务"] if m.get("enabled", True)])
         self.assertEqual([item.entry for item in catalog.plan(["sign", "wood"], {})],
                          ["签到_前置检查", "旅行原木_前置检查"])
-        config = {"tasks": {"碎片挑战(beta)": {"选择植物碎片": ["烈焰菇", "蒲公英"]}}}
+        config = {"tasks": {"碎片挑战(beta)": {"选择植物碎片_ref": ["紫卡"], "碎片挑战_紫卡_ref": ["烈焰菇", "蒲公英"]}}}
         fragment = catalog.plan("fragment", config)[0]
-        self.assertTrue(fragment.override["碎片挑战_检索烈焰菇"]["enabled"])
-        self.assertTrue(fragment.override["碎片挑战_检索蒲公英"]["enabled"])
+        self.assertEqual(fragment.override["碎片挑战_检索烈焰菇_ref"]["recognition"], "OCR")
+        self.assertEqual(fragment.override["碎片挑战_检索蒲公英_ref"]["recognition"], "OCR")
         self.assertEqual(catalog.plan("egypt8", {})[0].override["埃及8_次数入口"]["max_hit"], 1)
         config = {"tasks": {"无尽挑战(beta)": {"何处开启": "关内", "无尽_起始关卡": 87}}}
         item = catalog.plan("endless", config, jobset="test-setup")[0]

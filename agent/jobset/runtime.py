@@ -455,6 +455,14 @@ NODE_PLAN_TRAINING = "无尽局内_过关_训练"
 # 「自动计数」节点（pipe: 01_endless_plant_ref.json）——OCR 主界面「第X关」。
 # JobSetAutoCount 首帧解析失败时会用这个名字自行重截重试。
 NODE_AUTO_COUNT = "无尽挑战_自动计数"
+# 只有 MXU iOS 无尽任务注入取帧函数；其余控制器仍按原版取图。
+_IOS_COUNT_FRAME = None
+
+
+def _count_frame(context):
+    if _IOS_COUNT_FRAME is not None:
+        return _IOS_COUNT_FRAME(context.tasker)
+    return context.tasker.controller.post_screencap().wait().get()
 
 # ---- 无尽局外 80 选卡（作业集级 outer_pick 的注入目标）----
 # pipe 文件：06_endless_80plant_choose/0601~0603
@@ -2239,6 +2247,8 @@ class JobSetLoad(CustomAction):
         #       偏 5k 时 boss 头像、补给屏、snap 全都看不出来（补给出现的位置在
         #       计数器上仍是 5 的倍数），只有绝对读数能戳破。
         _anchor = _probe_auto_count(context)
+        if _IOS_COUNT_FRAME is not None and context.tasker.stopping:
+            return _fail()
         if _anchor is not None:
             if tr.count <= 0:
                 _log(f"📟 起手锚点：主界面显示「第{_anchor}关」"
@@ -2333,7 +2343,7 @@ def _probe_auto_count(context: Context) -> Optional[int]:
       出现 0 次，计数器全程 = option 起始关卡 + 过关次数，绝对值从未被核对。
     """
     try:
-        image = context.tasker.controller.post_screencap().wait().get()
+        image = _count_frame(context)
         reco = context.run_recognition(NODE_AUTO_COUNT, image)
     except Exception as e:
         _log(f"起手锚点：跳过（{type(e).__name__}: {e}）")
@@ -2391,9 +2401,11 @@ class JobSetAutoCount(CustomAction):
             for attempt in range(3):
                 try:
                     _time.sleep(0.3)
-                    image = context.tasker.controller.post_screencap().wait().get()
+                    image = _count_frame(context)
                     reco = context.run_recognition(NODE_AUTO_COUNT, image)
                 except Exception as e:
+                    if _IOS_COUNT_FRAME is not None and context.tasker.stopping:
+                        return _fail()
                     _log(f"⚠️ 自动计数：重试 {attempt + 1}/3 识别异常"
                          f"（{type(e).__name__}: {e}）")
                     continue

@@ -45,18 +45,18 @@
       "notes": "0/50可用、<=33/50可开弹窗、50/50灰态不可点；实机截图核验右侧大体型"
     },
     "神器_初始化_相机复制": {
-      "ref_point": null,
+      "ref_point": [0.299, 0.407],
       "strategy": "local",
       "panel": "artifact_popup_panel",
-      "status": "unverified",
-      "notes": "待相机神器实机弹窗截图"
+      "status": "verified-live",
+      "notes": "1558x720 实机相机神器弹窗左侧复制按钮 [976, 573]"
     },
     "神器_初始化_相机粘贴": {
-      "ref_point": null,
+      "ref_point": [0.705, 0.321],
       "strategy": "local",
       "panel": "artifact_popup_panel",
-      "status": "unverified",
-      "notes": "待相机神器实机弹窗截图"
+      "status": "verified-live",
+      "notes": "1558x720 实机相机神器弹窗右侧相片粘贴槽 [1074, 566]"
     }
   }
 }

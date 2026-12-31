@@ -41,6 +41,7 @@ import my_action
 import my_reco
 import ExpressionRecognition
 import ocr_return_action
+import fragment_rank  # noqa: F401
 import actions
 import select_plant
 # 创意庭院：关卡 ID 的 OCR 提取（CreateYardOCRLevelID）与 Shell 输入（CreateYardInputLevelID）
@@ -91,11 +92,12 @@ class IOSPrepare(CustomAction):
             import time
             from ios.runner import Size, CONFIG
             from ios import device
-            from ios.tasks import is_editor_route
+            from ios.tasks import ENDLESS_ENTRY, is_editor_route
             from ios.controller import classify_frame
             spec = json.loads(os.getenv("PI_CONTROLLER") or "{}")
             if str(spec.get("type", "")).lower() != "ios":
                 raise RuntimeError("MXU 未选用 iOS 控制器")
+            jobset.runtime._IOS_COUNT_FRAME = None
             # The stock editor is a host action, not a game/device operation.
             if is_editor_route(context, argv.node_name):
                 return True
@@ -109,6 +111,8 @@ class IOSPrepare(CustomAction):
             tasker = context.tasker
             controller = tasker.controller
             session.udid = device.verify_usb_target(controller, spec)
+            if argv.node_name == ENDLESS_ENTRY:
+                session.desktop_capture = device.DesktopCapture(spec, session.udid)
             if tasker.stopping:
                 return False
             if argv.node_name == "关闭游戏_选择渠道服":
@@ -121,8 +125,11 @@ class IOSPrepare(CustomAction):
             deadline = time.monotonic() + 25
             frame_state = "empty"
             while controller.connected and not tasker.stopping and time.monotonic() < deadline:
-                capture = controller.post_screencap().wait()
-                frame = capture.get() if capture.succeeded else None
+                if argv.node_name == ENDLESS_ENTRY:
+                    frame = session.desktop_capture.read(tasker, controller)
+                else:
+                    capture = controller.post_screencap().wait()
+                    frame = capture.get() if capture.succeeded else None
                 frame_state = classify_frame(frame)
                 if frame_state == "normal":
                     break
@@ -143,7 +150,12 @@ class IOSPrepare(CustomAction):
             if h != 720:
                 raise RuntimeError(f"需要 720 短边，当前 {w}×{h}")
             session.frame_shape = (h, w)
-            overrides = session.prepare_overrides(Size(w, h))
+            if argv.node_name == ENDLESS_ENTRY:
+                session.desktop_capture.shape = session.frame_shape
+                jobset.runtime._IOS_COUNT_FRAME = session.desktop_capture.endless_frame
+            size = Size(w, h)
+            overrides = session.prepare_overrides(size)
+            session.adapt_fragment_options(argv.node_name, size, overrides, context)
             _log_ios_start(session.folder, entry=argv.node_name, device=controller.resolution,
                            frame=[w, h], orientation="landscape")
             for entry in ("启动游戏_选择渠道服", "关闭游戏_选择渠道服"):
@@ -157,6 +169,8 @@ class IOSPrepare(CustomAction):
             print(f"[iOS] MXU 已接管 {argv.node_name}，画面 {w}×{h}（{frame_state}）", file=sys.stderr)
             return True
         except Exception as exc:
+            if self.session is not None:
+                self.session.startup_error = str(exc)
             print(f"[iOS] 初始化失败，停止任务 {exc}", file=sys.stderr)
             context.tasker.post_stop()
             return False

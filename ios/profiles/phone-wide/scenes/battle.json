@@ -120,14 +120,15 @@
       "aliases": ["slot_8"],
       "status": "verified-offline"
     },
-    "槽1切换形态": {"ref_point": null, "strategy": "left", "status": "unverified", "notes": "待含形态切换植物的实机截图校准"},
-    "槽2切换形态": {"ref_point": null, "strategy": "left", "status": "unverified", "notes": "待含形态切换植物的实机截图校准"},
-    "槽3切换形态": {"ref_point": null, "strategy": "left", "status": "unverified", "notes": "待含形态切换植物的实机截图校准"},
-    "槽4切换形态": {"ref_point": null, "strategy": "left", "status": "unverified", "notes": "待含形态切换植物的实机截图校准"},
-    "槽5切换形态": {"ref_point": null, "strategy": "left", "status": "unverified", "notes": "待含形态切换植物的实机截图校准"},
-    "槽6切换形态": {"ref_point": null, "strategy": "left", "status": "unverified", "notes": "待含形态切换植物的实机截图校准"},
-    "槽7切换形态": {"ref_point": null, "strategy": "left", "status": "unverified", "notes": "待含形态切换植物的实机截图校准"},
-    "槽8切换形态": {"ref_point": null, "strategy": "left", "status": "unverified", "notes": "待含形态切换植物的实机截图校准"},
+    "槽1切换形态": {"ref_point": [245, 118], "strategy": "left", "safe_rect": [213, 90, 64, 56], "status": "verified-live", "notes": "1558x720 实机球果训练家第 1 槽点击切换形态验证通过"},
+    "槽2切换形态": {"ref_point": [245, 189], "strategy": "left", "safe_rect": [213, 161, 64, 56], "status": "verified-offline", "notes": "按实测第 1/8 槽 71px 垂直间距推算"},
+    "槽3切换形态": {"ref_point": [245, 260], "strategy": "left", "safe_rect": [213, 232, 64, 56], "status": "verified-offline", "notes": "按实测第 1/8 槽 71px 垂直间距推算"},
+    "槽4切换形态": {"ref_point": [245, 331], "strategy": "left", "safe_rect": [213, 303, 64, 56], "status": "verified-offline", "notes": "按实测第 1/8 槽 71px 垂直间距推算"},
+    "槽5切换形态": {"ref_point": [245, 402], "strategy": "left", "safe_rect": [213, 374, 64, 56], "status": "verified-offline", "notes": "按实测第 1/8 槽 71px 垂直间距推算"},
+    "槽6切换形态": {"ref_point": [245, 473], "strategy": "left", "safe_rect": [213, 445, 64, 56], "status": "verified-offline", "notes": "按实测第 1/8 槽 71px 垂直间距推算"},
+    "槽7切换形态": {"ref_point": [245, 544], "strategy": "left", "safe_rect": [213, 516, 64, 56], "status": "verified-offline", "notes": "按实测第 1/8 槽 71px 垂直间距推算"},
+    "槽8切换形态": {"ref_point": [245, 615], "strategy": "left", "safe_rect": [213, 587, 64, 56], "status": "verified-live", "notes": "1558x720 实机球果训练家第 8 槽点击切换形态验证通过"},
+    "选卡_取消_槽3": {"ref_point": [151, 259], "strategy": "left", "safe_rect": [100, 229, 102, 60], "status": "verified-live", "notes": "1558x720 实机选卡界面第 3 槽中心"},
     "种植物_初始化_能量豆位置": {
       "ref_point": [758, 682],
       "strategy": "bottom",
@@ -171,16 +172,30 @@
       "notes": "0/50可用、<=33/50可开弹窗、50/50灰态不可点；实机截图核验右侧大体型"
     },
     "神器_初始化_相机复制": {
-      "ref_point": null,
+      "ref_point": [976, 573],
       "strategy": "bottom",
-      "status": "unverified",
-      "notes": "当前无相机神器实机弹窗截图，禁止虚构坐标"
+      "safe_rect": [940, 537, 72, 72],
+      "status": "verified-live",
+      "notes": "1558x720 实机相机神器弹窗左侧复制按钮实测中心"
     },
     "神器_初始化_相机粘贴": {
-      "ref_point": null,
+      "ref_point": [1074, 566],
       "strategy": "bottom",
-      "status": "unverified",
-      "notes": "当前无相机神器实机弹窗截图，禁止虚构坐标"
+      "safe_rect": [1044, 536, 60, 60],
+      "status": "verified-live",
+      "notes": "1558x720 实机相机神器弹窗右侧相片粘贴槽实测中心"
+    },
+    "滑飞弹点位1": {
+      "ref_point": [1080, 442],
+      "strategy": "relative",
+      "status": "verified-offline",
+      "notes": "按 1558x720 实机棋盘网格映射原版 [907, 433]"
+    },
+    "滑飞弹点位2": {
+      "ref_point": [1336, 466],
+      "strategy": "relative",
+      "status": "verified-offline",
+      "notes": "按 1558x720 实机棋盘网格映射原版 [1163, 457]"
     },
     "加速": {
       "ref_point": [1449, 39],

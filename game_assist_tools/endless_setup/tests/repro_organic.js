@@ -170,8 +170,8 @@ section('2. 有机模式：门控放开，四块依次装配');
     run(s.ctx, '49-organic-sequence.js');
     ok(!!s.sb.obOrbit && typeof s.sb.obOrbit.open === 'function', '49 建好 window.obOrbit');
     const stages = s.sb.JOB_GUIDE_STEPS[0].interactive.stages;
-    ok(stages[1].targetSel === '#jobBlockEditor .jb-head', '旧教程锚点改为自由编排标题');
-    ok(stages[0].html.includes('自由编排'), '教程 #seqToggle 说明直接进入自由编排');
+    ok(stages[1].targetSel === '#jobBlockEditor .jb-head' && stages[1].html.includes('添加链条'), '旧教程指向种植顺序的链条设置');
+    ok(stages[0].html.includes('种植顺序') && stages[0].html.includes('参数'), '教程说明同页调整动作顺序和参数');
 
     run(s.ctx, '50-organic-loader.js');
     ok(s.sb.OB.loader.length === 2, '50 接管 OB.loader（host, kind）');
@@ -333,6 +333,7 @@ section('7. 手机端：选卡、取消与切换棋盘时，擦除高亮和实�
 {
     const { sb, ctx, reg, doc } = makeSandbox({ store: { jobFrontend: 'organic' }, immediateTimers: true });
     run(ctx, '17-frontend-mode.js');
+    run(ctx, '22-jobset-chain.js');
     run(ctx, '27e-jobset-hotkeys.js');
     run(ctx, '48-organic-core.js');
     // harness 不解析 innerHTML，补上 51 顶栏和工具坞的子节点。
@@ -351,8 +352,8 @@ section('7. 手机端：选卡、取消与切换棋盘时，擦除高亮和实�
         MouseEvent: function (type) { this.type = type; },
         obOrbit: { isOpen: () => false }, scrollTo() {},
         jobTables: [{ slots: { 1: '向日葵' } }, { slots: {} }],
-        jobArmedSlot: 0, jobSlotNameCtx: (t, i) => t.slots[i], jobSlotKeyOf: String,
-        jobSlotMode: () => 'once', jobSlotCycleList: () => [1, 2],
+        jobArmedSlot: 0, jobSlotNameCtx: (t, i) => t.slots[i],
+        jobSlotCycleList: () => [1, 2], jobBlockSkipped: b => !b.enabled,
         jobLoadTable(i) { sb.currentTable = i; },
         jobRenderSlots() {}, jobRenderPlantGrid() {}, jobHideCellDetail() {}, jobOpenLayout() { layouts++; },
         jobSyncNormalSlotPlant: () => false, jobOpenBoardMoreList() {},
@@ -408,10 +409,30 @@ section('7. 手机端：选卡、取消与切换棋盘时，擦除高亮和实�
     layout.dataset.act = 'layout';
     reg.mTop.dispatchEvent({ type: 'click', target: layout });
     ok(layouts === 1, '点顶栏表名进入已有布局配置');
+    sb.jobTables[0].blockPlan = { blocks: ['先手', '跳过', '补种', '补豆', '备用 <后排>'].map((name, i) =>
+        ({id: 'choice-' + i, name, enabled: i !== 1, loop: i === 2, finishing: i === 4})) };
     sb.jobLoadTable(0);
     tap(parts['.md-slots'].children[0]);
     tap(parts['.md-slots'].children[0]);
     ok(reg.mSlotSheet.classList.contains('m-open'), '再点已选槽位打开操作单');
+    const choices = () => parts['.ms-card'].children.find(el => el.className === 'ms-seg').children;
+    H.eq(choices().map(b => b.textContent),
+        ['链 1 · 先手 · 单次', '链 3 · 补种 · 循环', '链 4 · 补豆 · 单次', '链 5 · 备用 <后排> · 收尾', '未编排'],
+        '操作单显示链名、原序号和执行类型');
+    H.eq(choices().map(b => b.dataset.chainType), ['once', 'loop', 'once', 'end', 'unused'],
+        '有机选链按钮和经典下拉框使用同一套类型配色');
+    const badge = () => parts['.md-slots'].children[0].children.find(el => el.tagName === 'em');
+    const choose = i => reg.mSlotSheet.dispatchEvent({type:'click', target:choices()[i]});
+    choose(3);
+    ok(parts['.md-slots'].children[0].getAttribute('aria-label').includes('备用 <后排>') &&
+        badge().dataset.chainType === 'end', '选择第 5 条链后更新槽位上的目标和收尾角标');
+    tap(parts['.md-slots'].children[0]);
+    H.eq(choices().map(b => b.getAttribute('aria-pressed')), ['false', 'false', 'false', 'true', 'false'],
+        '同类型可有多条链，重新打开时仅勾选当前目标');
+    choose(4);
+    ok(parts['.md-slots'].children[0].getAttribute('aria-label').includes('未编排') &&
+        badge().dataset.chainType === 'unused', '空目标可选，槽位用未编排角标提示暂不执行');
+    tap(parts['.md-slots'].children[0]);
     doc.dispatchEvent({ type: 'keydown', key: 'Escape', preventDefault() {} });
     ok(!reg.mSlotSheet.classList.contains('m-open'), 'Esc 关闭槽位操作单');
     tap(parts['.md-slots'].children[0]);
@@ -461,7 +482,7 @@ section('7. 手机端：选卡、取消与切换棋盘时，擦除高亮和实�
     let opened = 0;
     sb.jobOpenBlockEditor = () => opened++;
     sb.obMobile.go('order');
-    ok(opened === 1 && doc.body.dataset.mtab === 'board', '有机手机点顺序直达自由编排，关闭后仍可使用棋盘');
+    ok(opened === 1 && doc.body.dataset.mtab === 'board', '有机手机点顺序直达种植顺序，关闭后仍可使用棋盘');
 
     const stage = doc.createElement('div'), bar = H.mkEl('div');
     stage.id = 'orbStage';
@@ -485,7 +506,7 @@ section('7. 手机端：选卡、取消与切换棋盘时，擦除高亮和实�
     stage.querySelector = sel => sel === '.orb-bar' ? bar : sel === '.sq-right.no-gl' ? {} : null;
     stage.classList.add('orb-editing');
     doc.dispatchEvent({ type: 'ob:seq', detail: true });
-    ok(!stage.classList.contains('orb-list-only') && bar.children.length === 1, '自由编排有 Canvas 降级，无 WebGL 也能展开星图');
+    ok(!stage.classList.contains('orb-list-only') && bar.children.length === 1, '种植顺序有 Canvas 降级，无 WebGL 也能展开星图');
 }
 
 // ============================================================

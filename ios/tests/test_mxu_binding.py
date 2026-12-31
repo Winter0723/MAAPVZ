@@ -98,6 +98,14 @@ class SceneTests(unittest.TestCase):
         cls.nodes, errors = load_android_nodes()
         assert not errors
 
+    def test_yard_input_templates(self):
+        # CreateYardInputLevelID builds these paths dynamically, outside the pipeline graph.
+        from PIL import Image
+        for key in ("keyboard", "za", "guanzi", "return"):
+            with self.subTest(key=key):
+                with Image.open(ROOT / f"ios/resources/image/ios/yard_{key}.png") as image:
+                    image.verify()
+
     def test_yard_routes_and_search_boxes(self):
         for width in (1280, 1558, 1565):
             adapter = ResourceAdapter()
@@ -177,7 +185,7 @@ class SceneTests(unittest.TestCase):
                 self.assertEqual(r["verification"], "已真机验证" if r["node"] in live else "未真机测试")
         self.assertEqual(summary["blocked"], 0)
         self.assertEqual(summary["by_status"].get("pending-calibration", 0), 0)
-        self.assertEqual(len(rows), 402)
+        self.assertEqual(len(rows), 419)
 
     def test_offset_actions_need_an_ios_origin(self):
         adapter = ResourceAdapter()
@@ -206,15 +214,41 @@ class SceneTests(unittest.TestCase):
         self.assertNotIn("埃及1_滑动", adapter.blocked_fields)
         self.assertEqual(other["埃及1_滑动"]["recognition"], "OCR")
 
+    def test_training_island_and_artifact_button(self):
+        worlds = [n for n, spec in self.nodes.items()
+                  if n.startswith("无尽挑战_选择世界_") and spec["body"].get("recognition") == "OCR"]
+        self.assertEqual(len(worlds), 17)
+        for w in (960, 1280, 1558, 1565):
+            size = Size(w, 720)
+            ov = ResourceAdapter().task_overrides(self.nodes, size)
+            for name in worlds:
+                self.assertEqual(set(ov[name]), {"roi", "target"}, name)
+                x, y, width, height = ov[name]["target"]
+                self.assertTrue(x <= w // 2 < x + width and y <= 335 < y + height, name)
+                self.assertLess(y + height, ov[name]["roi"][1])
+            button = LayoutProvider().resolve(size, "selection").coords_frame["selection_artifact_button"]
+            self.assertEqual(ov["无尽挑战_选取神器"]["target"], list(button.as_int_tuple()))
+            self.assertEqual(ov["无尽挑战_选取神器"]["target_offset"], [0, 0, 0, 0])
+            for node in ("无尽挑战_神器界面", "无尽挑战_选择神器_滑动", "无尽挑战_神器_未找到"):
+                self.assertEqual(ov[node]["expected"], ["选择你的神器", "选择你的神"], node)
+            self.assertGreaterEqual(ov["无尽挑战_选择神器_滑动"]["max_hit"], 12)
+            bx, _ = ov["无尽挑战_选择神器_滑动"]["begin"]
+            ex, _ = ov["无尽挑战_选择神器_滑动"]["end"]
+            self.assertGreater(bx - ex, 300)
+
     def test_mapped_geometry_and_coin_paths(self):
         import copy
         before = copy.deepcopy(self.nodes)
+        groups = json.loads(calibration.SCENE_RULES.read_text(encoding="utf-8"))
+        expected = {name for names in groups.values() for name in names}
+        expected.update(calibration.measured(self.nodes, Size(1558, 720)))
+        self.assertEqual(len(expected), 153)
         for width in (960, 1040, 1100, 1280, 1558, 1565, 1600):
             a = ResourceAdapter()
             o = a.task_overrides(self.nodes, Size(width, 720))
             self.assertFalse(a.blocked_fields)
             self.assertFalse(a.audit_task_overrides(list(self.nodes), self.nodes, o))
-            self.assertEqual(len(a.mapping_basis), 127)
+            self.assertEqual(set(a.mapping_basis), expected)
             for name in a.mapping_basis:
                 for field in ("target", "roi", "begin", "end"):
                     v = o[name].get(field)

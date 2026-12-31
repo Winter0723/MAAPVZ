@@ -344,6 +344,10 @@ class ResourceAdapter:
                 continue
             if name in mapped and name not in missing:
                 continue
+            # PI switches the fragment placeholders from Or to OCR or Custom.
+            # Only the selected OCR regions are translated after that switch.
+            if name == "碎片挑战_读描述_ref" or body.get("any_of") == ["碎片挑战_未勾选_ref"]:
+                continue
             if not dst and reusable(body):
                 overrides[name] = search_regions(body, frame_size)
                 continue
@@ -437,7 +441,9 @@ class ResourceAdapter:
                     {"recognition": "ColorMatch", "roi": [92, 6, 69, 56],
                      "lower": [196, 149, 0], "upper": [255, 255, 129], "count": 245},
                     {"recognition": "ColorMatch", "roi": [690, 294, 184, 132],
-                     "lower": [0, 117, 137], "upper": [99, 255, 255], "count": 7200},
+                     # The same map has a cyan (normal) or violet (hard) clock.
+                     "lower": [[0, 117, 137], [140, 112, 205]],
+                     "upper": [[99, 255, 255], [237, 197, 255]], "count": 7200},
                 ])
             overrides[confirm].update(recognition="And", all_of=[
                 {"recognition": "OCR", "expected": ["^确定$"], "roi": overrides[confirm]["roi"]},
@@ -776,11 +782,6 @@ class ResourceAdapter:
                                           if frame_size == Size(1558, 720) else
                                           {"action": "InputText", "input_text": "share"})
             overrides.setdefault(yard, {})["custom_action_param"] = params
-        # Both MXU and the CLI must leave these configurable fields to PI.
-        for name, key in (("滑回最顶上", "duration"),
-                          ("碎片挑战_巨人危机_选择多余植物进行占位", "next"),
-                          ("碎片挑战_邪恶入侵_选择多余植物进行占位", "next")):
-            overrides.get(name, {}).pop(key, None)
         if ranked_trial:
             overrides["iOS_无尽_开始战斗变灰补位"]["enabled"] = True
         return overrides

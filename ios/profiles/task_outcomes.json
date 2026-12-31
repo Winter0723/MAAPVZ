@@ -58,6 +58,18 @@
       "home_check": true
     },
     "碎片挑战(beta)": {
+      "reward_any": [
+        "碎片挑战_确认奖励_ref",
+        "碎片挑战_双倍领取_ref"
+      ],
+      "giant_exhausted_any": [
+        "巨人危机_识别次数0_ref",
+        "巨人危机_尚未开放_ref"
+      ],
+      "evil_exhausted_any": [
+        "邪恶入侵_识别次数0_ref",
+        "邪恶入侵_尚未开放_ref"
+      ],
       "pass_any": [
         "碎片挑战_钱袋子",
         "碎片挑战_完成对局__确定",
